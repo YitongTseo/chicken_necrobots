@@ -83,6 +83,7 @@ SAMPLES = [
     ("platinum_baseline_FeCN", "Pt blank"),
 ]
 results = [dict(fit(n), label=lab) for n, lab in SAMPLES]
+results.sort(key=lambda r: r["ts"])          # earliest (top-left) -> latest (bottom-right)
 
 fig, axes = plt.subplots(2, 5, figsize=(20, 8))
 for ax, r in zip(axes.ravel(), results):

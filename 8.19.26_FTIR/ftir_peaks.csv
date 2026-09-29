@@ -1,0 +1,144 @@
+group,file,label,wavenumber_cm1,absorbance,prominence,band,assignment
+4dunk_fixed,4_DUNK_FIXED.0.dpt,"4 dunk fixed, spot 1",1799.4,0.00239,0.00076,1790,C=O ABOVE the ester range - anhydride / lactone / over-oxidised PPy carbonyl
+4dunk_fixed,4_DUNK_FIXED.0.dpt,"4 dunk fixed, spot 1",1741.6,0.00247,0.0024,1745,ester C=O (lipid)
+4dunk_fixed,4_DUNK_FIXED.0.dpt,"4 dunk fixed, spot 1",1627.8,0.00726,0.00538,1650,"amide I, C=O stretch (protein backbone)"
+4dunk_fixed,4_DUNK_FIXED.0.dpt,"4 dunk fixed, spot 1",1525.5,0.00855,0.00519,1545,amide II (N-H + C-N)  /  PPy ring C=C-C-N
+4dunk_fixed,4_DUNK_FIXED.0.dpt,"4 dunk fixed, spot 1",1452.3,0.00717,0.00059,1455,CH$_2$ scissor  /  PPy ring stretch
+4dunk_fixed,4_DUNK_FIXED.0.dpt,"4 dunk fixed, spot 1",1161.0,0.00878,0.00879,1165,PPy C-N / ring breathing  /  S=O asym (DBS dopant)
+4dunk_fixed,4_DUNK_FIXED.0.dpt,"4 dunk fixed, spot 1",1026.0,0.00851,0.00462,1040,PPy =C-H in-plane  /  S=O sym (DBS)  /  C-O (ambiguous)
+4dunk_fixed,4_DUNK_FIXED.0.dpt,"4 dunk fixed, spot 1",960.5,0.00252,0.00231,965,PPy ring out-of-plane deformation
+4dunk_fixed,4_DUNK_FIXED.0.dpt,"4 dunk fixed, spot 1",883.3,0.00289,0.00277,900,PPy C-H out-of-plane wag
+4dunk_fixed,4_DUNK_FIXED.1.dpt,"4 dunk fixed, spot 2",1739.6,0.00132,0.00119,1745,ester C=O (lipid)
+4dunk_fixed,4_DUNK_FIXED.1.dpt,"4 dunk fixed, spot 2",1633.5,0.01797,0.01803,1650,"amide I, C=O stretch (protein backbone)"
+4dunk_fixed,4_DUNK_FIXED.1.dpt,"4 dunk fixed, spot 2",1531.3,0.01768,0.01602,1545,amide II (N-H + C-N)  /  PPy ring C=C-C-N
+4dunk_fixed,4_DUNK_FIXED.1.dpt,"4 dunk fixed, spot 2",1450.3,0.01084,0.00297,1455,CH$_2$ scissor  /  PPy ring stretch
+4dunk_fixed,4_DUNK_FIXED.1.dpt,"4 dunk fixed, spot 2",1159.1,0.01548,0.00771,1165,PPy C-N / ring breathing  /  S=O asym (DBS dopant)
+4dunk_fixed,4_DUNK_FIXED.1.dpt,"4 dunk fixed, spot 2",1085.8,0.0098,0.00061,1095,C-H in-plane  /  ClO$_4^-$ from LiClO$_4$ (ambiguous)
+4dunk_fixed,4_DUNK_FIXED.1.dpt,"4 dunk fixed, spot 2",1028.0,0.0161,0.01264,1040,PPy =C-H in-plane  /  S=O sym (DBS)  /  C-O (ambiguous)
+4dunk_fixed,4_DUNK_FIXED.1.dpt,"4 dunk fixed, spot 2",960.5,0.00419,0.00387,965,PPy ring out-of-plane deformation
+4dunk_fixed,4_DUNK_FIXED.1.dpt,"4 dunk fixed, spot 2",885.2,0.00367,0.00366,900,PPy C-H out-of-plane wag
+4dunk_fixed,7.17.26-bare-decell.0.dpt,"bare decell 07.17, spot 1",1743.5,0.0726,0.06165,1745,ester C=O (lipid)
+4dunk_fixed,7.17.26-bare-decell.0.dpt,"bare decell 07.17, spot 1",1633.5,0.14422,0.14446,1650,"amide I, C=O stretch (protein backbone)"
+4dunk_fixed,7.17.26-bare-decell.0.dpt,"bare decell 07.17, spot 1",1535.2,0.1305,0.06859,1545,amide II (N-H + C-N)  /  PPy ring C=C-C-N
+4dunk_fixed,7.17.26-bare-decell.0.dpt,"bare decell 07.17, spot 1",1458.0,0.08823,0.03988,1455,CH$_2$ scissor  /  PPy ring stretch
+4dunk_fixed,7.17.26-bare-decell.0.dpt,"bare decell 07.17, spot 1",1396.3,0.07664,0.01309,1400,COO$^-$ symmetric  /  CH$_3$ bend
+4dunk_fixed,7.17.26-bare-decell.0.dpt,"bare decell 07.17, spot 1",1236.3,0.08655,0.03937,1240,"amide III (C-N + N-H)  /  C-O, C-N stretch"
+4dunk_fixed,7.17.26-bare-decell.0.dpt,"bare decell 07.17, spot 1",1168.7,0.08059,0.01509,1165,PPy C-N / ring breathing  /  S=O asym (DBS dopant)
+4dunk_fixed,7.17.26-bare-decell.0.dpt,"bare decell 07.17, spot 1",1089.7,0.05941,0.01263,1095,C-H in-plane  /  ClO$_4^-$ from LiClO$_4$ (ambiguous)
+4dunk_fixed,7.17.26-bare-decell.0.dpt,"bare decell 07.17, spot 1",875.6,0.00754,0.00742,900,PPy C-H out-of-plane wag
+4dunk_fixed,7.17.26-bare-decell-2.0.dpt,"bare decell 07.17, spot 2",1743.5,0.0378,0.03184,1745,ester C=O (lipid)
+4dunk_fixed,7.17.26-bare-decell-2.0.dpt,"bare decell 07.17, spot 2",1639.3,0.08708,0.087,1650,"amide I, C=O stretch (protein backbone)"
+4dunk_fixed,7.17.26-bare-decell-2.0.dpt,"bare decell 07.17, spot 2",1537.1,0.07489,0.03697,1545,amide II (N-H + C-N)  /  PPy ring C=C-C-N
+4dunk_fixed,7.17.26-bare-decell-2.0.dpt,"bare decell 07.17, spot 2",1456.1,0.04639,0.02033,1455,CH$_2$ scissor  /  PPy ring stretch
+4dunk_fixed,7.17.26-bare-decell-2.0.dpt,"bare decell 07.17, spot 2",1396.3,0.03947,0.00845,1400,COO$^-$ symmetric  /  CH$_3$ bend
+4dunk_fixed,7.17.26-bare-decell-2.0.dpt,"bare decell 07.17, spot 2",1238.2,0.04726,0.0213,1240,"amide III (C-N + N-H)  /  C-O, C-N stretch"
+4dunk_fixed,7.17.26-bare-decell-2.0.dpt,"bare decell 07.17, spot 2",1166.8,0.0393,0.00762,1165,PPy C-N / ring breathing  /  S=O asym (DBS dopant)
+4dunk_fixed,7.17.26-bare-decell-2.0.dpt,"bare decell 07.17, spot 2",1085.8,0.03468,0.00974,1095,C-H in-plane  /  ClO$_4^-$ from LiClO$_4$ (ambiguous)
+4dunk_fixed,ELECTROPOLED_4_DUNK_FIXED.0.dpt,"electropoled, 4 dunk fixed",1631.6,0.00869,0.00876,1650,"amide I, C=O stretch (protein backbone)"
+4dunk_fixed,ELECTROPOLED_4_DUNK_FIXED.0.dpt,"electropoled, 4 dunk fixed",1521.7,0.00856,0.00847,1545,amide II (N-H + C-N)  /  PPy ring C=C-C-N
+4dunk_fixed,ELECTROPOLED_4_DUNK_FIXED.0.dpt,"electropoled, 4 dunk fixed",1442.6,0.00691,0.00284,1455,CH$_2$ scissor  /  PPy ring stretch
+4dunk_fixed,ELECTROPOLED_4_DUNK_FIXED.0.dpt,"electropoled, 4 dunk fixed",1274.8,0.00239,0.00113,1240,"amide III (C-N + N-H)  /  C-O, C-N stretch"
+4dunk_fixed,ELECTROPOLED_4_DUNK_FIXED.0.dpt,"electropoled, 4 dunk fixed",1103.2,0.03362,0.03317,1095,C-H in-plane  /  ClO$_4^-$ from LiClO$_4$ (ambiguous)
+4dunk_fixed,ELECTROPOLED_4_DUNK_FIXED.0.dpt,"electropoled, 4 dunk fixed",1004.8,0.01391,0.00543,1040,PPy =C-H in-plane  /  S=O sym (DBS)  /  C-O (ambiguous)
+4dunk_fixed,ELECTROPOLED_4_DUNK_FIXED.0.dpt,"electropoled, 4 dunk fixed",958.5,0.004,0.00151,965,PPy ring out-of-plane deformation
+4dunk_fixed,ELECTROPOLED_4_DUNK_FIXED.0.dpt,"electropoled, 4 dunk fixed",881.4,0.00249,0.00246,900,PPy C-H out-of-plane wag
+4dunk_nofix,4_DUNK_NO_FIXED.0.dpt,"4 dunk no fix, spot 1",1731.9,0.00639,0.00062,1745,ester C=O (lipid)
+4dunk_nofix,4_DUNK_NO_FIXED.0.dpt,"4 dunk no fix, spot 1",1631.6,0.01185,0.01185,1650,"amide I, C=O stretch (protein backbone)"
+4dunk_nofix,4_DUNK_NO_FIXED.0.dpt,"4 dunk no fix, spot 1",1517.8,0.01316,0.01252,1545,amide II (N-H + C-N)  /  PPy ring C=C-C-N
+4dunk_nofix,4_DUNK_NO_FIXED.0.dpt,"4 dunk no fix, spot 1",1440.7,0.01025,0.00247,1455,CH$_2$ scissor  /  PPy ring stretch
+4dunk_nofix,4_DUNK_NO_FIXED.0.dpt,"4 dunk no fix, spot 1",1274.8,0.00519,0.00265,1240,"amide III (C-N + N-H)  /  C-O, C-N stretch"
+4dunk_nofix,4_DUNK_NO_FIXED.0.dpt,"4 dunk no fix, spot 1",1122.5,0.01288,0.00899,1095,C-H in-plane  /  ClO$_4^-$ from LiClO$_4$ (ambiguous)
+4dunk_nofix,4_DUNK_NO_FIXED.0.dpt,"4 dunk no fix, spot 1",1002.9,0.01667,0.01664,1040,PPy =C-H in-plane  /  S=O sym (DBS)  /  C-O (ambiguous)
+4dunk_nofix,4_DUNK_NO_FIXED.0.dpt,"4 dunk no fix, spot 1",956.6,0.00699,0.00297,965,PPy ring out-of-plane deformation
+4dunk_nofix,4_DUNK_NO_FIXED.0.dpt,"4 dunk no fix, spot 1",879.5,0.00225,0.00231,900,PPy C-H out-of-plane wag
+4dunk_nofix,4_DUNK_NO_FIXED.0.dpt,"4 dunk no fix, spot 1",839.0,0.00204,0.00056,820,C-H out-of-plane / ring wag
+4dunk_nofix,4_DUNK_NO_FIXED.1.dpt,"4 dunk no fix, spot 2",1743.5,0.04174,0.0411,1745,ester C=O (lipid)
+4dunk_nofix,4_DUNK_NO_FIXED.1.dpt,"4 dunk no fix, spot 2",1627.8,0.01523,0.01191,1650,"amide I, C=O stretch (protein backbone)"
+4dunk_nofix,4_DUNK_NO_FIXED.1.dpt,"4 dunk no fix, spot 2",1537.1,0.01261,0.00806,1545,amide II (N-H + C-N)  /  PPy ring C=C-C-N
+4dunk_nofix,4_DUNK_NO_FIXED.1.dpt,"4 dunk no fix, spot 2",1460.0,0.01909,0.01354,1455,CH$_2$ scissor  /  PPy ring stretch
+4dunk_nofix,4_DUNK_NO_FIXED.1.dpt,"4 dunk no fix, spot 2",1375.1,0.0094,0.00288,1400,COO$^-$ symmetric  /  CH$_3$ bend
+4dunk_nofix,4_DUNK_NO_FIXED.1.dpt,"4 dunk no fix, spot 2",1236.3,0.01401,0.00222,1240,"amide III (C-N + N-H)  /  C-O, C-N stretch"
+4dunk_nofix,4_DUNK_NO_FIXED.1.dpt,"4 dunk no fix, spot 2",1161.0,0.02888,0.02849,1165,PPy C-N / ring breathing  /  S=O asym (DBS dopant)
+4dunk_nofix,4_DUNK_NO_FIXED.1.dpt,"4 dunk no fix, spot 2",1095.5,0.01715,0.00165,1095,C-H in-plane  /  ClO$_4^-$ from LiClO$_4$ (ambiguous)
+4dunk_nofix,4_DUNK_NO_FIXED.1.dpt,"4 dunk no fix, spot 2",1029.9,0.01123,0.00227,1040,PPy =C-H in-plane  /  S=O sym (DBS)  /  C-O (ambiguous)
+4dunk_nofix,4_DUNK_NO_FIXED.1.dpt,"4 dunk no fix, spot 2",962.4,0.00271,0.0015,965,PPy ring out-of-plane deformation
+4dunk_nofix,4_DUNK_NO_FIXED.1.dpt,"4 dunk no fix, spot 2",856.3,0.00192,0.00192,900,PPy C-H out-of-plane wag
+4dunk_nofix,8.16.26-bare-decell-nofix1.0.dpt,"bare decell 08.16 no-fix, spot 1",1743.5,0.06302,0.04971,1745,ester C=O (lipid)
+4dunk_nofix,8.16.26-bare-decell-nofix1.0.dpt,"bare decell 08.16 no-fix, spot 1",1633.5,0.18505,0.18513,1650,"amide I, C=O stretch (protein backbone)"
+4dunk_nofix,8.16.26-bare-decell-nofix1.0.dpt,"bare decell 08.16 no-fix, spot 1",1535.2,0.16511,0.08729,1545,amide II (N-H + C-N)  /  PPy ring C=C-C-N
+4dunk_nofix,8.16.26-bare-decell-nofix1.0.dpt,"bare decell 08.16 no-fix, spot 1",1458.0,0.09413,0.03529,1455,CH$_2$ scissor  /  PPy ring stretch
+4dunk_nofix,8.16.26-bare-decell-nofix1.0.dpt,"bare decell 08.16 no-fix, spot 1",1394.4,0.08971,0.02442,1400,COO$^-$ symmetric  /  CH$_3$ bend
+4dunk_nofix,8.16.26-bare-decell-nofix1.0.dpt,"bare decell 08.16 no-fix, spot 1",1238.2,0.09376,0.04142,1240,"amide III (C-N + N-H)  /  C-O, C-N stretch"
+4dunk_nofix,8.16.26-bare-decell-nofix1.0.dpt,"bare decell 08.16 no-fix, spot 1",1170.7,0.08263,0.01813,1165,PPy C-N / ring breathing  /  S=O asym (DBS dopant)
+4dunk_nofix,8.16.26-bare-decell-nofix1.0.dpt,"bare decell 08.16 no-fix, spot 1",1093.5,0.05392,0.01217,1095,C-H in-plane  /  ClO$_4^-$ from LiClO$_4$ (ambiguous)
+4dunk_nofix,8.16.26-bare-decell-nofix2.0.dpt,"bare decell 08.16 no-fix, spot 2",1745.4,0.01632,0.01028,1745,ester C=O (lipid)
+4dunk_nofix,8.16.26-bare-decell-nofix2.0.dpt,"bare decell 08.16 no-fix, spot 2",1631.6,0.15728,0.15726,1650,"amide I, C=O stretch (protein backbone)"
+4dunk_nofix,8.16.26-bare-decell-nofix2.0.dpt,"bare decell 08.16 no-fix, spot 2",1537.1,0.14333,0.07547,1545,amide II (N-H + C-N)  /  PPy ring C=C-C-N
+4dunk_nofix,8.16.26-bare-decell-nofix2.0.dpt,"bare decell 08.16 no-fix, spot 2",1452.3,0.07154,0.01781,1455,CH$_2$ scissor  /  PPy ring stretch
+4dunk_nofix,8.16.26-bare-decell-nofix2.0.dpt,"bare decell 08.16 no-fix, spot 2",1396.3,0.07399,0.02533,1400,COO$^-$ symmetric  /  CH$_3$ bend
+4dunk_nofix,8.16.26-bare-decell-nofix2.0.dpt,"bare decell 08.16 no-fix, spot 2",1236.3,0.07112,0.03004,1240,"amide III (C-N + N-H)  /  C-O, C-N stretch"
+4dunk_nofix,8.16.26-bare-decell-nofix2.0.dpt,"bare decell 08.16 no-fix, spot 2",1082.0,0.04035,0.0123,1095,C-H in-plane  /  ClO$_4^-$ from LiClO$_4$ (ambiguous)
+4dunk_nofix,ELECTROPOLED_4_DUNK_NO_FIXED.0.dpt,"electropoled, 4 dunk no fix",1629.7,0.0297,0.02976,1650,"amide I, C=O stretch (protein backbone)"
+4dunk_nofix,ELECTROPOLED_4_DUNK_NO_FIXED.0.dpt,"electropoled, 4 dunk no fix",1523.6,0.02372,0.02194,1545,amide II (N-H + C-N)  /  PPy ring C=C-C-N
+4dunk_nofix,ELECTROPOLED_4_DUNK_NO_FIXED.0.dpt,"electropoled, 4 dunk no fix",1448.4,0.01525,0.00551,1455,CH$_2$ scissor  /  PPy ring stretch
+4dunk_nofix,ELECTROPOLED_4_DUNK_NO_FIXED.0.dpt,"electropoled, 4 dunk no fix",1269.0,0.00753,0.00502,1240,"amide III (C-N + N-H)  /  C-O, C-N stretch"
+4dunk_nofix,ELECTROPOLED_4_DUNK_NO_FIXED.0.dpt,"electropoled, 4 dunk no fix",1095.5,0.0762,0.07611,1095,C-H in-plane  /  ClO$_4^-$ from LiClO$_4$ (ambiguous)
+4dunk_nofix,ELECTROPOLED_4_DUNK_NO_FIXED.0.dpt,"electropoled, 4 dunk no fix",1010.6,0.04276,0.00414,1040,PPy =C-H in-plane  /  S=O sym (DBS)  /  C-O (ambiguous)
+4dunk_nofix,ELECTROPOLED_4_DUNK_NO_FIXED.0.dpt,"electropoled, 4 dunk no fix",829.3,0.00309,0.00305,820,C-H out-of-plane / ring wag
+chempol,BARE_DECELL.0.dpt,"bare decell, spot 1",1743.5,0.07002,0.05601,1745,ester C=O (lipid)
+chempol,BARE_DECELL.0.dpt,"bare decell, spot 1",1633.5,0.09049,0.09045,1650,"amide I, C=O stretch (protein backbone)"
+chempol,BARE_DECELL.0.dpt,"bare decell, spot 1",1539.0,0.0757,0.03738,1545,amide II (N-H + C-N)  /  PPy ring C=C-C-N
+chempol,BARE_DECELL.0.dpt,"bare decell, spot 1",1460.0,0.06155,0.03033,1455,CH$_2$ scissor  /  PPy ring stretch
+chempol,BARE_DECELL.0.dpt,"bare decell, spot 1",1380.9,0.04477,0.00799,1400,COO$^-$ symmetric  /  CH$_3$ bend
+chempol,BARE_DECELL.0.dpt,"bare decell, spot 1",1236.3,0.0661,0.03966,1240,"amide III (C-N + N-H)  /  C-O, C-N stretch"
+chempol,BARE_DECELL.0.dpt,"bare decell, spot 1",1163.0,0.06587,0.01431,1165,PPy C-N / ring breathing  /  S=O asym (DBS dopant)
+chempol,BARE_DECELL.0.dpt,"bare decell, spot 1",1087.7,0.04614,0.01156,1095,C-H in-plane  /  ClO$_4^-$ from LiClO$_4$ (ambiguous)
+chempol,BARE_DECELL_2.0.dpt,"bare decell, spot 2",1743.5,0.06804,0.06675,1745,ester C=O (lipid)
+chempol,BARE_DECELL_2.0.dpt,"bare decell, spot 2",1639.3,0.06492,0.05461,1650,"amide I, C=O stretch (protein backbone)"
+chempol,BARE_DECELL_2.0.dpt,"bare decell, spot 2",1535.2,0.05813,0.02913,1545,amide II (N-H + C-N)  /  PPy ring C=C-C-N
+chempol,BARE_DECELL_2.0.dpt,"bare decell, spot 2",1461.9,0.04812,0.02442,1455,CH$_2$ scissor  /  PPy ring stretch
+chempol,BARE_DECELL_2.0.dpt,"bare decell, spot 2",1380.9,0.03689,0.00826,1400,COO$^-$ symmetric  /  CH$_3$ bend
+chempol,BARE_DECELL_2.0.dpt,"bare decell, spot 2",1236.3,0.0469,0.00817,1240,"amide III (C-N + N-H)  /  C-O, C-N stretch"
+chempol,BARE_DECELL_2.0.dpt,"bare decell, spot 2",1163.0,0.05455,0.03213,1165,PPy C-N / ring breathing  /  S=O asym (DBS dopant)
+chempol,BARE_DECELL_2.0.dpt,"bare decell, spot 2",1093.5,0.036,0.00616,1095,C-H in-plane  /  ClO$_4^-$ from LiClO$_4$ (ambiguous)
+chempol,CHEM_POL_2_ROUNDS.0.dpt,"chem pol 2 rounds, spot 1",1743.5,0.05684,0.03938,1745,ester C=O (lipid)
+chempol,CHEM_POL_2_ROUNDS.0.dpt,"chem pol 2 rounds, spot 1",1649.0,0.07187,0.05464,1650,"amide I, C=O stretch (protein backbone)"
+chempol,CHEM_POL_2_ROUNDS.0.dpt,"chem pol 2 rounds, spot 1",1539.0,0.05479,0.0361,1545,amide II (N-H + C-N)  /  PPy ring C=C-C-N
+chempol,CHEM_POL_2_ROUNDS.0.dpt,"chem pol 2 rounds, spot 1",1460.0,0.04597,0.02598,1455,CH$_2$ scissor  /  PPy ring stretch
+chempol,CHEM_POL_2_ROUNDS.0.dpt,"chem pol 2 rounds, spot 1",1377.0,0.02792,0.00487,1400,COO$^-$ symmetric  /  CH$_3$ bend
+chempol,CHEM_POL_2_ROUNDS.0.dpt,"chem pol 2 rounds, spot 1",1163.0,0.08091,0.08088,1165,PPy C-N / ring breathing  /  S=O asym (DBS dopant)
+chempol,CHEM_POL_2_ROUNDS.0.dpt,"chem pol 2 rounds, spot 1",1124.4,0.05695,0.00698,1095,C-H in-plane  /  ClO$_4^-$ from LiClO$_4$ (ambiguous)
+chempol,CHEM_POL_2_ROUNDS.0.dpt,"chem pol 2 rounds, spot 1",1033.7,0.05206,0.02435,1040,PPy =C-H in-plane  /  S=O sym (DBS)  /  C-O (ambiguous)
+chempol,CHEM_POL_2_ROUNDS.0.dpt,"chem pol 2 rounds, spot 1",1006.7,0.04838,0.02416,1040,PPy =C-H in-plane  /  S=O sym (DBS)  /  C-O (ambiguous)
+chempol,CHEM_POL_2_ROUNDS.0.dpt,"chem pol 2 rounds, spot 1",831.2,0.00907,0.00711,820,C-H out-of-plane / ring wag
+chempol,CHEM_POL_2_ROUNDS.1.dpt,"chem pol 2 rounds, spot 2",1743.5,0.01734,0.01692,1745,ester C=O (lipid)
+chempol,CHEM_POL_2_ROUNDS.1.dpt,"chem pol 2 rounds, spot 2",1650.9,0.01438,0.01252,1650,"amide I, C=O stretch (protein backbone)"
+chempol,CHEM_POL_2_ROUNDS.1.dpt,"chem pol 2 rounds, spot 2",1537.1,0.04048,0.0294,1545,amide II (N-H + C-N)  /  PPy ring C=C-C-N
+chempol,CHEM_POL_2_ROUNDS.1.dpt,"chem pol 2 rounds, spot 2",1454.2,0.0296,0.0113,1455,CH$_2$ scissor  /  PPy ring stretch
+chempol,CHEM_POL_2_ROUNDS.1.dpt,"chem pol 2 rounds, spot 2",1288.3,0.01892,0.00724,1240,"amide III (C-N + N-H)  /  C-O, C-N stretch"
+chempol,CHEM_POL_2_ROUNDS.1.dpt,"chem pol 2 rounds, spot 2",1159.1,0.05145,0.05135,1165,PPy C-N / ring breathing  /  S=O asym (DBS dopant)
+chempol,CHEM_POL_2_ROUNDS.1.dpt,"chem pol 2 rounds, spot 2",1029.9,0.04364,0.02668,1040,PPy =C-H in-plane  /  S=O sym (DBS)  /  C-O (ambiguous)
+chempol,CHEM_POL_2_ROUNDS.1.dpt,"chem pol 2 rounds, spot 2",1004.8,0.03547,0.00477,1040,PPy =C-H in-plane  /  S=O sym (DBS)  /  C-O (ambiguous)
+chempol,CHEM_POL_2_ROUNDS.1.dpt,"chem pol 2 rounds, spot 2",962.4,0.01176,0.01079,965,PPy ring out-of-plane deformation
+chempol,CHEM_POL_2_ROUNDS.1.dpt,"chem pol 2 rounds, spot 2",900.7,0.02512,0.0249,900,PPy C-H out-of-plane wag
+chempol,ELECTROPOLED_CHEM_POL_2_ROUNDS.0.dpt,"electropoled, chem pol 2 rounds",1641.3,0.05007,0.03997,1650,"amide I, C=O stretch (protein backbone)"
+chempol,ELECTROPOLED_CHEM_POL_2_ROUNDS.0.dpt,"electropoled, chem pol 2 rounds",1537.1,0.04111,0.01911,1545,amide II (N-H + C-N)  /  PPy ring C=C-C-N
+chempol,ELECTROPOLED_CHEM_POL_2_ROUNDS.0.dpt,"electropoled, chem pol 2 rounds",1454.2,0.02312,0.00908,1455,CH$_2$ scissor  /  PPy ring stretch
+chempol,ELECTROPOLED_CHEM_POL_2_ROUNDS.0.dpt,"electropoled, chem pol 2 rounds",1406.0,0.01984,0.00252,1400,COO$^-$ symmetric  /  CH$_3$ bend
+chempol,ELECTROPOLED_CHEM_POL_2_ROUNDS.0.dpt,"electropoled, chem pol 2 rounds",1182.2,0.02755,0.00662,1165,PPy C-N / ring breathing  /  S=O asym (DBS dopant)
+chempol,ELECTROPOLED_CHEM_POL_2_ROUNDS.0.dpt,"electropoled, chem pol 2 rounds",1103.2,0.06244,0.0621,1095,C-H in-plane  /  ClO$_4^-$ from LiClO$_4$ (ambiguous)
+chempol,ELECTROPOLED_CHEM_POL_2_ROUNDS.0.dpt,"electropoled, chem pol 2 rounds",1039.5,0.04424,0.00219,1040,PPy =C-H in-plane  /  S=O sym (DBS)  /  C-O (ambiguous)
+chempol,ELECTROPOLED_CHEM_POL_2_ROUNDS.0.dpt,"electropoled, chem pol 2 rounds",1010.6,0.02939,0.00263,1040,PPy =C-H in-plane  /  S=O sym (DBS)  /  C-O (ambiguous)
+chempol,ELECTROPOLED_CHEM_POL_2_ROUNDS.0.dpt,"electropoled, chem pol 2 rounds",831.2,0.0048,0.00463,820,C-H out-of-plane / ring wag
+freezedried,8.25.26-Freeze-dried-electropol-fixed-n.2.dpt,"8.25.26 freeze-dried electropoled, fixed",1780.1,0.28809,0.28701,1790,C=O ABOVE the ester range - anhydride / lactone / over-oxidised PPy carbonyl
+freezedried,8.25.26-Freeze-dried-electropol-fixed-n.2.dpt,"8.25.26 freeze-dried electropoled, fixed",1533.3,0.13061,0.13046,1545,amide II (N-H + C-N)  /  PPy ring C=C-C-N
+freezedried,8.25.26-Freeze-dried-electropol-fixed-n.2.dpt,"8.25.26 freeze-dried electropoled, fixed",1448.4,0.08804,0.02092,1455,CH$_2$ scissor  /  PPy ring stretch
+freezedried,8.25.26-Freeze-dried-electropol-fixed-n.2.dpt,"8.25.26 freeze-dried electropoled, fixed",1386.7,0.085,0.04607,1400,COO$^-$ symmetric  /  CH$_3$ bend
+freezedried,8.25.26-Freeze-dried-electropol-fixed-n.2.dpt,"8.25.26 freeze-dried electropoled, fixed",1353.9,0.08308,0.02622,1330,collagen CH$_2$ wag (proline)  /  PPy C-N stretch
+freezedried,8.25.26-Freeze-dried-electropol-fixed-n.2.dpt,"8.25.26 freeze-dried electropoled, fixed",1284.5,0.05369,0.02056,1240,"amide III (C-N + N-H)  /  C-O, C-N stretch"
+freezedried,8.25.26-Freeze-dried-electropol-fixed-n.2.dpt,"8.25.26 freeze-dried electropoled, fixed",1166.8,0.21006,0.04966,1165,PPy C-N / ring breathing  /  S=O asym (DBS dopant)
+freezedried,8.25.26-Freeze-dried-electropol-fixed-n.2.dpt,"8.25.26 freeze-dried electropoled, fixed",1112.8,0.22874,0.06634,1095,C-H in-plane  /  ClO$_4^-$ from LiClO$_4$ (ambiguous)
+freezedried,8.25.26-Freeze-dried-electropol-fixed-n.2.dpt,"8.25.26 freeze-dried electropoled, fixed",1029.9,0.31131,0.30974,1040,PPy =C-H in-plane  /  S=O sym (DBS)  /  C-O (ambiguous)
+freezedried,8.25.26-Freeze-dried-electropol-fixed-n.2.dpt,"8.25.26 freeze-dried electropoled, fixed",960.5,0.06644,0.0337,965,PPy ring out-of-plane deformation
+freezedried,8.25.26-Freeze-dried-electropol-fixed-n.2.dpt,"8.25.26 freeze-dried electropoled, fixed",883.3,0.05993,0.01181,900,PPy C-H out-of-plane wag
+freezedried,8.25.26-Freeze-dried-electropol-fixed-n.2.dpt,"8.25.26 freeze-dried electropoled, fixed",852.5,0.06094,0.06034,820,C-H out-of-plane / ring wag

@@ -76,24 +76,25 @@ def fit(name, fmin=None):
 
 
 # (type, replicate, LiClO4 name, FeCN name)
+# (type, rep, LiClO4 name, FeCN name, geometric area mm^2 = w*h one face, area_estimated?)
 SAMPLES = [
-    ("pure PPy", "A", "pure_ppy_first_test_0", "pure_ppy_fourth_test_FeCN"),
-    ("pure PPy", "B", "pure_ppy_B_LiClO4_PC_v2", "pure_ppy_B_FeCN"),
-    ("4-dunk", "A", "4dunk_pol_A_LiClO4", "4dunk_pol_A_FeCN"),
-    ("4-dunk", "B", "4dunk_pol_B_LiClO4", "4dunk_pol_B_FeCN"),
-    ("2x chem pol", "A", "2chem_pol_old_method_first_test_LiClO4_PC", "2chem_pol_old_method_second_test_FeCN"),
-    ("2x chem pol", "B", "2chem_pol_B_LiClO4", "2chem_pol_B_FeCN"),
-    ("3x chem pol", "A", "3chem_pol_A_LiClO4", "3chem_pol_A_FeCN"),
-    ("electropol\non 2x chem", "A", "electropol_on_2chem_pol_LiClO4", "electropol_on_2chem_pol_FeCN"),
-    ("decell\n(0% PPy)", "A", "decell_A_LiClO4", "decell_A_LCN"),
-    ("Pt blank", "-", "platinum_baseline_LiClO4", "platinum_baseline_FeCN"),
+    ("pure PPy", "A", "pure_ppy_first_test_0", "pure_ppy_fourth_test_FeCN", 24.0, True),
+    ("pure PPy", "B", "pure_ppy_B_LiClO4_PC_v2", "pure_ppy_B_FeCN", 32.0, False),      # 8x4
+    ("4-dunk", "A", "4dunk_pol_A_LiClO4", "4dunk_pol_A_FeCN", 24.0, False),            # 6x4
+    ("4-dunk", "B", "4dunk_pol_B_LiClO4", "4dunk_pol_B_FeCN", 20.0, False),            # 5x4
+    ("2x chem pol", "A", "2chem_pol_old_method_first_test_LiClO4_PC", "2chem_pol_old_method_second_test_FeCN", 16.0, False),  # 4x4
+    ("2x chem pol", "B", "2chem_pol_B_LiClO4", "2chem_pol_B_FeCN", 7.0, False),        # 2x3.5
+    ("3x chem pol", "A", "3chem_pol_A_LiClO4", "3chem_pol_A_FeCN", 16.0, True),
+    ("electropol\non 2x chem", "A", "electropol_on_2chem_pol_LiClO4", "electropol_on_2chem_pol_FeCN", 15.0, False),  # 6x2.5
+    ("decell\n(0% PPy)", "A", "decell_A_LiClO4", "decell_A_LCN", 10.0, False),         # 5x2
+    ("Pt blank", "-", "platinum_baseline_LiClO4", "platinum_baseline_FeCN", 2.0, True),  # wire, small
 ]
 
 records = []
-for typ, rep, lic, fec in SAMPLES:
+for typ, rep, lic, fec, area, est in SAMPLES:
     rl = fit(lic, fmin=None)
     rf = fit(fec, fmin=1.0)
-    records.append(dict(typ=typ, rep=rep, lic=rl, fec=rf))
+    records.append(dict(typ=typ, rep=rep, lic=rl, fec=rf, area_cm2=area / 100.0, area_est=est))
 
 # =========================================================== FIG 11: circuit
 fig, ax = plt.subplots(figsize=(12, 6))
@@ -188,17 +189,83 @@ for elec, key, col, dx in [("LiClO4/PC", "lic", "#2c6fbb", -0.13), ("aq. FeCN", 
                         textcoords="offset points", ha="center", color=col)
 ax.set_xticks(range(len(types)))
 ax.set_xticklabels(types, fontsize=9.5)
-ax.set_yscale("log")
+ax.set_ylim(bottom=0)
 ax.set_ylabel("fitted series resistance  R$_s$  / Ohm", fontsize=11)
 ax.set_title("Fitted R$_s$ by sample type  (individual runs)", fontsize=13)
-ax.grid(axis="y", alpha=.3, which="both")
+ax.grid(axis="y", alpha=.3)
 ax.legend(fontsize=10, title="electrolyte")
 plt.tight_layout()
 plt.savefig(f"{OUT}/12_Rs_by_type.png", dpi=120)
 plt.close()
 
-# =========================================================== printout
-print(f"{'type':<16}{'rep':<12}{'Rs LiClO4':>11}{'Rs FeCN':>10}{'fitLiC%':>9}{'fitFeCN%':>10}")
+# =========================================================== FIG 14: FeCN Rct by type
+# charge-transfer resistance of the ferri/ferrocyanide probe = interfacial electron-transfer
+# (lower Rct = more accessible electroactive surface / faster kinetics)
+rct_type = {}
 for r in records:
-    print(f"{r['typ'].replace(chr(10),' '):<16}{r['rep']:<12}{r['lic']['Rs']:>11.0f}{r['fec']['Rs']:>10.0f}"
-          f"{r['lic']['rmse']:>9.1f}{r['fec']['rmse']:>10.1f}")
+    rct_type.setdefault(r["typ"], []).append(r["fec"]["Rct"])
+rct_types = sorted(rct_type, key=lambda t: np.mean(rct_type[t]))     # low Rct (fast) -> high
+rct_xpos = {t: i for i, t in enumerate(rct_types)}
+
+fig, ax = plt.subplots(figsize=(13, 6.5))
+per_type = {}
+for r in records:
+    per_type.setdefault(r["typ"], []).append(r)
+for r in records:
+    x = rct_xpos[r["typ"]]
+    y = r["fec"]["Rct"]
+    ax.scatter(x, y, s=140, color="#e07b39", edgecolor="k", lw=.8, zorder=3)
+    if len(per_type[r["typ"]]) > 1:
+        ax.annotate(r["rep"], (x, y), fontsize=8, xytext=(0, 9),
+                    textcoords="offset points", ha="center", color="#8c2d04")
+ax.set_xticks(range(len(rct_types)))
+ax.set_xticklabels(rct_types, fontsize=9.5)
+ax.set_ylim(bottom=0)
+ax.set_ylabel("fitted charge-transfer resistance  R$_{ct}$  / Ohm  (aq. FeCN)", fontsize=11)
+ax.set_title("FeCN R$_{ct}$ by sample type  (raw; individual runs; lower = more accessible electroactive surface)",
+             fontsize=12)
+ax.grid(axis="y", alpha=.3)
+plt.tight_layout()
+plt.savefig(f"{OUT}/14_Rct_FeCN_by_type.png", dpi=120)
+plt.close()
+
+# =========================================================== FIG 15: AREA-NORMALIZED FeCN Rct
+# specific charge-transfer resistance = Rct * A  (Ohm.cm^2) -> removes electrode-area effect;
+# reflects intrinsic per-area kinetics x surface roughness (lower = intrinsically more active).
+sp_type = {}
+for r in records:
+    r["fec"]["Rct_sp"] = r["fec"]["Rct"] * r["area_cm2"]     # Ohm.cm^2
+    sp_type.setdefault(r["typ"], []).append(r["fec"]["Rct_sp"])
+sp_types = sorted(sp_type, key=lambda t: np.mean(sp_type[t]))
+sp_xpos = {t: i for i, t in enumerate(sp_types)}
+
+fig, ax = plt.subplots(figsize=(13, 6.5))
+for r in records:
+    x = sp_xpos[r["typ"]]
+    y = r["fec"]["Rct_sp"]
+    if r["area_est"]:
+        ax.scatter(x, y, s=150, facecolor="none", edgecolor="#8c2d04", lw=1.8, zorder=3,
+                   marker="s", label="estimated area" if "estimated area" not in ax.get_legend_handles_labels()[1] else None)
+    else:
+        ax.scatter(x, y, s=140, color="#e07b39", edgecolor="k", lw=.8, zorder=3,
+                   label="measured area" if "measured area" not in ax.get_legend_handles_labels()[1] else None)
+    if len(per_type[r["typ"]]) > 1:
+        ax.annotate(r["rep"], (x, y), fontsize=8, xytext=(7, 0),
+                    textcoords="offset points", va="center", color="#8c2d04")
+ax.set_xticks(range(len(sp_types)))
+ax.set_xticklabels(sp_types, fontsize=9.5)
+ax.set_ylim(bottom=0)
+ax.set_ylabel(r"specific charge-transfer resistance  R$_{ct}\cdot A$  / $\Omega\cdot$cm$^2$  (aq. FeCN)", fontsize=11)
+ax.set_title("Area-normalized FeCN R$_{ct}$  (individual runs; lower = intrinsically more active per unit area)",
+             fontsize=12)
+ax.grid(axis="y", alpha=.3)
+ax.legend(fontsize=9.5)
+plt.tight_layout()
+plt.savefig(f"{OUT}/15_Rct_FeCN_normalized.png", dpi=120)
+plt.close()
+
+# =========================================================== printout
+print(f"{'type':<16}{'rep':<12}{'A/cm2':>7}{'Rs_FeCN':>9}{'Rct_FeCN':>9}{'Rct*A/Ohm.cm2':>15}{'est?':>6}")
+for r in sorted(records, key=lambda r: r['fec']['Rct_sp']):
+    print(f"{r['typ'].replace(chr(10),' '):<16}{r['rep']:<12}{r['area_cm2']:>7.2f}{r['fec']['Rs']:>9.0f}"
+          f"{r['fec']['Rct']:>9.0f}{r['fec']['Rct_sp']:>15.1f}{'  est' if r['area_est'] else '':>6}")

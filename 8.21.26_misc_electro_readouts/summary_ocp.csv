@@ -1,0 +1,5 @@
+run,label,duration_s,E_start_mV,E_end_mV,E_settled_mV,E_sd_mV,drift_mV,span_mV
+8.17.26-OCP_agwire_vs_agref_1M_NaCl.csv,"Ag wire vs Ag/AgCl reference, 1 M NaCl",502.4,-125.743,-126.60199999999999,-126.60200000000002,2.7755575615628914e-14,-0.8589999999999987,0.9369999999999934
+8.17.26-OCP_Agwirevs_standardAgAgCl_neg25C_0.3Mppy_EGH2O.csv,"Ag wire vs Ag/AgCl, -25 C bath, BEFORE run",250.1,-211.134,-120.274,-122.19282362728785,0.8824287344531045,90.85999999999999,153.4378
+8.17.26-OCP_Agwirevs_standardAgAgCl_neg25C_0.3Mppy_EGH2O-after-run.csv,"Ag wire vs Ag/AgCl, -25 C bath, AFTER run",600.0,-415.196,-413.01,-413.11329783693844,0.046268508230645,2.1860000000000213,5.3120000000000385
+8.17.26-OCP_ppychivk_vs_Agwire_neg25C_0.3Mppy_EGH2O.csv,"PPy-chicken working electrode vs Ag wire, -25 C bath",1074.9,-61.6016,136.29,137.7759783333333,1.4973915134428117,197.8916,5078.296

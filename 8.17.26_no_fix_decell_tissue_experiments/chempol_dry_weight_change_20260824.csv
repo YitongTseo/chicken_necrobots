@@ -1,0 +1,9 @@
+row,sample,type,acid,fixed,decell_mg,chempol_mg,delta_mg,pct,slip
+2,S1,500um ALONG fixed,False,True,5.4,4.6,-0.8,-14.8148,False
+3,S2,500um ALONG fixed,False,True,6.2,6.2,0.0,0.0,False
+4,S3,500um ALONG no fix,False,False,3.6,3.4,-0.2,-5.5556,False
+5,S4,500um ALONG no fix,False,False,3.1,2.6,-0.5,-16.129,False
+6,S5,Acetic acid 500um ALONG no fix,True,False,4.3,3.9,-0.4,-9.3023,False
+7,S6,Acetic acid 500um ALONG fixed,True,True,3.8,3.4,-0.4,-10.5263,False
+8,S7,Acetic acid 500um ALONG fixed,True,True,6.0,5.1,-0.9,-15.0,False
+9,S8,Acetic acid 500um ALONG no fix,True,False,2.2,2.1,-0.1,-4.5455,True
