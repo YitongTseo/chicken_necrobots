@@ -58,6 +58,42 @@ per scan -> 1600.03 s/cycle at 2.5 mV/s, 4800.1 s for 3 cycles.
             Note the scope-log filenames: F is "..._ALONG_1000um_..." and G is
             "..._after_electropol_...", whereas the potentiostat exports call G
             "secondtime-afterelectropol". Header offsets 532-534 s (artifact, t0 = 0).
+  SAMPLE H  2026-09-29  SQUISHED tissue, DRIED                 L0 4.0 mm, 1.8 x 0.1050 mm
+            Thickness CORRECTED 2026-09-29 from the 0.0550 mm first entered; stress
+            figures made with the old value were 1.91x too high.
+            Scope logs live in ../9.29.26_squished_dried_tissues. At 0.189 mm^2 it is the
+            smallest cross-section yet, 0.73x sample E. TWO CV cycles, both logs on CH2
+            and both COMPLETE (FORCE 3317 s, LENGTH 3281 s of the 3200 s protocol).
+            NO potentiostat export exists yet, so the potential is synthesized from the
+            protocol, as for sample D; no current, so no i-vs-E.
+            FORCE cycle 1 is not an actuation loop: the trace sheds 31 mN of pretension
+            in one smooth sigmoid at 600-800 s (3.45 -> 2.90 V, on the way down to -1 V)
+            and then steps UP 49 mV (2.8 mN) between two samples at 805.5 s, just past
+            the turning point. Cycle 2 shows neither, so read cycle 2.
+  SAMPLE I  2026-09-29  SQUISHED tissue, DRIED - TAKE 2        L0 4.0 mm, 2.7 x 0.1470 mm
+            Same folder, same protocol as H: TWO cycles, both logs on CH2 and both
+            COMPLETE (FORCE 3244 s in the folder copy, LENGTH 3548 s), potential
+            synthesized. FORCE cycle 1 repeats H's artefact almost to the second: the
+            trace falls 3.58 -> 2.88 V (~40 mN) at 600-800 s with a 50 mV step UP between
+            two samples at 737.6 s. Read cycle 2. Seeing it twice, at the same point of
+            the first cathodic sweep, makes a one-off grip slip an unlikely explanation.
+  SAMPLE J  2026-09-30  SQUISHED tissue, -40 C, NOT dried, cycled in LiTFSI-PC
+                        L0 3.6 mm, 3.1 x 0.1570 mm
+  SAMPLE K  2026-10-01  SQUISHED tissue, -40 C, DRIED, cycled in LiTFSI-PC
+                        L0 2.3 mm, 4.3 x 0.1085 mm
+            The first two samples cycled in LiTFSI / propylene carbonate instead of the
+            aqueous electrolyte. Same folder as H/I (../9.29.26_squished_dried_tissues),
+            TWO cycles, all four logs on CH2 and all COMPLETE. NO potentiostat export
+            exists yet, so the potential is synthesized (+1 -> -1 -> +1 V, 2.5 mV/s) -
+            which ASSUMES the LiTFSI-PC runs used the same window as every aqueous run.
+            The traces do repeat at 1600 s, which fixes the cycle length but not the
+            voltage limits. No current, so no i-vs-E.
+            Unlike every aqueous sample these traces have TWO extrema per half-cycle
+            pair (a double hump per 1600 s), so the loops are figure-eights rather than
+            single lobes and "swing" is the full max-min of that shape.
+            K is wider than it is long (4.3 vs 2.3 mm) - entered as given.
+            K's LENGTH log runs to 5322 s, 2122 s past the end of the protocol; the
+            pipeline only uses 0-3200 s.
 
 TIMEBASE - t0 = 0 for scope and potentiostat alike, the standing convention for this rig.
 Every PalmSens header here reports its "Date and time measurement" ~510 s AFTER the scope
@@ -197,6 +233,58 @@ SAMPLES = {
                 scope="9.17.26_neg40C_squished_after_electropol_LENGTH_scope_log_20260917_155153.csv",
                 pot="9.17.26-neg40C-squished-secondtime-afterelectropol-1000um-ALONG-LENGTH.csv",
                 channel="ch2_MEAN_V"),
+        }),
+    "20260929_squished_dried": dict(
+        title="2026-09-29 squished, dried chicken + PPy",
+        short="09.29 SQUISHED DRIED",
+        L0=4.0, W=1.8, T=0.1050, n_cycles=2,
+        scope_dir="../9.29.26_squished_dried_tissues/",
+        runs={
+            "FORCE": dict(
+                scope="9.29.26_dried_chicken_tissue_FORCE_scope_log_20260929_133513.csv",
+                pot=None, channel="ch2_MEAN_V"),
+            "LENGTH": dict(
+                scope="9.29.26_dried_chicken_tissue_LENGTH_scope_log_20260929_143517.csv",
+                pot=None, channel="ch2_MEAN_V"),
+        }),
+    "20260929_squished_dried_take2": dict(
+        title="2026-09-29 squished, dried chicken + PPy - take 2",
+        short="09.29 SQUISHED DRIED TAKE 2",
+        L0=4.0, W=2.7, T=0.1470, n_cycles=2,
+        scope_dir="../9.29.26_squished_dried_tissues/",
+        runs={
+            "FORCE": dict(
+                scope="9.29.26_dried_chicken_tissue_take2_FORCE_scope_log_20260929_164552.csv",
+                pot=None, channel="ch2_MEAN_V"),
+            "LENGTH": dict(
+                scope="9.29.26_dried_chicken_tissue_take2_LENGTH_scope_log_20260929_174155.csv",
+                pot=None, channel="ch2_MEAN_V"),
+        }),
+    "20260930_LiTFSI_PC_nodry": dict(
+        title="2026-09-30 squished chicken + PPy, -40 C, NOT dried, in LiTFSI-PC",
+        short="09.30 LiTFSI-PC NO-DRY",
+        L0=3.6, W=3.1, T=0.1570, n_cycles=2,
+        scope_dir="../9.29.26_squished_dried_tissues/",
+        runs={
+            "FORCE": dict(
+                scope="9.30.26_LiTFSI-PC_neg40C_nodry_chicken_FORCE_scope_log_20260930_151244.csv",
+                pot=None, channel="ch2_MEAN_V"),
+            "LENGTH": dict(
+                scope="9.30.26_LiTFSI-PC_neg40C_nodry_chicken_LENGTH_scope_log_20260930_160826.csv",
+                pot=None, channel="ch2_MEAN_V"),
+        }),
+    "20261001_LiTFSI_PC_dried": dict(
+        title="2026-10-01 squished chicken + PPy, -40 C, DRIED, in LiTFSI-PC",
+        short="10.01 LiTFSI-PC DRIED",
+        L0=2.3, W=4.3, T=0.1085, n_cycles=2,
+        scope_dir="../9.29.26_squished_dried_tissues/",
+        runs={
+            "FORCE": dict(
+                scope="10.01.26_LiTFSI-PC_neg40C_dried_chicken_FORCE_scope_log_20261001_124452.csv",
+                pot=None, channel="ch2_MEAN_V"),
+            "LENGTH": dict(
+                scope="10.01.26_LiTFSI-PC_neg40C_dried_chicken_LENGTH_scope_log_20261001_134041.csv",
+                pot=None, channel="ch2_MEAN_V"),
         }),
 }
 

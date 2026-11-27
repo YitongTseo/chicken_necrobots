@@ -1,0 +1,31 @@
+=== ALONG 4 - 1000 cycle (the ALONG #4 piece, 11-16, after its marathon): +/-0.7 V, 20 s per phase, LENGTH. scope 2026-11-16 18:12:17.135549 for 14.00 h (105026 samples, 5 spikes replaced); pot 11.16.26-ALONG-FORC-LONGTERM.csv: 2 MultiStep block(s) (the longest used; the other 213 pts at 18:11:51 = aborted start), stamped 2026-11-16 18:12:22 (= scope t 4.9 s), 80001 pts, 40000 s, CE recorded
+dims L0 3.8 x W 3.0 x T 0.0935 mm
+GLITCHES: 20 scope samples more than 25 um off the 100 s rolling median, bridged linearly (t = 6711..6721 s = 1.86 h; excursion to +395 um)
+TIMEBASE: ripple period on the scope clock 40.5326 s vs 40.000 s on the potentiostat clock -> potentiostat time runs +1.331 % long on the scope clock (+532.6 s over 1000 cycles). Check: ripple stops at scope t 40541 s; stamp + 1000 x 40.533 = 40537 s; stamp + 40000 = 40005 s. Each instrument is binned on its own clock.
+SYNC (tracked): switch delay vs stamp + k x 40.533 s wanders -18.52 .. -4.89 s (first window -5.27 s, corr 0.82-0.90, all >0: length RISES at +0.7 V). Implied local period 40.189-40.876 s on the scope clock (potentiostat nominal 40.000 s), i.e. the potentiostat's real step time wanders +0.5 .. +2.2 % over the run. Every cycle below is cut at its own tracked edges; cycle 1 starts at scope t -0.4 s, cycle 1000 ends at 40522.5 s (ripple stops 40541 s).
+
+1000 cycles analysed. Cycle 1 (first oxidation from the rested state): swing 1.95 um vs cycles 2-26 mean 2.47 um
+RETENTION (mean of cycles 2-26 -> mean of the last 25):
+  swing_um                  2.47 ->     1.606 um                 retained   65.0 %
+  swing_edge_um            2.404 ->      1.55 um                 retained   64.5 %
+  amp_sine_um              2.308 ->     1.514 um                 retained   65.6 %
+  strain_pct             0.06501 ->   0.04227 %                  retained   65.0 %
+  Q_plus_mC                20.22 ->     21.23 mC                 retained  105.0 %
+  Q_minus_mC              -16.95 ->    -18.28 mC                 retained  107.8 %
+  i_peak_minus_mA         -1.185 ->    -1.279 mA                 retained  107.9 %
+  i_plateau_minus_mA     -0.7698 ->   -0.8385 mA                 retained  108.9 %
+  swing_per_mC            0.1461 ->   0.08786 um/mC              retained   60.2 %
+  strain_per_QV         0.004097 ->  0.002464 % per C/cm3        retained   60.2 %
+  decomposition: charge 1.078 x efficiency 0.602 = 0.649 vs observed swing retention 0.650
+  charge balance -Q-/Q+: early 0.839, late 0.861; total |Q-| 18.60 C, net +2.275 C
+  CE potential envelope: -1.95 .. +2.12 V (first cycle -1.80..+2.10, last -1.61..+2.11)
+  swing vs cycle, exponential to floor: floor 0.827 um, tau 1062 cycles, R2 0.83
+  cycle-to-cycle scatter of the swing: sd 0.127 um (5 % of the early swing), lag-1 autocorrelation +0.04 -> white noise on the max-min metric (scope noise), not the actuator varying; read the 25-cycle median.
+  swing vs cycle, linear: -1.059 um per 1000 cycles (-42.9 % of the early swing per 1000 cycles)
+
+CREEP (per-cycle mean length): -0.16 -> -10.28 um over 11.25 h = -0.266 % of L0; minimum -15.95 um at 3.78 h
+  linear          R2 0.0149  params [-12.4265   0.    ]
+  log             R2 0.0996  params [-6.3564 -0.9829]
+  power           R2 0.1072  params [ 46469.458  -46479.8397      0.    ]
+  exp-saturating  R2 0.5133  params [   2.3504  -14.8335 1894.7928]
+unpowered tail (cell off, 2.80 h): length -10.82 -> -5.82 um

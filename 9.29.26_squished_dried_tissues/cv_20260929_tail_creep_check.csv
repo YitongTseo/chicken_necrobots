@@ -1,0 +1,9 @@
+run,method,slope_per_ks,unit,c2_swing,normalised,norm_unit,end_gap
+FORCE,endpoint,1.65234,mN,10.98604,58.1272,kPa,-0.00319
+FORCE,trough,2.99659,mN,11.60552,61.40486,kPa,-2.15365
+FORCE,phase-matched,1.98413,mN,10.82205,57.2595,kPa,-0.53396
+FORCE,tail,26.07141,mN,39.06754,206.70657,kPa,-39.06754
+LENGTH,endpoint,0.01132,mm,0.02533,0.63335,%,1e-05
+LENGTH,trough,0.01257,mm,0.02558,0.63947,%,-0.00199
+LENGTH,phase-matched,0.01215,mm,0.02515,0.62868,%,-0.00132
+LENGTH,tail,0.0549,mm,0.07025,1.75632,%,-0.06971

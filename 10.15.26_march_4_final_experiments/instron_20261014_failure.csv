@@ -1,0 +1,13 @@
+,value
+peak_load_mN,498.3773
+UTS_kPa,794.6066
+ext_at_peak_mm,0.8428
+strain_at_UTS_pct,21.0695
+strain_at_UTS_from_zero_load_pct,17.6548
+ext_at_failure_mm,3.8026
+strain_at_failure_pct,95.0662
+linear_modulus_MPa,8.1707
+zero_load_ext_mm,0.1366
+toughness_to_UTS_kJ_per_m3,65.9766
+toughness_to_failure_kJ_per_m3,372.9016
+pull_rate_mm_per_s,0.025

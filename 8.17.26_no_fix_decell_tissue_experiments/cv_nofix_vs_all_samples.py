@@ -53,6 +53,46 @@ so force/stress are CYCLE 2 (4.98 mN; cycle 1 was 5.17), and its LENGTH log stop
 The same construct was then squashed again (L0 3.0, 2.8 x 0.100 mm) and re-run; that
 second measurement is in cv_force_length_per_cycle.csv but deliberately NOT plotted here.
 
+2026-09-29: added the 2026-09-29 SQUISHED, DRIED slice (L0 4.0 mm, 1.8 x 0.0550 mm =
+0.099 mm^2, the smallest cross-section yet at 0.38x the 09.12 one), drawn as a red triangle
+and now the highlighted point. Two-cycle run, both scope logs complete, so force/stress AND
+displacement/strain are CYCLE 2 (10.9 mN, 0.0254 mm). No PalmSens export exists yet, so
+its potential is the synthesized protocol triangle, as for 08.27.
+Its 110 kPa is the new stress record, but that is the area talking: raw force (10.9 mN)
+is mid-pack and about half of 09.12's 21.1 mN. A 0.055 mm thickness also carries the
+largest relative measurement error of any sample - 0.01 mm of caliper error moves the
+stress by 18 %.
+Its FORCE cycle 1 (25.3 mN) is NOT an actuation swing: the trace sheds 31 mN of pretension
+in one smooth step at 600-800 s and jumps 2.8 mN at 805 s. Cycle 2 shows neither.
+
+2026-09-29 (later): the 09.29 thickness was CORRECTED to 0.1050 mm (not 0.0550), so its
+area is 0.189 mm^2 and its cycle-2 stress is 57.7 kPa, not 110 kPa - the paragraph above is
+kept as a record but its stress numbers are superseded. 09.12's 81 kPa is the stress
+record again. Force, displacement and strain do not depend on thickness and are unchanged.
+Also added 09.29 TAKE 2 (L0 4.0 mm, 2.7 x 0.1470 mm = 0.397 mm^2), drawn as a gold
+inverted triangle and now the highlighted point. Same protocol: two cycles, both logs
+complete, synthesized potential, values are CYCLE 2 (17.9 mN, 0.0272 mm). Its FORCE cycle 1
+(33.7 mN) repeats take 1's artefact - pretension collapses at 600-800 s with a 50 mV step
+at 737.6 s - so it is not an actuation swing either.
+
+2026-10-07: added the first two samples cycled in LiTFSI / propylene carbonate, both squished
+and polymerised at -40 C: 09.30 NOT dried (L0 3.6 mm, 3.1 x 0.1570 mm = 0.487 mm^2), a
+blue-violet left triangle, and 10.01 DRIED (L0 2.3 mm, 4.3 x 0.1085 mm = 0.467 mm^2), a
+dark-green right triangle; both are highlighted. Two-cycle runs, all four scope logs
+complete, so every value is CYCLE 2 (09.30: 18.6 mN, 0.0486 mm; 10.01: 4.95 mN, 0.0178 mm).
+No PalmSens export exists, so the potential is the synthesized +1 -> -1 -> +1 V triangle -
+an ASSUMPTION that the LiTFSI-PC runs used the aqueous window. The swing is a max-min over
+the cycle, so it does not depend on the voltage limits, only on the 1600 s cycle length,
+which the traces confirm.
+These two are the only points NOT in the aqueous electrolyte, and their loops are double-
+humped (two maxima per cycle), so their swing is the envelope of a figure-eight rather than
+a single expansion/contraction stroke - not strictly the same quantity as the other points.
+
+2026-10-15: `--no-litfsi` redraws the figure as it stood BEFORE the LiTFSI-PC runs - the
+09.30 / 10.01 points are dropped from every panel, ranking and correlation, and the two
+09.29 dried takes become the highlighted pair. Output goes to the 9.29 folder as
+cv_20260929_dried_vs_all_samples_preLiTFSI.png / .csv; the default run is unchanged.
+
 Caveats worth keeping in view:
   * The correction pipelines differ slightly. The 6.16 formalin notebooks and the 6.22
     needle-thru notebooks use a global linear-slippage fit across all three scans; the
@@ -76,6 +116,7 @@ Caveats worth keeping in view:
     here is the stable one.
 """
 
+import sys
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -130,7 +171,37 @@ NEG40 = pd.DataFrame([
     dict(label="09.17 -40C SQUISHED", L0=3.8, W=3.5, T=0.1200,
          force_mN=4.9828, disp_mm=0.0164),
 ])
-FOCUS = "09.17 -40C SQUISHED"     # the newest point, highlighted throughout
+# 9.29.26 squished, DRIED - force and displacement both CYCLE 2 (last of a 2-cycle run,
+# both logs complete) of cv_force_length_per_cycle.csv. Potential synthesized.
+# Geometry given 2026-09-29.
+DRIED = pd.DataFrame([
+    dict(label="09.29 SQUISHED DRIED", L0=4.0, W=1.8, T=0.1050,
+         force_mN=10.9057, disp_mm=0.0254),
+])
+# 9.29.26 squished, DRIED, TAKE 2 - same bookkeeping as take 1 (cycle 2 of 2, synthesized
+# potential). Geometry given 2026-09-29.
+DRIED2 = pd.DataFrame([
+    dict(label="09.29 SQUISHED DRIED TAKE 2", L0=4.0, W=2.7, T=0.1470,
+         force_mN=17.9304, disp_mm=0.0272),
+])
+# 9.30.26 / 10.01.26 squished, -40 C, cycled in LiTFSI-PC (not dried / dried) - force and
+# displacement both CYCLE 2 (last of a 2-cycle run, all logs complete) of
+# cv_force_length_per_cycle.csv. Potential synthesized. Geometry given 2026-10-07.
+LITFSI_WET = pd.DataFrame([
+    dict(label="09.30 LiTFSI-PC NO-DRY", L0=3.6, W=3.1, T=0.1570,
+         force_mN=18.6204, disp_mm=0.0486),
+])
+LITFSI_DRY = pd.DataFrame([
+    dict(label="10.01 LiTFSI-PC DRIED", L0=2.3, W=4.3, T=0.1085,
+         force_mN=4.9523, disp_mm=0.0178),
+])
+FOCUS = ("09.30 LiTFSI-PC NO-DRY", "10.01 LiTFSI-PC DRIED")   # newest points, highlighted
+NO_LITFSI = "--no-litfsi" in sys.argv     # redraw as if the LiTFSI-PC runs hadn't happened
+if NO_LITFSI:
+    FOCUS = ("09.29 SQUISHED DRIED", "09.29 SQUISHED DRIED TAKE 2")
+    LITFSI_WET, LITFSI_DRY = LITFSI_WET.iloc[0:0], LITFSI_DRY.iloc[0:0]
+OUT = ("../9.29.26_squished_dried_tissues/cv_20260929_dried_vs_all_samples_preLiTFSI"
+       if NO_LITFSI else "cv_nofix_vs_all_samples")
 SPECIAL = "08.25 F-D FIXED"       # force-only, its own marker everywhere
 
 # date + one/two-word condition, used for every on-plot point label
@@ -149,17 +220,23 @@ TAG = {
     "08.27 ACETIC NO-FIX": "08.27  acetic acid, -30C",
     "09.12 SQUISHED FIXED": "09.12  squished, -30C",
     "09.17 -40C SQUISHED": "-40C squished",
+    "09.29 SQUISHED DRIED": "09.29  squished, dried",
+    "09.29 SQUISHED DRIED TAKE 2": "09.29  dried, take 2",
+    "09.30 LiTFSI-PC NO-DRY": "09.30  LiTFSI-PC, not dried",
+    "10.01 LiTFSI-PC DRIED": "10.01  LiTFSI-PC, dried",
 }
 
-for df in (FORMALIN, NEEDLE, PRIOR, NEW, FIXED_FD, ACETIC, SQUISHED, NEG40):
+for df in (FORMALIN, NEEDLE, PRIOR, NEW, FIXED_FD, ACETIC, SQUISHED, NEG40, DRIED, DRIED2,
+           LITFSI_WET, LITFSI_DRY):
     df["area_mm2"] = df["W"] * df["T"]
     df["stress_kPa"] = df["force_mN"] / df["area_mm2"]      # 1 mN/mm^2 = 1 kPa
     df["strain_pct"] = df["disp_mm"] / df["L0"] * 100.0
 
-allx = pd.concat([FORMALIN, NEEDLE, PRIOR, NEW, FIXED_FD, ACETIC, SQUISHED, NEG40],
-                 ignore_index=True)
+allx = pd.concat([FORMALIN, NEEDLE, PRIOR, NEW, FIXED_FD, ACETIC, SQUISHED, NEG40, DRIED, DRIED2,
+                  LITFSI_WET, LITFSI_DRY], ignore_index=True)
 allx["tag"] = allx["label"].map(TAG)
-NEWEST = pd.concat([NEW, FIXED_FD, ACETIC, SQUISHED, NEG40], ignore_index=True)
+NEWEST = pd.concat([NEW, FIXED_FD, ACETIC, SQUISHED, NEG40, DRIED, DRIED2,
+                    LITFSI_WET, LITFSI_DRY], ignore_index=True)
 prev = pd.concat([FORMALIN, NEEDLE, PRIOR], ignore_index=True)
 cols = ["label", "L0", "W", "T", "area_mm2", "force_mN", "disp_mm",
         "stress_kPa", "strain_pct"]
@@ -188,7 +265,7 @@ for resp in ["strain_pct", "stress_kPa", "force_mN", "disp_mm"]:
           f"   all samples r={b[0]:+.3f} (p={b[1]:.3f}, n={len(pool)})")
 
 print("\n=== out-of-sample check: fit on the 5 formalin samples, predict the 08.xx points ===")
-print("    (08.18 / 08.21 / 08.27 / 09.12 / 09.17 are extrapolation - below the fitted area range;")
+print("    (08.18 / 08.21 / 08.27 / 09.12 / 09.17 / 09.29 / 09.30 / 10.01 are extrapolation - below the fitted area range;")
 print("     08.25 is interpolation - inside it)")
 for _, row in NEWEST.iterrows():
     print(f"  -- {row['label']} --")
@@ -225,7 +302,11 @@ GROUPS = [
     (FIXED_FD,      "08.25 freeze-dried FIXED (force only)",       "#7d5ba6", "h", 300),
     (ACETIC, "08.27 acetic acid no-fix, -30C (cycle 2)",           "#2f855a", "p", 330),
     (SQUISHED, "09.12 squished fixed, -30C",                       "#d53f8c", "P", 330),
-    (NEG40,    "09.17 -40C squished (new, 2-cycle run)",           "#0f8b8d", "X", 360),
+    (NEG40,    "09.17 -40C squished (2-cycle run)",                "#0f8b8d", "X", 330),
+    (DRIED,    "09.29 squished, dried (2-cycle run)",              "#c53030", "^", 330),
+    (DRIED2,   "09.29 squished, dried TAKE 2 (2-cycle run)",       "#b7791f", "v", 330),
+    (LITFSI_WET, "09.30 LiTFSI-PC, -40C, not dried (new, 2-cycle run)", "#5a4fcf", "<", 360),
+    (LITFSI_DRY, "10.01 LiTFSI-PC, -40C, dried (new, 2-cycle run)",     "#22543d", ">", 360),
 ]
 COLOUR = {}
 for df, _, col, _, _ in GROUPS:
@@ -245,21 +326,34 @@ PANELS = [
 ]
 
 # labels the repeller keeps parking on top of a marker: (panel y key, label) -> (x, y, ha)
-MANUAL_LABEL = {("force_mN", "07.20 1000um"): (1.02, 18.0, "right"),
+MANUAL_LABEL = {("force_mN", "07.20 1000um"): (0.78, 19.6, "left"),
+                ("force_mN", "09.29 SQUISHED DRIED TAKE 2"): (-0.18, 15.6, "left"),
                 ("stress_kPa", "08.27 ACETIC NO-FIX"): (0.02, 27.0, "left"),
                 ("stress_kPa", "07.29 ALONG"): (0.95, 34.0, "right"),
                 ("stress_kPa", "07.20 1000um"): (1.02, 6.0, "right"),
                 ("stress_kPa", "08.21 NO-FIX 0.1mA"): (0.02, 15.5, "left"),
-                ("force_mN", "09.17 -40C SQUISHED"): (0.02, 1.8, "left")}
+                ("force_mN", "09.17 -40C SQUISHED"): (0.02, 1.8, "left"),
+                ("strain_pct", "09.29 SQUISHED DRIED"): (-0.22, 0.95, "left"),
+                ("disp_mm", "09.29 SQUISHED DRIED"): (4.3, 0.0385, "left"),
+                ("force_mN", "09.30 LiTFSI-PC NO-DRY"): (0.02, 25.0, "left"),
+                ("strain_pct", "09.30 LiTFSI-PC NO-DRY"): (-0.15, 1.62, "left"),
+                ("strain_pct", "10.01 LiTFSI-PC DRIED"): (-0.15, 1.12, "left")}
+if NO_LITFSI:   # without the LiTFSI points the repeller parks this one on 06.17's label
+    MANUAL_LABEL[("disp_mm", "09.29 SQUISHED DRIED")] = (5.3, 0.041, "left")
 
 for ax, xk, yk, xlab, ylab, fitline in PANELS:
     marks = []
     for df, lab, col, mk, sz in GROUPS:
+        if NO_LITFSI and "LiTFSI" in lab:
+            continue
         sub = df.dropna(subset=[xk, yk])
         if sub.empty:            # force-only point on a strain/displacement panel
             continue
         marks.append(ax.scatter(sub[xk], sub[yk], s=sz, color=col, marker=mk, ec="k", lw=0.6,
-                   zorder=9 if lab.startswith("09.17") else
+                   zorder=12 if "LiTFSI" in lab else
+                          11 if "TAKE 2" in lab else
+                          10 if lab.startswith("09.29") else
+                          9 if lab.startswith("09.17") else
                           8 if lab.startswith("09.12") else
                           7 if lab.startswith("08.27") else
                           6 if lab.startswith("08.25") else
@@ -283,7 +377,7 @@ for ax, xk, yk, xlab, ylab, fitline in PANELS:
     dx = 0.035 * (allx[xk].max() - allx[xk].min())
     texts = [ax.text(r[xk] + dx, r[yk], r["tag"], fontsize=7.6, va="center",
                      color=COLOUR[r["label"]], zorder=9,
-                     fontweight="bold" if r["label"] == FOCUS else "normal",
+                     fontweight="bold" if r["label"] in FOCUS else "normal",
                      bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.75))
              for _, r in pts.iterrows() if (yk, r["label"]) not in MANUAL_LABEL]
     for _, r in pts.iterrows():
@@ -291,6 +385,7 @@ for ax, xk, yk, xlab, ylab, fitline in PANELS:
             tx, ty, ha = MANUAL_LABEL[(yk, r["label"])]
             ax.annotate(r["tag"], (r[xk], r[yk]), xytext=(tx, ty), ha=ha, va="center",
                         fontsize=7.6, color=COLOUR[r["label"]], zorder=9,
+                        fontweight="bold" if r["label"] in FOCUS else "normal",
                         bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.75),
                         arrowprops=dict(arrowstyle="-", color="0.55", lw=0.6))
     ax.margins(x=0.12)
@@ -324,32 +419,38 @@ for ax, key, ylab in [(axes[1, 1], "strain_pct", "Strain swing (%)"),
     for i, (b, v) in enumerate(zip(bars, r[key])):
         ax.text(b.get_x() + b.get_width() / 2, v, f"{v:.3g}", ha="center",
                 va="bottom", fontsize=7.5,
-                fontweight="bold" if r["label"][i] == FOCUS else "normal")
+                fontweight="bold" if r["label"][i] in FOCUS else "normal")
     ax.set_xticks(range(len(r)))
     ax.set_xticklabels(r["tag"], rotation=40, ha="right", fontsize=7.5)
     ax.set_ylabel(ylab)
     pool = allx.dropna(subset=[key])
     rk = {lb: int((pool[key] > pool.loc[pool.label == lb, key].iloc[0]).sum()) + 1
           for lb in pool["label"]}
-    ax.set_title(f"ranked - -40C squished is #{rk[FOCUS]}, 09.12 squished is "
+    names = (("09.29 dried take 1", "09.29 dried take 2") if NO_LITFSI else
+             ("09.30 LiTFSI-PC not dried", "10.01 LiTFSI-PC dried"))
+    ax.set_title(f"ranked - {names[0]} is #{rk[FOCUS[0]]}, {names[1]} "
+                 f"is #{rk[FOCUS[1]]}, 09.12 squished is "
                  f"#{rk['09.12 SQUISHED FIXED']}, of {len(pool)}",
                  fontsize=9.5)
     ax.grid(alpha=0.3, axis="y")
     ax.legend(fontsize=7.2)
     ax.margins(y=0.14)
 
-fig.suptitle("Every measured sample vs cross-section area - newest: 09.17 -40C squished "
-             "(teal cross)\n"
+newest = ("Every sample measured BEFORE the LiTFSI-PC runs vs cross-section area - newest: "
+          "09.29 dried takes 1 / 2 (red / gold triangles; synthesized potential)" if NO_LITFSI else
+          "Every measured sample vs cross-section area - newest: 09.30 / 10.01 LiTFSI-PC "
+          "(blue-violet / dark-green side triangles; synthesized potential)")
+fig.suptitle(newest + "\n"
              "last complete cycle (cycle 3, except 08.27 both & 09.12 length = cycle 2: "
-             "logs stopped early; 09.17 force = cycle 2 of 2, length = cycle 1), "
+             "logs stopped early; 09.17 force = cycle 2 of 2, length = cycle 1; "
+             + ("09.29 runs" if NO_LITFSI else "09.29, 09.30 & 10.01 runs") + " = cycle 2 of 2), "
              "geometry measured for every point;  08.25 is FORCE-only",
              fontweight="bold", fontsize=13)
 fig.legend(handles, [l.replace(" (r=", "  (stress r=") for l in labels],
            loc="upper center", ncol=4, fontsize=8.5, bbox_to_anchor=(0.5, 0.945),
            frameon=False, markerscale=0.7)
 fig.tight_layout(rect=[0, 0, 1, 0.915])
-fig.savefig("cv_nofix_vs_all_samples.png", bbox_inches="tight")
+fig.savefig(OUT + ".png", bbox_inches="tight")
 out = allx[["tag"] + cols].rename(columns={"tag": "date_condition"})
-out.round(5).to_csv("cv_nofix_vs_all_samples.csv", index=False)
-print("\nsaved cv_nofix_vs_all_samples.png "
-      "and cv_nofix_vs_all_samples.csv")
+out.round(5).to_csv(OUT + ".csv", index=False)
+print(f"\nsaved {OUT}.png and {OUT}.csv")

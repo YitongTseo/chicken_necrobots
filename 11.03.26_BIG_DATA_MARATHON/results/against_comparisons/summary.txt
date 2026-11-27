@@ -1,0 +1,90 @@
+against_comparisons: AGAINST #2 (-30 C, 0.15 mA/cm2) [against_2] 4.05 x 5.75 x 0.155 mm vs AGAINST #3 (-30 C, 0.15 mA/cm2) [against_3] 5.1 x 6.0 x 0.143 mm
+
+FORCE: swing per square-wave block (kPa), chord per cycle
+run                    AGAINST #2 (11-12)  AGAINST #3 (11-17)
+label                                                        
+0.1 Hz (5 s)                       0.3724              0.4236
+0.05 Hz (10 s)                     1.4453              1.0113
+0.025 Hz (20 s)                    2.3836              3.4466
+0.01 Hz (50 s)                     4.9333              9.0635
+0.005 Hz (100 s)                   7.9561             16.6021
+0.0025 Hz (200 s)                 12.2232             22.0191
+0.0003333 Hz (1500 s)             39.3261             27.6297
+
+FORCE: cathodic charge per -1 V step (C/cm3)
+run                    AGAINST #2 (11-12)  AGAINST #3 (11-17)
+label                                                        
+0.1 Hz (5 s)                          4.4                 4.3
+0.05 Hz (10 s)                        8.2                 8.4
+0.025 Hz (20 s)                      14.6                16.2
+0.01 Hz (50 s)                       28.8                36.0
+0.005 Hz (100 s)                     44.8                59.2
+0.0025 Hz (200 s)                    66.7                84.9
+0.0003333 Hz (1500 s)               215.0               216.4
+
+FORCE: CV swing (kPa) by scan rate (last scan)
+run        AGAINST #2 (11-12)  AGAINST #3 (11-17)
+rate_mV_s                                        
+2.5                   11.6427             23.5394
+5.0                   10.5160             20.3645
+10.0                   7.4459             15.7615
+20.0                   5.2329              9.2949
+50.0                   2.4499              3.6125
+100.0                  1.7161              1.4922
+200.0                  0.8731              0.9097
+
+ratio AGAINST #3 (11-17) / AGAINST #2 (11-12): swing 0.1 Hz (5 s): 1.14, 0.05 Hz (10 s): 0.70, 0.025 Hz (20 s): 1.45, 0.01 Hz (50 s): 1.84, 0.005 Hz (100 s): 2.09, 0.0025 Hz (200 s): 1.80, 0.0003333 Hz (1500 s): 0.70
+ratio of cathodic charge: 0.1 Hz (5 s): 0.99, 0.05 Hz (10 s): 1.03, 0.025 Hz (20 s): 1.11, 0.01 Hz (50 s): 1.25, 0.005 Hz (100 s): 1.32, 0.0025 Hz (200 s): 1.27, 0.0003333 Hz (1500 s): 1.01
+
+LENGTH: swing per square-wave block (%), chord per cycle
+run                    AGAINST #2 (11-12)  AGAINST #3 (11-17)
+label                                                        
+0.1 Hz (5 s)                       0.0075              0.0174
+0.05 Hz (10 s)                     0.0202              0.0472
+0.025 Hz (20 s)                    0.0599              0.1024
+0.01 Hz (50 s)                     0.1391              0.2801
+0.005 Hz (100 s)                   0.3124              0.5306
+0.0025 Hz (200 s)                  0.5408              0.7892
+0.0003333 Hz (1500 s)              2.2174              1.1986
+
+LENGTH: cathodic charge per -1 V step (C/cm3)
+run                    AGAINST #2 (11-12)  AGAINST #3 (11-17)
+label                                                        
+0.1 Hz (5 s)                          NaN                 3.8
+0.05 Hz (10 s)                        NaN                 7.5
+0.025 Hz (20 s)                       NaN                14.6
+0.01 Hz (50 s)                        NaN                33.0
+0.005 Hz (100 s)                      NaN                55.0
+0.0025 Hz (200 s)                     NaN                81.5
+0.0003333 Hz (1500 s)                 NaN               208.5
+
+LENGTH: CV swing (%) by scan rate (last scan)
+run        AGAINST #2 (11-12)  AGAINST #3 (11-17)
+rate_mV_s                                        
+2.5                    0.7797              0.8049
+5.0                    0.4650              0.6625
+10.0                   0.3234              0.4682
+20.0                   0.1712              0.2221
+50.0                   0.0759              0.0903
+100.0                  0.0303              0.0488
+200.0                  0.0110              0.0243
+
+ratio AGAINST #3 (11-17) / AGAINST #2 (11-12): swing 0.1 Hz (5 s): 2.34, 0.05 Hz (10 s): 2.34, 0.025 Hz (20 s): 1.71, 0.01 Hz (50 s): 2.01, 0.005 Hz (100 s): 1.70, 0.0025 Hz (200 s): 1.46, 0.0003333 Hz (1500 s): 0.54
+ratio of cathodic charge: 0.1 Hz (5 s): nan, 0.05 Hz (10 s): nan, 0.025 Hz (20 s): nan, 0.01 Hz (50 s): nan, 0.005 Hz (100 s): nan, 0.0025 Hz (200 s): nan, 0.0003333 Hz (1500 s): nan
+
+NOTE: AGAINST #2 (11-12) LENGTH has no potentiostat export; its schedule is borrowed from its FORCE run, so E/i traces shown are the FORCE run's and charge is NaN.
+EIS (raw): Z' at 50 kHz = series resistance Rs; Z' and -Z'' at 10 mHz; fit Rs (one arc before; Rs + R1 two arcs after) / Rct from results/eis/eis_fits.csv
+             piece             stage  f_min_used_Hz  Zre_50kHz_ohm  Zre_min_ohm  Zre_10mHz_ohm  negZim_10mHz_ohm  Z_10mHz_ohm  phase_10mHz_deg  Rs_fit_ohm  Rct_fit_ohm
+AGAINST #2 (11-12)            before            0.0          195.9        195.9          360.5             239.2        432.6             33.6       187.9         63.6
+AGAINST #2 (11-12)             after            0.1          358.1        358.1         1105.0             245.9       1132.0             12.5       747.2        536.2
+AGAINST #3 (11-17)            before            1.1          152.7        152.7          317.3             143.2        348.1             24.3       116.3        108.4
+AGAINST #3 (11-17)             after            0.0          375.9        375.9         1427.0             227.5       1445.0              9.1       538.8        826.5
+AGAINST #3 (11-17) after (2nd sweep)            0.0          360.6        360.6         1109.0             145.8       1119.0              7.5       555.5        565.9
+
+EIS x wetted area (ohm cm2; A = 2LW + 2T(L+W) from the registered dims); C at 10 mHz from -Z'' per volume (F/cm3)
+             piece             stage  A_cm2  f_min_used_Hz  Zre_50kHz_ohm_cm2  Zre_min_ohm_cm2  Zre_10mHz_ohm_cm2  negZim_10mHz_ohm_cm2  Z_10mHz_ohm_cm2  phase_10mHz_deg  C_10mHz_F_per_cm3
+AGAINST #2 (11-12)            before   0.50           0.02              97.22            97.22             178.85                118.67           214.64            33.56              18.43
+AGAINST #2 (11-12)             after   0.50           0.13             177.66           177.66             548.22                121.98           561.62            12.54              17.93
+AGAINST #3 (11-17)            before   0.64           1.07              98.29            98.29             204.24                 92.19           224.09            24.29              25.41
+AGAINST #3 (11-17)             after   0.64           0.02             241.96           241.96             918.63                146.48           930.21             9.06              15.99
+AGAINST #3 (11-17) after (2nd sweep)   0.64           0.02             232.14           232.14             713.91                 93.86           720.35             7.49              24.96

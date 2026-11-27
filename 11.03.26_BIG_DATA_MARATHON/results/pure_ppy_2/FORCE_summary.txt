@@ -1,0 +1,66 @@
+=== Pure PPy film #2 (-30 C, 0.15 mA/cm2) (2026-11-10), FORCE (isometric)  mode=FORCE  sample=pure_ppy_2  L0 4.2 x W 3.2 x T 0.0235 mm  V = 0.316 mm^3
+scope 11.10.26_pureppy_FORCE_Ithinkbutitstops...scope_log_20261110_121738.csv: 2026-11-10 12:17:38.309991 -> 14:41:05 (2.39 h); pot 11.10.26-pureppy_DISTANCE_withthefinal1500secondrun-andfinalEIS.csv: 31 blocks, 3 inside the scope window; scope samples kept 17731/17731, 9 spikes > 0.02 V replaced
+   dropped (outside scope window or excluded): Cyclic Voltammetry: CV i vs E Scan 1                    2026-11-10 11:35:36
+   dropped (outside scope window or excluded): Cyclic Voltammetry: CV i vs E Scan 2                    2026-11-10 11:35:36
+   dropped (outside scope window or excluded): Cyclic Voltammetry: CV i vs E Scan 3                    2026-11-10 11:35:36
+   dropped (outside scope window or excluded): Open Circuit Potentiometry: OCP E vs t                  2026-11-10 11:50:39
+   dropped (outside scope window or excluded): Open Circuit Potentiometry [2]: OCP E vs t [2]          2026-11-10 14:42:56
+   dropped (outside scope window or excluded): Open Circuit Potentiometry [3]: OCP E vs t [3]          2026-11-10 14:43:54
+   dropped (outside scope window or excluded): Open Circuit Potentiometry [4]: OCP E vs t [4]          2026-11-10 14:45:42
+   dropped (outside scope window or excluded): Cyclic Voltammetry [3]: CV i vs E [3]                   2026-11-10 14:50:45
+   dropped (outside scope window or excluded): Cyclic Voltammetry [4]: CV i vs E [4]                   2026-11-10 15:04:06
+   dropped (outside scope window or excluded): Cyclic Voltammetry [5]: CV i vs E [5]                   2026-11-10 15:30:48
+   dropped (outside scope window or excluded): Cyclic Voltammetry [6]: CV i vs E [6]                   2026-11-10 15:44:09
+   dropped (outside scope window or excluded): Cyclic Voltammetry [7]: CV i vs E Scan 1 [7]            2026-11-10 15:50:50
+   dropped (outside scope window or excluded): Cyclic Voltammetry [7]: CV i vs E Scan 2 [7]            2026-11-10 15:50:50
+   dropped (outside scope window or excluded): Cyclic Voltammetry [8]: CV i vs E Scan 1 [8]            2026-11-10 15:57:32
+   dropped (outside scope window or excluded): Cyclic Voltammetry [8]: CV i vs E Scan 2 [8]            2026-11-10 15:57:32
+   dropped (outside scope window or excluded): Cyclic Voltammetry [9]: CV i vs E Scan 1 [9]            2026-11-10 16:00:13
+   dropped (outside scope window or excluded): Cyclic Voltammetry [9]: CV i vs E Scan 2 [9]            2026-11-10 16:00:13
+   dropped (outside scope window or excluded): Cyclic Voltammetry [10]: CV i vs E Scan 1 [10]          2026-11-10 16:01:34
+   dropped (outside scope window or excluded): Cyclic Voltammetry [10]: CV i vs E Scan 2 [10]          2026-11-10 16:01:34
+   dropped (outside scope window or excluded): MultiStep Amperometry: MA i vs t                        2026-11-10 16:02:15
+   dropped (outside scope window or excluded): MultiStep Amperometry [1]: MA i vs t [1]                2026-11-10 16:03:57
+   dropped (outside scope window or excluded): MultiStep Amperometry [2]: MA i vs t [2]                2026-11-10 16:04:58
+   dropped (outside scope window or excluded): MultiStep Amperometry [3]: MA i vs t [3]                2026-11-10 16:06:59
+   dropped (outside scope window or excluded): MultiStep Amperometry [4]: MA i vs t [4]                2026-11-10 16:12:01
+   dropped (outside scope window or excluded): MultiStep Amperometry [5]: MA i vs t [5]                2026-11-10 16:18:42
+   dropped (outside scope window or excluded): MultiStep Amperometry [6]: MA i vs t [6]                2026-11-10 16:32:04
+   dropped (outside scope window or excluded): MultiStep Amperometry [7]: MA i vs t [7]                2026-11-10 17:09:38
+   dropped (outside scope window or excluded): Open Circuit Potentiometry [5]: OCP E vs t [5]          2026-11-10 18:00:58
+SYNC on raw CH (delta to add to the PalmSens stamp, s; corr>0 means CH RISES while +1 V is applied):
+Empty DataFrame
+Columns: []
+Index: []
+-> joint estimate -30.00 s; using POT_DELTA_S = -10.00 s (given); -corr at that delta = +nan (>0: CH rises at -1 V)
+FORCE check: force FALLS at -1 V (corr +nan); expected RISES (contraction on reduction)
+
+BLOCK TABLE:
+   0 OCP start              12:17:46  scope t    -2.3..  297.7 s  E -0.029 -> -0.077 V
+   1 5 mV/s (cond.)         12:22:48  scope t   299.7.. 1099.7 s  rate 5 mV/s (raw 5.0)  CE -2.58..+2.64 V
+   2 2.5 mV/s               12:36:09  scope t  1100.7.. 2700.7 s  rate 2.5 mV/s (raw nan)  CE -2.40..+2.47 V
+
+CV (mN; swing_norm in kPa):
+ block          label  rate_mV_s  i_max_uA  i_min_uA  R_sym_ohm  half_width_uA_mean  Q_loop_mC  Q_cathodic_mC  Q_anodic_mC  Q_cath_C_per_cm3  i_peak_A_per_cm3  swing  swing_raw  swing_norm  swing_unsmoothed_norm  swing_per_Qcath  swing_norm_per_QV  creep_removed_per_s  E_at_max_V leg_at_max  E_at_min_V leg_at_min
+     1 5 mV/s (cond.)          5      2757    -475.6       1806               166.8      63.76          84.88          107             268.7             8.729  121.2      195.1        1612                   1612            1.428              5.998              -0.2376     -0.4361   cathodic     -0.8996     anodic
+     2       2.5 mV/s        2.5     890.1    -285.8       2725               131.2        100          111.4          166             352.7             2.818  272.6      272.7        3625                   2786            2.447              10.28             0.005371      0.9443   cathodic           1   cathodic
+b (half-width vs rate) = 2.66; Q_cathodic vs rate = 2.57; swing vs rate = 3.06
+
+SQUARE-WAVE STEPS (mN; *_norm in kPa):
+Empty DataFrame
+Columns: []
+Index: []
+
+SQUARE-WAVE SWING (mN; *_norm in kPa): signal denoised (5-pt median + Savitzky-Golay, window 0.15 x half step, max 61 pts); unsmoothed = same chord metric on the raw signal. cycle = max-min per cycle after a chord through the cycle anchors (PRIMARY); block = same after one line per block; raw = no baseline; wave = max-min of the cycle-averaged, smoothed waveform; ends = |last 20 % of -1 V hold - last 20 % of +1 V hold|
+Empty DataFrame
+Columns: []
+Index: []
+
+CREEP / DRIFT (linear fit per segment, mN/s and kPa/h):
+                                    label      kind  start_s  end_s  y_start  y_end  slope_per_s  slope_norm_per_h  total  total_norm
+pre-protocol (unpowered, incl. start OCP) unpowered   0.4976  299.7    213.3  194.2     -0.06503             -3113 -19.13      -254.4
+                           5 mV/s (cond.)        CV    299.7   1100    194.1  4.194      -0.2419        -1.158e+04 -189.9       -2526
+                                 2.5 mV/s        CV     1101   2701     3.88   12.5     -0.09853             -4717  8.619       114.6
+              OCP start (300 s, cell off) unpowered    -2.31  297.7    213.3  194.3      -0.0652             -3121 -19.01      -252.9
+ tail after last powered block (cell off) unpowered     2703   8607    12.22 -1.974   -7.146e-05            -3.421 -14.19      -188.7
+net change over the whole log (median first 20 s -> median last 20 s): -214.3 mN = -2.85e+03 kPa in 2.39 h; raw CH 3.131 -> 1.233 V

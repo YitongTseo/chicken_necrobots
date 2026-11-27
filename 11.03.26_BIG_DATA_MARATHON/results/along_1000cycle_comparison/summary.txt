@@ -1,0 +1,28 @@
+ALONG #3 (11-14): 1000 cycles, dims 3.5 x 2.8 x 0.097 mm, CE compliance from cycle 530
+ALONG #4 (11-16): 1000 cycles, dims 3.8 x 3.0 x 0.0935 mm, CE never at compliance (max +2.12 V)
+
+Initial = mean of cycles 2-26; late = mean of the last 25. Bins of 25 cycles, error bars = sd within the bin.
+run                 ALONG #3 (11-14)  ALONG #4 (11-16)
+swing_early_um                 1.079              2.47
+swing_late_um                 0.7379             1.606
+swing_retained_pct             68.41             65.02
+strain_early_pct             0.03082           0.06501
+strain_late_pct              0.02108           0.04227
+Qm_early_mC                    38.84             16.95
+Qm_late_mC                     27.58             18.28
+Qm_retained_pct                   71             107.8
+Qm_early_C_cm3                 40.86              15.9
+eff_early_um_mC              0.02777            0.1461
+eff_late_um_mC               0.02677           0.08786
+eff_retained_pct                96.4             60.16
+cycle1_um                      1.573             1.953
+sd_within_bin_pct              11.78             6.516
+creep_um                       24.12            -10.11
+creep_pct_L0                   0.689           -0.2662
+ce_max_V                       10.05             2.117
+ce_clip_from_cycle               530               NaN
+total_Qm_C                     34.37              18.6
+
+ALONG #4 / ALONG #3, initial: swing 2.29x in um, 2.11x in strain, charge 0.44x in mC (0.39x per volume), efficiency 5.26x
+ALONG #3 (11-14): first 25-cycle bin below 90/80/70/60 % of the initial swing starts at cycle 652 / 752 / 877 / 927; final bin 69 %
+ALONG #4 (11-16): first 25-cycle bin below 90/80/70/60 % of the initial swing starts at cycle 327 / 452 / 577 / None; final bin 65 %

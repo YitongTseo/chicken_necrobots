@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scope Logger</title>
+<!--
+  Browser version of scope_logger.py + the live plot from scope_logger_friend.ipynb.
+  No Python, no install: open this file in Chrome or Edge (not Firefox/Safari).
+
+  Talks to the GW Instek GDS-2302A exactly like scope_logger.py does:
+  sends :ACQuire<n>:MEMory?, decodes the int16 big-endian block, and logs the
+  host-computed mean (vscale / 25 codes per div). CSV format is identical.
+
+  Two ways to reach the scope:
+    - "Connect (COM port)": Web Serial. The normal route on Windows, where the
+      scope shows up as a virtual COM port. Only GW Instek devices are listed;
+      shift-click to list every COM port.
+    - "Scope not listed?": reports what the computer sees on USB and what to do.
+    - "Connect (raw USB)": WebUSB, same endpoints pyusb uses. The route on Mac.
+
+  Add ?sim to the URL for a fake scope (to try the page with nothing plugged in).
+-->
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a65;
+    --line: #dddbd3; --accent: #0b6e69; --accent-ink: #ffffff; --bad: #b3261e;
+    --trace: #0b6e69; --grid: #e7e5de;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161715; --panel: #1f201d; --ink: #ecebe6; --muted: #9c9b94;
+      --line: #34352f; --accent: #5cc2bb; --accent-ink: #0d1f1e; --bad: #f2867d;
+      --trace: #5cc2bb; --grid: #2a2b27;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px 16px 40px; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 1040px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 2px; font-weight: 650; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 16px; font-size: 13px; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px; margin-bottom: 12px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+  label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+  label.inline { flex-direction: row; align-items: center; gap: 6px; font-size: 13px; }
+  input[type=number], select {
+    font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 8px; width: 104px;
+  }
+  button {
+    font: inherit; font-weight: 550; padding: 7px 13px; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .spacer { flex: 1; }
+  #status { font-variant-numeric: tabular-nums; font-size: 14px; margin-top: 12px; min-height: 1.45em; }
+  #status b { font-weight: 650; }
+  #plotwrap { position: relative; height: 420px; }
+  canvas { width: 100%; height: 100%; display: block; }
+  #log {
+    margin: 0; max-height: 170px; overflow: auto; white-space: pre-wrap; color: var(--muted);
+    font: 12px/1.5 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  }
+  .bad { color: var(--bad); }
+  #unsupported { color: var(--bad); font-weight: 550; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Scope logger</h1>
+  <p class="sub">GW Instek GDS-2302A · waveform-mean logging over USB · same CSV as <code>scope_logger.py</code></p>
+
+  <div class="panel">
+    <div class="row">
+      <button id="btnSerial" class="primary">Connect (COM port)</button>
+      <button id="btnUsb">Connect (raw USB)</button>
+      <button id="btnSim" hidden>Connect (simulated)</button>
+      <button id="btnCheck">Scope not listed?</button>
+      <label>Channel
+        <select id="channel"><option value="1">CH1</option><option value="2" selected>CH2</option></select>
+      </label>
+      <label>Poll interval (s)
+        <input id="poll" type="number" min="0.05" step="0.05" value="0.25">
+      </label>
+      <label>Duration (h)
+        <input id="duration" type="number" min="0.01" step="0.5" value="14">
+      </label>
+      <span class="spacer"></span>
+      <button id="btnStart" class="primary" disabled>Start logging</button>
+      <button id="btnStop" disabled>Stop</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="btnAutosave">Autosave to file…</button>
+      <button id="btnDownload" disabled>Download CSV</button>
+      <span id="saveinfo" class="sub" style="margin:0"></span>
+    </div>
+    <div id="status">Not connected.</div>
+    <div id="unsupported" hidden></div>
+  </div>
+
+  <div class="panel">
+    <div class="row" style="margin-bottom:8px">
+      <label>Plot window (s, blank = all)
+        <input id="window" type="number" min="1" step="10" value="">
+      </label>
+      <label class="inline"><input id="filter" type="checkbox" checked> Hide knob-bump outliers (plot only; CSV stays raw)</label>
+    </div>
+    <div id="plotwrap"><canvas id="plot"></canvas></div>
+  </div>
+
+  <div class="panel"><pre id="log"></pre></div>
+</main>
+
+<script>
+'use strict';
+
+// GDS-2000A series: each vertical division spans 25 ADC codes.
+// Verified empirically against :MEAS:MEAN? on this unit (GDS-2302A, V1.30).
+const CODES_PER_DIV = 25;
+const MEASUREMENT = 'MEAN';
+const AUTOSAVE_EVERY_S = 30;
+// Outlier filter (plot only): rolling median + MAD, like the notebook.
+const FILT_HALF = 20;   // window = 41 samples
+const FILT_K = 5.0;     // threshold in MADs
+
+/* PURE-BEGIN */
+// Parse a :ACQuire<n>:MEMory? reply. Returns null while the reply is still
+// incomplete, otherwise { meanV, vscale, n }. Throws on a malformed reply.
+function parseBlock(buf, len) {
+  let hash = -1;
+  for (let i = 0; i < len; i++) { if (buf[i] === 35) { hash = i; break; } }   // '#'
+  if (hash < 0 || hash + 1 >= len) return null;
+  const nDigits = buf[hash + 1] - 48;
+  if (nDigits < 1 || nDigits > 9) throw new Error('bad block header after #');
+  if (hash + 2 + nDigits > len) return null;
+  let byteCount = 0;
+  for (let i = 0; i < nDigits; i++) {
+    const d = buf[hash + 2 + i] - 48;
+    if (d < 0 || d > 9) throw new Error('bad block byte count');
+    byteCount = byteCount * 10 + d;
+  }
+  const start = hash + 2 + nDigits;
+  if (len < start + byteCount) return null;
+
+  let header = '';
+  for (let i = 0; i < hash; i++) header += String.fromCharCode(buf[i]);
+  let vscale = null;
+  for (const entry of header.split(';')) {
+    const c = entry.indexOf(',');
+    if (c < 0) continue;
+    if (entry.slice(0, c).trim() === 'Vertical Scale') { vscale = parseFloat(entry.slice(c + 1)); break; }
+  }
+  if (vscale === null || !isFinite(vscale)) throw new Error('Vertical Scale not found in header');
+
+  const n = byteCount >> 1;
+  if (n === 0) throw new Error('empty data block');
+  const dv = new DataView(buf.buffer, buf.byteOffset + start, n * 2);
+  let sum = 0;
+  for (let i = 0; i < n; i++) sum += dv.getInt16(i * 2, false);   // big-endian
+  return { meanV: (sum / n) * (vscale / CODES_PER_DIV), vscale, n };
+}
+
+function median(a) {
+  const s = Array.from(a).sort((x, y) => x - y);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+// Hampel test for sample i against the window around it (clipped at the ends).
+function isOutlier(v, i, half, k) {
+  const lo = Math.max(0, i - half), hi = Math.min(v.length, i + half + 1);
+  const w = v.slice(lo, hi);
+  const med = median(w);
+  const mad = median(w.map(x => Math.abs(x - med)));
+  return Math.abs(v[i] - med) > k * Math.max(mad, 1e-7);
+}
+
+function isoLocal(d) {
+  const p = (x, n = 2) => String(x).padStart(n, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${p(d.getMilliseconds(), 3)}000`;
+}
+
+function niceTicks(lo, hi, target) {
+  const span = hi - lo || 1;
+  const raw = span / target, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const r = raw / mag, step = (r < 1.5 ? 1 : r < 3.5 ? 2 : r < 7.5 ? 5 : 10) * mag;
+  const out = [];
+  for (let t = Math.ceil(lo / step) * step; t <= hi + step * 1e-9; t += step) out.push(t);
+  return { ticks: out, step };
+}
+/* PURE-END */
+
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder();
+
+function log(msg, bad) {
+  const el = $('log');
+  const line = document.createElement('span');
+  if (bad) line.className = 'bad';
+  line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}\n`;
+  el.appendChild(line);
+  while (el.childNodes.length > 400) el.removeChild(el.firstChild);
+  el.scrollTop = el.scrollHeight;
+}
+
+// ---- timers that keep running when the tab is in the background -------------
+// Page timers are throttled hard in hidden tabs (down to 1/min); worker timers
+// are not, so sleeps go through a tiny worker when the browser allows it.
+const pageSleep = ms => new Promise(r => setTimeout(r, ms));
+let sleep = pageSleep;
+try {
+  const src = 'onmessage=e=>setTimeout(()=>postMessage(e.data.id),e.data.ms)';
+  const w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+  const pending = new Map();
+  let sid = 0;
+  w.onmessage = e => { const r = pending.get(e.data); pending.delete(e.data); if (r) r(); };
+  w.onerror = () => { sleep = pageSleep; for (const r of pending.values()) r(); pending.clear(); };
+  sleep = ms => new Promise(r => { const id = ++sid; pending.set(id, r); w.postMessage({ id, ms }); });
+} catch (e) { /* fall back to page timers */ }
+
+// ---- receive buffer -----------------------------------------------------------
+let rx = new Uint8Array(1 << 16), rxLen = 0, rxWaiters = [];
+function rxPush(chunk) {
+  if (rxLen + chunk.length > rx.length) {
+    const bigger = new Uint8Array(Math.max(rx.length * 2, rxLen + chunk.length));
+    bigger.set(rx.subarray(0, rxLen));
+    rx = bigger;
+  }
+  rx.set(chunk, rxLen);
+  rxLen += chunk.length;
+  const ws = rxWaiters; rxWaiters = [];
+  for (const f of ws) f();
+}
+// Resolves true when more bytes arrive, false after ms with nothing new.
+function waitRx(ms) {
+  return new Promise(res => {
+    let done = false;
+    rxWaiters.push(() => { if (!done) { done = true; res(true); } });
+    sleep(ms).then(() => { if (!done) { done = true; res(false); } });
+  });
+}
+
+// ---- transports -----------------------------------------------------------------
+let io = null;   // { write(bytes), close(), name }
+
+function onDisconnect(why) {
+  if (!io) return;
+  io = null;
+  log('Disconnected' + (why ? ': ' + why : '') + '.', true);
+  if (running) stop();
+  refreshButtons();
+  setStatus('Not connected.');
+}
+
+const GW_VID = 0x2184;   // GW Instek
+
+async function connectSerial(anyPort) {
+  const port = await navigator.serial.requestPort(anyPort ? {} : { filters: [{ usbVendorId: GW_VID }] });
+  const info = port.getInfo ? port.getInfo() : {};
+  if (info.usbVendorId !== undefined && info.usbVendorId !== GW_VID)
+    log(`Note: that port is USB ${hex4(info.usbVendorId)}:${hex4(info.usbProductId)}, not a GW Instek device.`, true);
+  await port.open({ baudRate: 115200, bufferSize: 1 << 20 });
+  try { await port.setSignals({ dataTerminalReady: true, requestToSend: true }); } catch (e) {}
+  const writer = port.writable.getWriter();
+  const reader = port.readable.getReader();
+  let alive = true;
+  (async () => {
+    let why = '';
+    try {
+      while (alive) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if (value && value.length) rxPush(value);
+      }
+    } catch (e) { why = e.message; }
+    if (alive) onDisconnect(why);
+  })();
+  return {
+    name: 'COM port',
+    write: b => writer.write(b),
+    close: async () => {
+      alive = false;
+      try { await reader.cancel(); } catch (e) {}
+      try { writer.releaseLock(); } catch (e) {}
+      try { await port.close(); } catch (e) {}
+    },
+  };
+}
+
+async function connectUsb() {
+  const dev = await navigator.usb.requestDevice({ filters: [{ vendorId: 0x2184 }] });
+  await dev.open();
+  // Same as pyusb: the CDC data interface lives in configuration 2.
+  const has2 = dev.configurations.some(c => c.configurationValue === 2);
+  if (has2 && (!dev.configuration || dev.configuration.configurationValue !== 2)) await dev.selectConfiguration(2);
+  const ifs = dev.configuration.interfaces;
+  const intf = ifs.find(i => i.alternate.interfaceClass === 10) || ifs.find(i => i.interfaceNumber === 1);
+  if (!intf) throw new Error('no CDC data interface on this device');
+  await dev.claimInterface(intf.interfaceNumber);
+  const eps = intf.alternate.endpoints;
+  const epIn = eps.find(e => e.direction === 'in' && e.type === 'bulk');
+  const epOut = eps.find(e => e.direction === 'out' && e.type === 'bulk');
+  if (!epIn || !epOut) throw new Error('bulk endpoints not found');
+  let alive = true;
+  (async () => {
+    let why = '';
+    try {
+      while (alive) {
+        const r = await dev.transferIn(epIn.endpointNumber, 16384);
+        if (r.data && r.data.byteLength) rxPush(new Uint8Array(r.data.buffer, r.data.byteOffset, r.data.byteLength));
+      }
+    } catch (e) { why = e.message; }
+    if (alive) onDisconnect(why);
+  })();
+  return {
+    name: 'raw USB',
+    write: b => dev.transferOut(epOut.endpointNumber, b),
+    close: async () => { alive = false; try { await dev.close(); } catch (e) {} },
+  };
+}
+
+const hex4 = x => (x === undefined ? '????' : x.toString(16).padStart(4, '0'));
+const USB_CLASS = { 2: 'CDC control (COM port)', 10: 'CDC data (COM port)', 254: 'application-specific (USBTMC?)', 255: 'vendor-specific' };
+
+// Report what this computer sees on the USB bus and what to do about it.
+async function checkUsb() {
+  log('--- USB check ---');
+  if (!('usb' in navigator)) { log('This browser has no WebUSB, so the check cannot run. Use Chrome or Edge.', true); return; }
+  let dev;
+  try {
+    dev = await navigator.usb.requestDevice({ filters: [{ vendorId: GW_VID }] });
+  } catch (e) {
+    log('No scope picked. If the list was empty, the computer does not see the scope at all: check the cable is in the ' +
+        'rear USB-B "Device" port, the scope is on, and Utility → I/O → USB Device Port is set to Computer (not Printer).', true);
+    return;
+  }
+  log(`The computer sees: ${dev.manufacturerName || '?'} ${dev.productName || '?'} (USB ${hex4(dev.vendorId)}:${hex4(dev.productId)}), ${dev.configurations.length} configuration(s).`);
+  for (const c of dev.configurations)
+    for (const i of c.interfaces) {
+      const a = i.alternate;
+      log(`   config ${c.configurationValue} · interface ${i.interfaceNumber}: class ${a.interfaceClass} ${USB_CLASS[a.interfaceClass] || ''} sub ${a.interfaceSubclass} proto ${a.interfaceProtocol}`);
+    }
+  let canOpen = false, why = '';
+  try { await dev.open(); canOpen = true; await dev.close(); } catch (e) { why = e.message; }
+  if (canOpen) {
+    log('The browser can open the scope directly, so "Connect (raw USB)" should work.');
+  } else {
+    log(`The browser cannot open it directly (${why}). That is expected on Windows.`);
+    log('Next: click "Connect (COM port)". If the scope is in that list, pick it and you are done. If the list is empty, ' +
+        'Windows has no COM-port driver for the scope; the GW Instek USB driver has to be installed once by someone ' +
+        'with admin rights (Device Manager will show the scope with a yellow warning icon until then).', true);
+  }
+}
+
+// Fake scope for trying the page with nothing plugged in (?sim).
+function connectSim() {
+  const t0 = performance.now();
+  return {
+    name: 'simulated',
+    write: async b => {
+      const cmd = new TextDecoder().decode(b).trim();
+      if (cmd === '*IDN?') { setTimeout(() => rxPush(enc.encode('GW,GDS-2302A,SIM0000,V1.30\n')), 20); return; }
+      const t = (performance.now() - t0) / 1000;
+      const n = 5000, head = enc.encode(`Format,2.0E;Memory Length,${n};Source,CH2;Vertical Scale,5.000e-01;Waveform Data;\n#5${String(n * 2).padStart(5, '0')}`);
+      const out = new Uint8Array(head.length + n * 2 + 1);
+      out.set(head);
+      const dv = new DataView(out.buffer, head.length);
+      const centre = 30 * Math.sin(t / 20) + (Math.random() < 0.02 ? 40 : 0);
+      for (let i = 0; i < n; i++) dv.setInt16(i * 2, Math.round(centre + (Math.random() - 0.5) * 8), false);
+      out[out.length - 1] = 10;
+      for (let o = 0, k = 0; o < out.length; o += 3000, k++) {
+        const part = out.slice(o, o + 3000);
+        setTimeout(() => rxPush(part), 15 + k * 8);
+      }
+    },
+    close: async () => {},
+  };
+}
+
+// ---- SCPI -------------------------------------------------------------------------
+async function scpiQuery(cmd, timeoutMs = 2000) {
+  rxLen = 0;
+  await io.write(enc.encode(cmd + '\n'));
+  const deadline = performance.now() + timeoutMs;
+  while (performance.now() < deadline) {
+    if (rx.subarray(0, rxLen).indexOf(10) >= 0) break;
+    await waitRx(deadline - performance.now());
+  }
+  return new TextDecoder().decode(rx.subarray(0, rxLen)).trim().replace(/\0+$/, '').replace(/<+$/, '');
+}
+
+// Pull :ACQuire<n>:MEMory? and return the host-computed mean voltage.
+// Bypasses the rounded resolution of :MEAS:MEAN?.
+async function readWaveformMeanV(channel, timeoutMs = 8000) {
+  rxLen = 0;
+  await io.write(enc.encode(`:ACQuire${channel}:MEMory?\n`));
+  const deadline = performance.now() + timeoutMs;
+  for (;;) {
+    const r = parseBlock(rx, rxLen);
+    if (r) return r.meanV;
+    const left = deadline - performance.now();
+    if (left <= 0 || !(await waitRx(left))) {
+      if (parseBlock(rx, rxLen)) continue;
+      throw new Error(`timed out waiting for CH${channel} memory (${rxLen} bytes received)`);
+    }
+  }
+}
+
+// ---- logging ------------------------------------------------------------------------
+let running = false, stopRequested = false;
+let tArr = [], vArr = [], flagArr = [], csvRows = [];
+let csvHeader = '', outName = '', runStart = 0;
+let fileHandle = null, saving = false, lastSave = 0, savedCount = 0;
+
+function csvText() { return csvHeader + csvRows.join(''); }
+
+async function autosave(force) {
+  if (!fileHandle || saving) return;
+  if (!force && (performance.now() - lastSave) < AUTOSAVE_EVERY_S * 1000) return;
+  if (savedCount === csvRows.length && !force) return;
+  saving = true;
+  try {
+    const n = csvRows.length;
+    const w = await fileHandle.createWritable();
+    await w.write(csvText());
+    await w.close();
+    savedCount = n;
+    lastSave = performance.now();
+    $('saveinfo').textContent = `Autosaving to ${fileHandle.name} · last saved ${new Date().toLocaleTimeString()} (${n} samples)`;
+  } catch (e) {
+    log('Autosave failed: ' + e.message, true);
+  } finally { saving = false; }
+}
+
+async function start() {
+  const channel = parseInt($('channel').value, 10);
+  const poll = Math.max(0.05, parseFloat($('poll').value) || 0.25);
+  const duration = Math.max(0.001, parseFloat($('duration').value) || 14) * 3600;
+  if (csvRows.length && savedCount < csvRows.length &&
+      !confirm('Starting a new run discards the previous run from this page. Have you downloaded it?')) return;
+
+  const now = new Date();
+  const p = x => String(x).padStart(2, '0');
+  outName = `scope_log_${now.getFullYear()}${p(now.getMonth() + 1)}${p(now.getDate())}_${p(now.getHours())}${p(now.getMinutes())}${p(now.getSeconds())}.csv`;
+  csvHeader = `elapsed_s,timestamp,ch1_${MEASUREMENT}_V,ch2_${MEASUREMENT}_V\r\n`;
+  tArr = []; vArr = []; flagArr = []; csvRows = []; savedCount = 0; lastSave = performance.now();
+  running = true; stopRequested = false;
+  refreshButtons();
+  log(`Logging CH${channel} every ${poll}s to ${outName}`);
+  runStart = performance.now();
+  let errors = 0;
+
+  while (!stopRequested && io && (performance.now() - runStart) / 1000 < duration) {
+    const loopStart = performance.now();
+    try {
+      const v = await readWaveformMeanV(channel);
+      const elapsed = (performance.now() - runStart) / 1000;
+      const ch1 = channel === 1 ? v : 0, ch2 = channel === 2 ? v : 0;
+      csvRows.push(`${elapsed.toFixed(4)},${isoLocal(new Date())},${ch1.toFixed(6)},${ch2.toFixed(6)}\r\n`);
+      tArr.push(elapsed); vArr.push(v); flagArr.push(false);
+      const i = vArr.length - 1 - FILT_HALF;
+      if (i >= 0) flagArr[i] = isOutlier(vArr, i, FILT_HALF, FILT_K);
+      errors = 0;
+    } catch (e) {
+      errors++;
+      if (errors <= 3 || errors % 20 === 0) log(`[${((performance.now() - runStart) / 1000).toFixed(1)}s] error: ${e.message}`, true);
+    }
+    autosave(false);
+    const rest = poll * 1000 - (performance.now() - loopStart);
+    if (rest > 0) await sleep(rest);
+  }
+
+  running = false;
+  for (let i = Math.max(0, vArr.length - FILT_HALF); i < vArr.length; i++) flagArr[i] = isOutlier(vArr, i, FILT_HALF, FILT_K);
+  log(`Stopped at ${((performance.now() - runStart) / 1000).toFixed(1)}s with ${vArr.length} samples.`);
+  await autosave(true);
+  refreshButtons();
+  updateStatus();
+  draw();
+}
+
+function stop() { stopRequested = true; }
+
+function download() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csvText()], { type: 'text/csv' }));
+  a.download = outName || 'scope_log.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  savedCount = csvRows.length;
+}
+
+// ---- UI -----------------------------------------------------------------------------
+function setStatus(html) { $('status').innerHTML = html; }
+
+function updateStatus() {
+  if (!io) return;
+  const n = vArr.length;
+  if (!n) { setStatus(`Connected via ${io.name}.` + (running ? ' Waiting for first sample…' : '')); return; }
+  const el = running ? (performance.now() - runStart) / 1000 : tArr[n - 1];
+  const hh = Math.floor(el / 3600), mm = Math.floor(el % 3600 / 60), ss = Math.floor(el % 60);
+  const k = Math.min(n - 1, 40);
+  const rate = k > 0 ? k / (tArr[n - 1] - tArr[n - 1 - k]) : 0;
+  const v = vArr[n - 1];
+  setStatus(`${running ? 'Logging' : 'Stopped'} · <b>${n}</b> samples · ${rate.toFixed(2)} Hz · last <b>${v >= 0 ? '+' : ''}${v.toFixed(6)} V</b> · ` +
+            `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`);
+}
+
+function refreshButtons() {
+  const connected = !!io;
+  $('btnSerial').disabled = connected || !('serial' in navigator);
+  $('btnUsb').disabled = connected || !('usb' in navigator);
+  $('btnSim').disabled = connected;
+  $('btnCheck').disabled = connected;
+  $('btnStart').disabled = !connected || running;
+  $('btnStop').disabled = !running;
+  $('btnDownload').disabled = csvRows.length === 0;
+  $('channel').disabled = $('poll').disabled = $('duration').disabled = running;
+  $('btnAutosave').hidden = !('showSaveFilePicker' in window);
+}
+
+async function connectWith(fn) {
+  try {
+    const t = await fn();
+    io = t;
+    refreshButtons();
+    const idn = await scpiQuery('*IDN?');
+    if (idn) log(`Connected via ${t.name} to: ${idn}`);
+    else log(`Opened ${t.name}, but the scope did not answer *IDN?. Wrong port, or check Utility → I/O → USB Device Port = Computer.`, true);
+    updateStatus();
+  } catch (e) {
+    if (e.name === 'NotFoundError') log('No device picked. If the scope was not in the list, click "Scope not listed?".');
+    else log('Connect failed: ' + e.message, true);
+    refreshButtons();
+  }
+}
+
+// Shift-click shows every COM port instead of only GW Instek ones.
+$('btnSerial').onclick = ev => connectWith(() => connectSerial(ev.shiftKey));
+$('btnCheck').onclick = () => checkUsb().catch(e => log('USB check failed: ' + e.message, true));
+$('btnUsb').onclick = () => connectWith(connectUsb);
+$('btnSim').onclick = () => connectWith(async () => connectSim());
+$('btnStart').onclick = () => start();
+$('btnStop').onclick = () => stop();
+$('btnDownload').onclick = () => download();
+$('btnAutosave').onclick = async () => {
+  try {
+    const p = x => String(x).padStart(2, '0'), d = new Date();
+    fileHandle = await window.showSaveFilePicker({
+      suggestedName: outName || `scope_log_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.csv`,
+      types: [{ description: 'CSV', accept: { 'text/csv': ['.csv'] } }],
+    });
+    $('saveinfo').textContent = `Autosaving to ${fileHandle.name} every ${AUTOSAVE_EVERY_S}s while logging.`;
+    if (csvRows.length) autosave(true);
+  } catch (e) { if (e.name !== 'AbortError') log('Could not set autosave file: ' + e.message, true); }
+};
+
+window.addEventListener('beforeunload', e => {
+  if (running || savedCount < csvRows.length) { e.preventDefault(); e.returnValue = ''; }
+});
+
+if (!('serial' in navigator) && !('usb' in navigator)) {
+  $('unsupported').hidden = false;
+  $('unsupported').textContent = 'This browser cannot talk to USB/serial devices. Open this page in Chrome or Edge.';
+}
+if (/[?&]sim\b/.test(location.search)) $('btnSim').hidden = false;
+refreshButtons();
+
+// ---- plot ---------------------------------------------------------------------------
+const canvas = $('plot'), ctx = canvas.getContext('2d');
+
+function draw() {
+  const css = getComputedStyle(document.documentElement);
+  const C = n => css.getPropertyValue(n).trim();
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.font = '12px system-ui, sans-serif';
+  const L = 78, R = 14, T = 12, B = 38, pw = W - L - R, ph = H - T - B;
+  const n = vArr.length;
+  if (n < 2) {
+    ctx.fillStyle = C('--muted'); ctx.textAlign = 'center';
+    ctx.fillText('The trace appears here once logging starts.', W / 2, H / 2);
+    return;
+  }
+
+  const win = parseFloat($('window').value);
+  const tMax = tArr[n - 1];
+  const tMin = win > 0 ? Math.max(tArr[0], tMax - win) : tArr[0];
+  let i0 = 0;
+  if (tMin > tArr[0]) { let lo = 0, hi = n - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (tArr[m] < tMin) lo = m + 1; else hi = m; } i0 = lo; }
+  const hide = $('filter').checked;
+  const stride = Math.max(1, Math.ceil((n - i0) / 4000));
+
+  let yLo = Infinity, yHi = -Infinity;
+  for (let i = i0; i < n; i += stride) {
+    if (hide && flagArr[i]) continue;
+    if (vArr[i] < yLo) yLo = vArr[i];
+    if (vArr[i] > yHi) yHi = vArr[i];
+  }
+  if (!isFinite(yLo)) return;
+  const pad = (yHi - yLo) * 0.06 || Math.abs(yHi) * 0.01 || 1e-3;
+  yLo -= pad; yHi += pad;
+  const x0 = tMin, x1 = tMax > tMin ? tMax : tMin + 1;
+  const X = t => L + (t - x0) / (x1 - x0) * pw;
+  const Y = v => T + (1 - (v - yLo) / (yHi - yLo)) * ph;
+
+  const yt = niceTicks(yLo, yHi, 6), xt = niceTicks(x0, x1, 8);
+  const yDec = Math.min(6, Math.max(0, -Math.floor(Math.log10(yt.step)) + (String(yt.step / Math.pow(10, Math.floor(Math.log10(yt.step)))).startsWith('2.5') ? 1 : 0)));
+  ctx.strokeStyle = C('--grid'); ctx.lineWidth = 1; ctx.fillStyle = C('--muted');
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for (const t of yt.ticks) {
+    const y = Math.round(Y(t)) + 0.5;
+    ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); ctx.stroke();
+    ctx.fillText(t.toFixed(yDec), L - 8, y);
+  }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for (const t of xt.ticks) {
+    const x = Math.round(X(t)) + 0.5;
+    ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, T + ph); ctx.stroke();
+    ctx.fillText(String(+t.toFixed(3)), x, T + ph + 6);
+  }
+  ctx.fillText('elapsed (s)', L + pw / 2, T + ph + 22);
+  ctx.save(); ctx.translate(13, T + ph / 2); ctx.rotate(-Math.PI / 2);
+  ctx.fillText(`CH${$('channel').value} mean (V)`, 0, 0); ctx.restore();
+
+  ctx.strokeStyle = C('--trace'); ctx.lineWidth = 1.4; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  let first = true;
+  for (let i = i0; i < n; i += stride) {
+    if (hide && flagArr[i]) continue;
+    const x = X(tArr[i]), y = Y(vArr[i]);
+    if (first) { ctx.moveTo(x, y); first = false; } else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+}
+
+setInterval(() => { if (running) { updateStatus(); refreshButtons(); draw(); } }, 1000);
+window.addEventListener('resize', draw);
+$('window').addEventListener('input', draw);
+$('filter').addEventListener('change', draw);
+draw();
+</script>
+</body>
+</html>

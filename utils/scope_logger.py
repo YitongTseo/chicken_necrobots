@@ -11,7 +11,7 @@ import sys
 import numpy as np
 
 POLL_INTERVAL = 0.25
-DURATION = 6 * 3600
+DURATION = 14 * 3600
 MEASUREMENT = 'MEAN'
 CHANNEL = 2 # which scope channel currently has the signal of interest
 OUTFILE = f"scope_log_{datetime.now():%Y%m%d_%H%M%S}.csv"
