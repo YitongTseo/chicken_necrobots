@@ -41,7 +41,7 @@ for row, (xcol, xl) in enumerate((("area_mm2", "cross-sectional area W x T (mm2)
             for _, r in T.iterrows():
                 if pd.isna(r[yc]): continue
                 c = BLUE if r.orient == "along" else ORANGE
-                a.plot(r[xcol], r[yc], marker=mk, ms=ms, color=c, mfc=c if r["round"] == 2 else "white", mec=c, ls="none")
+                a.plot(r[xcol], r[yc], marker=mk, ms=ms, color=c, mfc=c if r["round"] >= 2 else "white", mec=c, ls="none")
                 if cond == "1500 s hold": a.annotate(r.short.replace("ALONG ", "A").replace("AGAINST ", "AG"), (r[xcol], r[yc]), xytext=(4, 3), textcoords="offset points", fontsize=7, color=c)
         a.set_xlabel(xl); a.set_ylabel(yl); a.set_yscale("log"); a.set_xlim(0, None)
         a.set_title(("strain" if col == 0 else "stress") + " vs " + ("area" if row == 0 else "thickness"), fontsize=10)
@@ -80,7 +80,7 @@ for a, key, yl, cc in panels:
         for _, r in T.iterrows():
             if pd.isna(r[yc]): continue
             c = BLUE if r.orient == "along" else ORANGE
-            a.plot(r.T_mm, r[yc], marker=mk, ms=ms, color=c, mfc=c if r["round"] == 2 else "white", mec=c, ls="none")
+            a.plot(r.T_mm, r[yc], marker=mk, ms=ms, color=c, mfc=c if r["round"] >= 2 else "white", mec=c, ls="none")
             if cond in ("1500 s hold", "1500"): a.annotate(r.short.replace("ALONG ", "A").replace("AGAINST ", "AG"), (r.T_mm, r[yc]), xytext=(4, 3), textcoords="offset points", fontsize=7, color=c)
     a.set_xlabel("thickness T (mm)"); a.set_ylabel(yl); a.set_yscale("log"); a.set_xlim(0.07, 0.17)
 ax[0, 0].legend(handles=h, fontsize=8, loc="lower right")
@@ -90,8 +90,8 @@ fig.tight_layout(); fig.savefig(RESULTS / "all_pieces" / "strain_stress_vs_thick
 print(T[["short", "T_mm", "strain_pct_1500 s hold", "stress_kPa_1500 s hold", "Q_FORCE_C_cm3_1500 s hold", "Q_LENGTH_C_cm3_1500 s hold", "strain_per_Q_1500", "stress_per_Q_1500"]].to_string(index=False))
 
 # ---------------------------------------------------------------- every piece, one colour each (Yitong 2026-11-17: "graph it all with the ppy runs and the decell run")
-ALL = ["pure_ppy", "pure_ppy_2", "decell", "along", "along_2", "along_3", "along_4", "against", "against_2", "against_3"]
-PAL = {"pure_ppy": "#1a1a19", "pure_ppy_2": "#7a7a78", "decell": "#1baf7a", "along": "#9ecae1", "along_2": "#2a78d6", "along_3": "#6baed6", "along_4": "#08306b",
+ALL = ["pure_ppy", "pure_ppy_2", "pure_ppy_3", "pure_ppy_4", "decell_2", "decell_3", "decell_4", "along", "along_2", "along_3", "along_4", "against", "against_2", "against_3"]
+PAL = {"pure_ppy": "#1a1a19", "pure_ppy_2": "#7a7a78", "decell": "#1baf7a", **{k: SAMPLES[k]["color"] for k in ("pure_ppy_3", "pure_ppy_4", "decell_2", "decell_3", "decell_4")}, "along": "#9ecae1", "along_2": "#2a78d6", "along_3": "#6baed6", "along_4": "#08306b",
        "against": "#fdae6b", "against_2": "#eb6834", "against_3": "#a63603"}
 rows = []
 SKIP = {("pure_ppy_2", "FORCE")}      # the abandoned 11.10 FORCE try: clean current, but the film lost its 1.3 MPa pretension during the two CVs (slip); no stress numbers
@@ -125,13 +125,13 @@ for a, key, yl in panels:
     for _, r in TA.iterrows():
         if yc not in TA or pd.isna(r[yc]): continue
         c = PAL[r["sample"]]
-        a.plot(r.T_mm, r[yc], marker="s", ms=8, color=c, mfc=c if r["round"] == 2 else "white", mec=c, mew=1.5, ls="none")
+        a.plot(r.T_mm, r[yc], marker="s", ms=8, color=c, mfc=c if r["round"] >= 2 else "white", mec=c, mew=1.5, ls="none")
         a.annotate(r.short, (r.T_mm, r[yc]), xytext=(5, 4), textcoords="offset points", fontsize=8, color=c)
     a.set_xlabel("thickness T (mm)"); a.set_ylabel(yl); a.set_yscale("log"); a.set_xscale("log"); a.set_xlim(0.015, 0.2)
 from matplotlib.lines import Line2D
-h = [Line2D([], [], color=PAL[s], marker="s", ms=7, mfc=PAL[s] if SAMPLES[s]["round"] == 2 else "white", mew=1.5, ls="none", label=SAMPLES[s]["short"] + (" (round 1)" if SAMPLES[s]["round"] == 1 else "")) for s in ALL]
-ax[0, 0].legend(handles=h, fontsize=8, loc="lower right", ncol=2, title="filled = round 2 recipe, hollow = round 1", title_fontsize=8)
-fig.suptitle("All ten pieces at the 1500 s hold, one colour each, against thickness (log-log): strain and stress swing, charge per volume in both runs.\n"
+h = [Line2D([], [], color=PAL[s], marker="s", ms=7, mfc=PAL[s] if SAMPLES[s]["round"] >= 2 else "white", mew=1.5, ls="none", label=SAMPLES[s]["short"] + (" (round 1)" if SAMPLES[s]["round"] == 1 else "")) for s in ALL]
+ax[0, 0].legend(handles=h, fontsize=8, loc="lower right", ncol=2, title="filled = 11.10 onwards, hollow = round 1", title_fontsize=8)
+fig.suptitle("All pieces except decell #1 at the 1500 s hold, one colour each, against thickness (log-log): strain and stress swing, charge per volume in both runs.\n"
              "PPy #2 has no FORCE points: its only FORCE run (11.10, abandoned after two CVs) lost its pretension during the scans.", fontsize=10)
 fig.tight_layout(); fig.savefig(RESULTS / "all_pieces" / "strain_stress_vs_thickness_all.png", dpi=150); plt.close(fig); print("wrote", RESULTS / "all_pieces" / "strain_stress_vs_thickness_all.png")
 print(TA.to_string(index=False))

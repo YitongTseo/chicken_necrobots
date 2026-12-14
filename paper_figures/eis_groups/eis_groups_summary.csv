@@ -1,0 +1,25 @@
+stage,group,piece,Zre_50kHz_ohm,Z_1Hz_ohm,Z_10mHz_ohm,max_negphase_deg,C_lowf_mF,in_main_set
+before,ALONG,ALONG #2,199.23,286.97,439.77,28.63,71.68,True
+before,ALONG,ALONG #3,49.14,206.8,376.53,18.78,115.99,True
+before,ALONG,ALONG #4,294.15,360.16,525.28,21.95,72.0,True
+before,AGAINST,AGAINST #2,195.95,264.1,432.62,33.56,60.79,True
+before,AGAINST,AGAINST #3,152.68,224.81,348.1,24.29,99.03,True
+before,AGAINST,AGAINST #4,240.39,370.18,577.26,14.41,99.25,True
+before,PPy film,PPy #2,263.6,359.44,627.76,34.02,41.08,True
+before,PPy film,PPy #4,136.98,180.73,335.37,41.76,71.23,True
+before,PPy film,PPy #5,190.72,249.2,399.84,31.18,70.65,True
+before,Decell,decell #2,5385.0,9350.0,15560.0,11.36,3.76,True
+before,Decell,decell #3,4807.0,7590.0,13690.0,11.95,4.65,True
+before,Decell,decell #4,3687.0,5870.0,9459.0,10.0,7.99,True
+after,ALONG,ALONG #2,464.69,849.72,786.76,11.08,91.61,True
+after,ALONG,ALONG #3,538.64,766.35,622.98,8.61,140.28,True
+after (2nd sweep),ALONG,ALONG #4,816.65,1192.0,1380.0,7.95,66.46,True
+after,AGAINST,AGAINST #2,358.09,1152.0,1132.0,12.54,53.1,True
+after (2nd sweep),AGAINST,AGAINST #3,360.61,808.92,1119.0,11.37,73.5,True
+after (2nd sweep),AGAINST,AGAINST #4,586.72,1017.0,1125.0,8.1,121.19,True
+after,PPy film,PPy #2,530.64,936.52,1391.0,11.89,42.56,True
+after (2nd sweep),PPy film,PPy #4,863.35,1328.0,1380.0,8.1,72.31,True
+after (2nd sweep),PPy film,PPy #5,1768.0,2297.0,2781.0,6.83,39.43,True
+after (2nd sweep),Decell,decell #2,6109.0,8788.0,12580.0,11.28,5.14,True
+after (2nd sweep),Decell,decell #3,4192.0,6116.0,7693.0,7.94,13.88,True
+after (2nd sweep),Decell,decell #4,2906.0,3747.0,4618.0,6.4,23.95,True

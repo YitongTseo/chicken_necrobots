@@ -1,0 +1,94 @@
+pure_ppy_comparisons: Pure PPy film #2 (-30 C, 0.15 mA/cm2) [pure_ppy_2] 4.2 x 3.2 x 0.0235 mm vs Pure PPy film #3 [pure_ppy_3] 5.8 x 4.4 x 0.0575 mm vs Pure PPy film #4 [pure_ppy_4] 5.4 x 4.5 x 0.031 mm
+
+NOTE: no usable FORCE run for PPy #2 (PPy #2: LENGTH only; its FORCE try lost all pretension in the first two CVs)
+FORCE: swing per square-wave block (kPa), chord per cycle
+run                    PPy #3 (11-24)  PPy #4 (11-25)
+label                                                
+0.1 Hz (5 s)                   5.2418         19.4678
+0.05 Hz (10 s)                14.0425         54.6723
+0.025 Hz (20 s)               27.5501        112.6188
+0.01 Hz (50 s)                52.0449        233.0834
+0.005 Hz (100 s)              75.7689        334.3528
+0.0025 Hz (200 s)             97.8026        389.1435
+0.0003333 Hz (1500 s)        166.9547        462.9583
+
+FORCE: cathodic charge per -1 V step (C/cm3)
+run                    PPy #3 (11-24)  PPy #4 (11-25)
+label                                                
+0.1 Hz (5 s)                      5.9            28.2
+0.05 Hz (10 s)                   11.2            51.8
+0.025 Hz (20 s)                  20.5            90.0
+0.01 Hz (50 s)                   41.4           166.3
+0.005 Hz (100 s)                 65.8           233.8
+0.0025 Hz (200 s)               102.7           310.4
+0.0003333 Hz (1500 s)           368.6           777.5
+
+FORCE: CV swing (kPa) by scan rate (last scan)
+run        PPy #3 (11-24)  PPy #4 (11-25)
+rate_mV_s                                
+2.5              155.4290        424.7780
+5.0              104.6601        366.7753
+10.0              76.7086        288.8131
+20.0              50.9863        195.8871
+50.0              27.0842        109.2352
+100.0             15.7007         61.2507
+200.0              8.3765         32.6213
+
+ratio PPy #4 (11-25) / PPy #3 (11-24): swing 0.1 Hz (5 s): 3.71, 0.05 Hz (10 s): 3.89, 0.025 Hz (20 s): 4.09, 0.01 Hz (50 s): 4.48, 0.005 Hz (100 s): 4.41, 0.0025 Hz (200 s): 3.98, 0.0003333 Hz (1500 s): 2.77
+ratio of cathodic charge: 0.1 Hz (5 s): 4.81, 0.05 Hz (10 s): 4.61, 0.025 Hz (20 s): 4.40, 0.01 Hz (50 s): 4.02, 0.005 Hz (100 s): 3.56, 0.0025 Hz (200 s): 3.02, 0.0003333 Hz (1500 s): 2.11
+
+LENGTH: swing per square-wave block (%), chord per cycle
+run                    PPy #2 (11-10)  PPy #3 (11-24)  PPy #4 (11-25)
+label                                                                
+0.1 Hz (5 s)                   0.1247          0.0187          0.1081
+0.05 Hz (10 s)                 0.3356          0.0475          0.3296
+0.025 Hz (20 s)                0.6649          0.1112          0.7015
+0.01 Hz (50 s)                 1.2511          0.2726          1.5318
+0.005 Hz (100 s)               2.0912          0.5040          2.4949
+0.0025 Hz (200 s)              3.0659          0.8463          3.6363
+0.0003333 Hz (1500 s)          4.3310          2.6202          5.8127
+
+LENGTH: cathodic charge per -1 V step (C/cm3)
+run                    PPy #2 (11-10)  PPy #3 (11-24)  PPy #4 (11-25)
+label                                                                
+0.1 Hz (5 s)                     27.8             4.6            23.1
+0.05 Hz (10 s)                   55.4             9.1            42.9
+0.025 Hz (20 s)                 106.5            17.4            76.9
+0.01 Hz (50 s)                  209.1            39.7           151.9
+0.005 Hz (100 s)                332.8            71.2           229.0
+0.0025 Hz (200 s)               500.7           115.3           318.9
+0.0003333 Hz (1500 s)          1441.5           367.7           750.6
+
+LENGTH: CV swing (%) by scan rate (last scan)
+run        PPy #2 (11-10)  PPy #3 (11-24)  PPy #4 (11-25)
+rate_mV_s                                                
+2.5                3.7912          1.1523          3.9211
+5.0                2.8299          0.7216          2.9428
+10.0               1.9716          0.4145          2.2121
+20.0               0.9311          0.1986          1.3063
+50.0               0.4884          0.0822          0.6592
+100.0              0.3151          0.0551          0.3666
+200.0              0.1837          0.0273          0.1913
+
+
+EIS (raw): Z' at 50 kHz = series resistance Rs; Z' and -Z'' at 10 mHz; fit Rs (one arc before; Rs + R1 two arcs after) / Rct from results/eis/eis_fits.csv
+         piece             stage  f_min_used_Hz  Zre_50kHz_ohm  Zre_min_ohm  Zre_10mHz_ohm  negZim_10mHz_ohm  Z_10mHz_ohm  phase_10mHz_deg  Rs_fit_ohm  Rct_fit_ohm
+PPy #2 (11-10)            before            0.0          263.6        263.6          520.3             351.2        627.8             34.0       254.4         88.8
+PPy #2 (11-10)             after            0.0          530.6        530.6         1362.0             286.6       1391.0             11.9       661.3        450.5
+PPy #3 (11-24)            before            0.0          203.2        203.2          532.3             334.1        628.5             32.1       192.7        472.3
+PPy #3 (11-24)             after            0.0          947.8        947.8         1723.0             235.7       1739.0              7.8      1250.1        441.9
+PPy #3 (11-24) after (2nd sweep)            0.0          742.5        742.5         1568.0             232.9       1585.0              8.4      1098.3        357.8
+PPy #4 (11-25)            before            0.1          137.0        137.0          250.2             223.4        335.4             41.8       118.1         63.3
+PPy #4 (11-25)             after            0.0          931.4        931.4         1764.0             213.9       1777.0              6.9      1225.9        554.0
+PPy #4 (11-25) after (2nd sweep)            0.1          863.4        863.4         1368.0             183.3       1380.0              7.6      1087.6        320.6
+
+EIS x wetted area (ohm cm2; A = 2LW + 2T(L+W) from the registered dims); C at 10 mHz from -Z'' per volume (F/cm3)
+         piece             stage  A_cm2  f_min_used_Hz  Zre_50kHz_ohm_cm2  Zre_min_ohm_cm2  Zre_10mHz_ohm_cm2  negZim_10mHz_ohm_cm2  Z_10mHz_ohm_cm2  phase_10mHz_deg  C_10mHz_F_per_cm3
+PPy #2 (11-10)            before   0.27           0.02              71.77            71.77             141.68                 95.62           170.93            34.02             143.34
+PPy #2 (11-10)             after   0.27           0.02             144.48           144.48             370.84                 78.04           378.74            11.89             175.64
+PPy #3 (11-24)            before   0.52           0.02             106.10           106.10             277.94                174.45           328.15            32.11              32.45
+PPy #3 (11-24)             after   0.52           0.02             494.85           494.85             899.63                123.06           907.98             7.79              46.01
+PPy #3 (11-24) after (2nd sweep)   0.52           0.02             387.67           387.67             818.70                121.58           827.58             8.45              46.57
+PPy #4 (11-25)            before   0.49           0.08              67.41            67.41             123.12                109.92           165.05            41.76              94.57
+PPy #4 (11-25)             after   0.49           0.02             458.37           458.37             868.13                105.26           874.53             6.91              98.75
+PPy #4 (11-25) after (2nd sweep)   0.49           0.05             424.89           424.89             673.24                 90.21           679.15             7.63             115.23

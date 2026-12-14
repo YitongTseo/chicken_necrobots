@@ -1,0 +1,17 @@
+sample,pure_ppy_6
+mode,LENGTH
+unit,um
+unit_norm,%
+norm,0.016666666666666666
+vol_cm3,0.000672
+delta_s,4.5
+gain,536.9
+pot_borrowed,False
+ch_corr_m1V,-0.8739857740979606
+b_half,-0.2728696712050572
+b_sw,-0.8545309451241502
+b_qc,-0.9280767471799513
+T0,2026-12-08 21:13:11
+hours,2.804102521388889
+net_change,77.37198787500006
+net_change_norm,1.289533131250001

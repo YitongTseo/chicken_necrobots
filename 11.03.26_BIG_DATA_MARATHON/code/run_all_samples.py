@@ -18,7 +18,7 @@ for s in which:
         if mode not in S["runs"]:
             print(f"--- {s}: no {mode} run\n"); continue
         r = S["runs"][mode]; scope = r["scope"]; scope = [str(x) for x in scope] if isinstance(scope, (list, tuple)) else str(scope)
-        shift, borrowed = 0.0, False
+        shift, borrowed = r.get("stamp_shift_s", 0.0), False
         if r.get("borrowed_schedule_from"):
             # no export for this run: borrow another run's block schedule, shifted by the difference of the two scope starts
             def t0(pth):
@@ -29,7 +29,7 @@ for s in which:
                      title=f"{S['label']} ({S['date']}), {mode} {'(isotonic)' if mode == 'LENGTH' else '(isometric)'}",
                      L0_mm=S["L0_mm"], W_mm=S["W_mm"], T_mm=S["T_mm"], length_sign=r.get("length_sign", "auto"),
                      pot_delta_s=r.get("pot_delta_s", FIXED_DELTA.get(s)), exclude_meas=r.get("exclude_meas", []), lever_jumps=tuple(r.get("lever_jumps", ())),
-                     cv_rates=r.get("cv_rates", {}))
+                     cv_rates=r.get("cv_rates", {}), start_meas=r.get("start_meas"), lever_dips=tuple(r.get("lever_dips", ())), resample_dt=r.get("resample_dt"))
         res = run(cfg)
         KEEP = ("k", "kind", "meas", "label", "t0", "t", "E", "i_uA", "x", "edges", "sign", "half_s", "f_Hz", "scan", "rate", "ncycles")
         out = {k: res[k] for k in ("cv", "last", "steps", "swing", "creep", "sync", "closed", "cv_curves", "t_sc", "y_sc", "yn_sc", "meta", "fits")}

@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from samples import SAMPLES, RESULTS
 
 OUT = RESULTS / "ecsa"; OUT.mkdir(parents=True, exist_ok=True)
-PICK = [("pure_ppy_2", "LENGTH"), ("along_2", "LENGTH"), ("against_3", "LENGTH"), ("decell", "LENGTH")]
+PICK = [("pure_ppy_2", "LENGTH"), ("along_2", "LENGTH"), ("against_3", "LENGTH"), ("decell_3", "LENGTH")]
 RATE_REF = 2.5
 plt.rcParams.update({"figure.dpi": 130, "font.size": 9, "axes.grid": True, "grid.color": "#e1e0d9", "axes.spines.top": False, "axes.spines.right": False})
 
@@ -41,9 +41,9 @@ for k, (norm, ylab, title) in enumerate(((False, "current (mA)", f"all four at {
     a = fig.add_subplot(gs[1, 2 * k:2 * k + 2])
     for s, mode in PICK:
         S = SAMPLES[s]; c = dict(data[s])[RATE_REF]; A = S["L0_mm"] * S["W_mm"] / 100
-        a.plot(c["E"], c["i"] / 1e3 / (A if norm else 1), color=S["color"], lw=1.4, label=S["short"] if s != "decell" else "raw decell (no PPy)")
+        a.plot(c["E"], c["i"] / 1e3 / (A if norm else 1), color=S["color"], lw=1.4, label=S["short"] if s != "decell_3" else "raw decell (no PPy)")
     a.axhline(0, color="0.6", lw=0.6); a.set_xlim(-1.05, 1.05); a.set_xlabel("potential (V)"); a.set_ylabel(ylab); a.set_title(title, fontsize=9.5); a.legend(fontsize=8, loc="upper left")
-fig.suptitle("Representative CVs, -1 V to +1 V: pure PPy film #2, ALONG #2, AGAINST #3 and the raw decell control. Top: every scan rate (last scan at each rate), each panel on its own current scale.\n"
+fig.suptitle("Representative CVs, -1 V to +1 V: pure PPy film #2, ALONG #2, AGAINST #3 and the raw decell control (#3). Top: every scan rate (last scan at each rate), each panel on its own current scale.\n"
              f"Bottom: the four overlaid at {RATE_REF:g} mV/s, the scan used for the ECSA estimate", y=0.995)
 fig.tight_layout(rect=(0, 0, 1, 0.955)); fig.savefig(OUT / "cv_representative.png", dpi=200); plt.close(fig)
 print("wrote", OUT / "cv_representative.png")

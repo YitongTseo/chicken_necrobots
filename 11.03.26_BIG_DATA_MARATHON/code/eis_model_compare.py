@@ -14,7 +14,7 @@ def z_rwo(p, w):
     Rs, Rct, Q, n, RW, tau = p; s = np.sqrt(1j * w * tau); return Rs + 1 / (Q * (1j * w) ** n + 1 / (Rct + RW / np.tanh(s) / s))
 def z_hf(p, w):
     Rs, R1, Q1, n1, Rct, Q, n, RW, tau = p; s = np.sqrt(1j * w * tau); return Rs + 1 / (Q1 * (1j * w) ** n1 + 1 / R1) + 1 / (Q * (1j * w) ** n + 1 / (Rct + RW / np.tanh(s) / s))
-pieces = [s for s in ORDER + ORDER2 if s != "decell"]
+pieces = [s for s in ORDER + ORDER2 if SAMPLES[s]["base"] != "decell"]
 fig, ax = plt.subplots(len(pieces), 4, figsize=(19, 3.4 * len(pieces)))
 for r, s in enumerate(pieces):
     for ci, st in enumerate(("before", "after")):

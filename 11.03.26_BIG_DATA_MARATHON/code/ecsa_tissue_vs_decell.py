@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from samples import SAMPLES, RESULTS
 
 OUT = RESULTS / "ecsa"; C_S_UF_CM2 = 40.0; RATE_REF = 2.5
-GROUPS = {"ALONG": ["along_2", "along_3", "along_4"], "AGAINST": ["against_2", "against_3"], "Raw decell ECM\n(no PPy)": ["decell"]}
+GROUPS = {"ALONG": ["along_2", "along_3", "along_4"], "AGAINST": ["against_2", "against_3"], "Raw decell ECM\n(no PPy)": ["decell_2", "decell_3", "decell_4"]}
 COL = {"ALONG": SAMPLES["along"]["color"], "AGAINST": SAMPLES["against"]["color"], "Raw decell ECM\n(no PPy)": SAMPLES["decell"]["color"]}
 plt.rcParams.update({"figure.dpi": 130, "font.size": 10, "axes.grid": True, "grid.color": "#e1e0d9", "axes.spines.top": False, "axes.spines.right": False})
 
@@ -50,7 +50,7 @@ for a, key, ylab, title in ((ax[0], "C_mF", "capacitance (mF)", f"Capacitance fr
 h = [plt.Line2D([], [], marker="o", ls="", color="0.1", ms=6, label="FORCE run"), plt.Line2D([], [], marker="s", ls="", color="0.1", mfc="white", ms=6, label="LENGTH run")]
 ax[0].legend(handles=h, fontsize=8.5, loc="upper right")
 fig.suptitle("Round-2 PPy-infused tissue vs the decell control: bar = mean, error bar = +- 1 SD across runs (each FORCE or LENGTH run counted once), points = runs.\n"
-             "First ALONG and AGAINST pieces left out. Decell is one piece, so its error bar is run-to-run only", y=0.995, fontsize=10.5)
+             "First ALONG and AGAINST pieces left out. Decell: #2-#4", y=0.995, fontsize=10.5)
 fig.tight_layout(rect=(0, 0, 1, 0.92)); fig.savefig(OUT / "ecsa_tissue_vs_decell.png", dpi=200); plt.close(fig)
 print("wrote", OUT / "ecsa_tissue_vs_decell.png")
 

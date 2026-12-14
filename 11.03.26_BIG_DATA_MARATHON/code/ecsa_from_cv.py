@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from samples import SAMPLES, ORDER, ORDER2, RESULTS, volume_cm3
+from samples import SAMPLES, ORDER, ORDER2, EXCLUDE_COMPARE, RESULTS, volume_cm3
 
 OUT = RESULTS / "ecsa"; OUT.mkdir(parents=True, exist_ok=True)
 C_S_UF_CM2 = 40.0          # assumed specific capacitance of a smooth surface
@@ -35,7 +35,7 @@ MATERIAL = {"pure_ppy": "Pure PPy film", "along": "PPy-muscle,\nALONG grain", "a
 COL = {m: SAMPLES[m]["color"] for m in MATERIAL}
 
 rows = []
-for s in ORDER + ORDER2:
+for s in [x for x in ORDER + ORDER2 if x not in EXCLUDE_COMPARE]:
     for mode in ("FORCE", "LENGTH"):
         f = RESULTS / s / f"{mode}_cv_scan_rate.csv"
         if not f.exists(): continue

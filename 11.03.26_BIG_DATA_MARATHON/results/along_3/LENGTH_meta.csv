@@ -2,8 +2,8 @@ sample,along_3
 mode,LENGTH
 unit,um
 unit_norm,%
-norm,0.02857142857142857
-vol_cm3,0.0009505999999999999
+norm,0.03333333333333333
+vol_cm3,0.0008147999999999999
 delta_s,-3.75
 gain,536.9
 pot_borrowed,False
@@ -14,4 +14,4 @@ b_qc,-0.8248767057009945
 T0,2026-11-14 15:56:46.405093
 hours,2.695045938333333
 net_change,-26.9582859
-net_change_norm,-0.77023674
+net_change_norm,-0.89860953

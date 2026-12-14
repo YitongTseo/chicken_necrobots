@@ -23,7 +23,7 @@ OUT = RESULTS / "eis"
 plt.rcParams.update({"figure.dpi": 130, "font.size": 9, "axes.grid": True, "grid.color": "#e1e0d9", "axes.spines.top": False, "axes.spines.right": False})
 sp = pd.read_csv(OUT / "eis_spectra.csv"); sp = sp[~sp.stage.str.contains("clamp")].copy(); sp["Z"] = sp.Zre_ohm - 1j * sp.Zim_ohm
 fits = pd.read_csv(OUT / "eis_fits.csv"); fits = fits[fits.model == "R-Wo"].set_index(["sample", "stage"])
-PIECES = ["pure_ppy", "along", "against", "pure_ppy_2", "along_2", "against_2", "along_3", "along_4", "against_3"]
+PIECES = ["pure_ppy", "along", "against", "pure_ppy_2", "along_2", "against_2", "along_3", "along_4", "against_3", "pure_ppy_3", "pure_ppy_4"]
 STAGES = ("before", "after", "after (2nd sweep)"); ABBR = {"before": "bef", "after": "aft", "after (2nd sweep)": "aft2"}
 MAT = {s: SAMPLES[s]["base"] for s in PIECES}
 specs = []                                             # (sample, stage, w, Z, free params)

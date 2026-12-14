@@ -17,7 +17,7 @@ from samples import SAMPLES, RESULTS
 from eis_models import load_fits
 OUT = RESULTS / "eis"
 plt.rcParams.update({"figure.dpi": 130, "font.size": 9, "axes.grid": True, "grid.color": "#e1e0d9", "axes.spines.top": False, "axes.spines.right": False})
-TYPES = {"PPy film": ["pure_ppy", "pure_ppy_2"], "decell (no PPy)": ["decell"], "ALONG": ["along_2", "along_3", "along_4"], "AGAINST": ["against_2", "against_3"]}
+TYPES = {"PPy film": ["pure_ppy", "pure_ppy_2", "pure_ppy_3", "pure_ppy_4"], "decell (no PPy)": ["decell_2", "decell_3", "decell_4"], "ALONG": ["along_2", "along_3", "along_4"], "AGAINST": ["against_2", "against_3"]}
 TCOL = {"PPy film": "#1a1a19", "decell (no PPy)": "#1baf7a", "ALONG": "#2a78d6", "AGAINST": "#eb6834"}
 C_BEF, C_AFT = "#2a78d6", "#eb6834"
 tab = pd.read_csv(OUT / "eis_table.csv"); fits = load_fits(OUT / "eis_fits.csv").reset_index()

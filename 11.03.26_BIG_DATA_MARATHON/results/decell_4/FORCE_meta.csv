@@ -1,0 +1,17 @@
+sample,decell_4
+mode,FORCE
+unit,mN
+unit_norm,kPa
+norm,5.963029218843173
+vol_cm3,0.0005701799999999999
+delta_s,0.0
+gain,113.4
+pot_borrowed,False
+ch_corr_m1V,-0.02388954752370113
+b_half,0.08297892553109204
+b_sw,-0.5319870670091436
+b_qc,-0.9022558659091063
+T0,2026-11-30 11:03:00
+hours,2.69268316625
+net_change,-14.0867748
+net_change_norm,-83.99984973166369

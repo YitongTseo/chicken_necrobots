@@ -1,0 +1,8 @@
+group,piece,T_mm,n_fits_combined,n_fits_strain,n_fits_stress,tau_s_combined,tau_s_strain,tau_s_stress,D_if_diffusion_cm2_s_combined
+AGAINST,against_2,0.155,14,7,7,24.71,26.7,22.71,9.853e-07
+AGAINST,against_3,0.143,14,7,7,29.88,29.74,30.35,6.934e-07
+ALONG,along_2,0.13,14,7,7,33.81,33.81,33.82,5.064e-07
+ALONG,along_3,0.097,14,7,7,31.82,31.79,32.9,2.996e-07
+ALONG,along_4,0.0935,14,7,7,29.97,36.15,29.57,2.956e-07
+PPy,pure_ppy_2,0.0235,7,7,,11.15,11.15,,5.018e-08
+PPy,pure_ppy_4,0.031,14,7,7,18.98,20,18.7,5.13e-08

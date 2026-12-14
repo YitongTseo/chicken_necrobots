@@ -1,0 +1,4 @@
+piece,T_um,tau_best,tau_lo,tau_hi,kind,D_lo,D_hi
+along,84.5,172,48.3,3e+03,upper bound on D,5.95e-09,3.7e-07
+against,110,446,48.3,3e+03,upper bound on D,1.01e-08,6.26e-07
+pure_ppy,21,7.19,0.3,9.87,lower bound on D,1.12e-07,3.68e-06

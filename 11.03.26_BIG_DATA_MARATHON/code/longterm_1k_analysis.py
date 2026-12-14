@@ -13,15 +13,16 @@ matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
 from scipy.signal import savgol_filter, medfilt
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from samples import SAMPLES, RESULTS
+from samples import SAMPLES, RESULTS, LONGTERM_ONLY
 from marathon_pipeline import load_pot
 
 SID = sys.argv[1] if len(sys.argv) > 1 else "along_3"
-S = SAMPLES[SID]; R = S["longterm"]; NUM = S["short"].split("#")[-1].strip(); NAME = f"ALONG {NUM} - 1000 cycle"
+S = {**SAMPLES, **LONGTERM_ONLY}[SID]; R = S["longterm"]; NUM = S["short"].split("#")[-1].strip(); NAME = f"ALONG {NUM} - 1000 cycle"
 OUT = RESULTS / f"{SID}_1000cycle"; OUT.mkdir(exist_ok=True); PFX = f"along{NUM}_1000cycle"
 GAIN = 536.9          # um/V, 1.3 x 413.0 since 2026-11-17 evening (same change as marathon_pipeline.Config.length_gain_um_per_V), sign +1 (CH rises at +1 V = film longer; contraction at -1 V), as for every ALONG LENGTH run
-L0, W, T = S["L0_mm"], S["W_mm"], S["T_mm"]; VOL = L0 * W * T * 1e-3   # cm3
-HALF = 20.0; P_POT = 2 * HALF; N = 1000
+L0, W, T = (S[k] if S[k] is not None else np.nan for k in ("L0_mm", "W_mm", "T_mm"))   # unknown dims -> strain / per-volume columns are NaN
+VOL = L0 * W * T * 1e-3   # cm3
+HALF = R.get("half_s", 20.0); P_POT = 2 * HALF; N = 1000
 rep = []
 def say(*a):
     s = " ".join(str(x) for x in a); print(s); rep.append(s)
@@ -29,6 +30,8 @@ def say(*a):
 # ------------------------------------------------------------------ load
 sc = pd.read_csv(R["scope"]); T0 = pd.Timestamp(sc.timestamp.iloc[0]) - pd.to_timedelta(sc.elapsed_s.iloc[0], unit="s")
 ts, vs = sc.elapsed_s.values, sc.ch2_MEAN_V.values
+nd = R.get("scope_average", 1)   # 4 Hz logs are averaged to the 2 Hz of the other runs, so every sample-count filter below spans the same time
+if nd > 1: m_ = len(ts) // nd * nd; ts, vs = ts[:m_].reshape(-1, nd).mean(1), vs[:m_].reshape(-1, nd).mean(1)
 med = pd.Series(vs).rolling(11, center=True, min_periods=1).median().values; spikes = np.abs(vs - med) > 0.02; vs = np.where(spikes, med, vs)
 ys = vs * GAIN; ys = ys - ys[:40].mean()                                  # um, relative to the first 20 s
 # lever glitches: excursions far outside the ripple (ALONG #4: one 460 um, 7 s dip at 1.86 h that returns to the trend) are cut out
@@ -38,12 +41,14 @@ _g = np.convolve(_g, np.ones(7), mode="same") > 0; n_glitch = int(_g.sum()); gli
 if n_glitch:
     ys = np.where(_g, np.interp(ts, ts[~_g], ys[~_g]), ys)
 blk = load_pot(str(R["pot"]))
-mas = [b for b in blk if b["kind"] == "MA"]; ma = max(mas, key=lambda b: len(b["x"])); ce = ma["ce"]     # longest MultiStep block (ALONG #4's export also has an aborted 213-pt one); CE potential is attached to the current block
-tp_raw, ip, vce = ma["x"], ma["i_uA"] / 1000.0, ce["y"]                     # s (pot clock), mA, V
+mas = [b for b in blk if b["kind"] == "MA"]; ma = max(mas, key=lambda b: len(b["x"])); ce = ma["ce"]; HAS_CE = ce is not None     # longest MultiStep block (ALONG #4's export also has an aborted 213-pt one); CE potential is attached to the current block
+tp_raw, ip, vce = ma["x"], ma["i_uA"] / 1000.0, (ce["y"] if HAS_CE else np.full(len(ma["x"]), np.nan))                     # s (pot clock), mA, V
 stamp_s = (ma["stamp"] - T0).total_seconds()
-say(f"=== {NAME} (the {S['short']} piece, {S['date'][5:]}, after its marathon): +/-0.7 V, 20 s per phase, LENGTH. scope {T0} for {ts[-1]/3600:.2f} h ({len(ts)} samples, {spikes.sum()} spikes replaced); "
+if "scope_t0_s" in R:   # clocks disagree by minutes: start taken from the ripple onset, checked against ripple end
+    say(f"START OVERRIDE: stamp is scope t {stamp_s:.1f} s; ripple onset {R['scope_t0_s']} s used"); stamp_s = R["scope_t0_s"]
+say(f"=== {NAME} (the {S['short']} piece, {S['date'][5:]}{'' if SID == 'along_5' else ', after its marathon'}): +/-0.7 V, {HALF:g} s per phase, LENGTH. scope {T0} for {ts[-1]/3600:.2f} h ({len(ts)} samples, {spikes.sum()} spikes replaced); "
     f"pot {R['pot'].name}: {len(mas)} MultiStep block(s){' (the longest used; the other ' + ', '.join(f'{len(b[chr(120)])} pts at ' + b['stamp'].strftime('%H:%M:%S') for b in mas if b is not ma) + ' = aborted start)' if len(mas) > 1 else ''}, "
-    f"stamped {ma['stamp']} (= scope t {stamp_s:.1f} s), {len(tp_raw)} pts, {tp_raw[-1]:.0f} s, CE recorded")
+    f"stamped {ma['stamp']} (= scope t {stamp_s:.1f} s), {len(tp_raw)} pts, {tp_raw[-1]:.0f} s, CE {'recorded' if HAS_CE else 'NOT recorded (compliance cannot be checked)'}")
 say(f"dims L0 {L0} x W {W} x T {T} mm")
 say(f"GLITCHES: {n_glitch} scope samples more than 25 um off the 100 s rolling median, bridged linearly" + (f" (t = {glitch_times.min():.0f}..{glitch_times.max():.0f} s = {glitch_times.min()/3600:.2f} h; excursion to {vs[_g].min()*GAIN - _med[_g].mean():+.0f} um)" if n_glitch else ""))
 
@@ -59,9 +64,9 @@ Ps2 = np.linspace(P_SC - 0.002, P_SC + 0.002, 401); P_SC = Ps2[np.argmax([ripple
 # independent check: where does the ripple stop on the scope clock? (cell off after the 1000th cycle)
 rs = pd.Series(ac).rolling(81, center=True).std().values; thr = 0.25 * np.nanmedian(rs[m])
 t_end_ripple = ts[np.where((ts > stamp_s + 0.9 * N * P_POT) & (rs < thr))[0][0]]
-say(f"TIMEBASE: ripple period on the scope clock {P_SC:.4f} s vs 40.000 s on the potentiostat clock -> potentiostat time runs {(P_SC/P_POT-1)*100:+.3f} % "
+say(f"TIMEBASE: ripple period on the scope clock {P_SC:.4f} s vs {P_POT:.3f} s on the potentiostat clock -> potentiostat time runs {(P_SC/P_POT-1)*100:+.3f} % "
     f"long on the scope clock ({(P_SC-P_POT)*N:+.1f} s over 1000 cycles). Check: ripple stops at scope t {t_end_ripple:.0f} s; "
-    f"stamp + 1000 x {P_SC:.3f} = {stamp_s + N*P_SC:.0f} s; stamp + 40000 = {stamp_s + N*P_POT:.0f} s. Each instrument is binned on its own clock.")
+    f"stamp + 1000 x {P_SC:.3f} = {stamp_s + N*P_SC:.0f} s; stamp + {N*P_POT:.0f} = {stamp_s + N*P_POT:.0f} s. Each instrument is binned on its own clock.")
 
 # ------------------------------------------------------------------ sync: TRACKED cycle edges, not one global period
 # The ripple period is not constant: the potentiostat's nominal 40.000 s cycle takes 40.2-40.8 s of scope time, wandering
@@ -86,7 +91,7 @@ P_local = P_SC + np.gradient(dl_sm, ks_trk)
 DELTA = float(dl_sm[0])
 say(f"SYNC (tracked): switch delay vs stamp + k x {P_SC:.3f} s wanders {dl_sm.min():+.2f} .. {dl_sm.max():+.2f} s (first window {DELTA:+.2f} s, "
     f"corr {cc_trk.min():.2f}-{cc_trk.max():.2f}, all >0: length RISES at +0.7 V). Implied local period {P_local.min():.3f}-{P_local.max():.3f} s on the scope clock "
-    f"(potentiostat nominal 40.000 s), i.e. the potentiostat's real step time wanders +{(P_local.min()/P_POT-1)*100:.1f} .. +{(P_local.max()/P_POT-1)*100:.1f} % over the run. "
+    f"(potentiostat nominal {P_POT:.3f} s), i.e. the potentiostat's real step time wanders +{(P_local.min()/P_POT-1)*100:.1f} .. +{(P_local.max()/P_POT-1)*100:.1f} % over the run. "
     f"Every cycle below is cut at its own tracked edges; cycle 1 starts at scope t {t_edge(0):.1f} s, cycle 1000 ends at {t_edge(N):.1f} s (ripple stops {t_end_ripple:.0f} s).")
 t_start = t_edge(0)
 
@@ -192,10 +197,10 @@ a.plot(d.cycle, d.swing_edge_um, lw=0.8, color=C_Q, alpha=0.8, label="length at 
 a.plot(d.cycle, d.amp_sine_um, lw=0.8, color="0.5", alpha=0.7, label="sine-fit amplitude (phase-invariant)")
 if p_sw is not None: a.plot(kk, m_expfloor(kk, *p_sw), "--", color=INK, lw=1.2, label=f"exp to floor {p_sw[2]:.2f} um, tau {p_sw[1]:.0f} cycles")
 a.set_xlabel("cycle"); a.set_ylabel("um"); a.set_title(f"swing per cycle: {e_sw:.2f} -> {l_sw:.2f} um ({r_sw*100:.0f} % retained)"); a.legend(fontsize=8); a.set_ylim(0, None)
-a2 = a.twinx(); a2.set_ylim(0, a.get_ylim()[1] / (L0 * 1000) * 100); a2.set_ylabel("% strain")
+a2 = a.twinx(); _ = np.isfinite(VOL) and a2.set_ylim(0, a.get_ylim()[1] / (L0 * 1000) * 100); a2.set_ylabel("% strain")
 a = ax[0, 2]; a.plot(d.cycle, d.Q_plus_mC, ".", ms=2, color=C_Q, label="Q at +0.7 V (anodic)"); a.plot(d.cycle, -d.Q_minus_mC, ".", ms=2, color=C_SW, label="|Q| at -0.7 V (cathodic)")
 a.set_xlabel("cycle"); a.set_ylabel("mC per 20 s phase"); a.set_title(f"charge per phase: |Q-| {-e_q:.1f} -> {-l_q:.1f} mC ({r_q*100:.0f} % retained)"); a.legend(fontsize=8); a.set_ylim(0, None)
-a2 = a.twinx(); a2.set_ylim(0, a.get_ylim()[1] / 1000 / VOL); a2.set_ylabel("C/cm3")
+a2 = a.twinx(); _ = np.isfinite(VOL) and a2.set_ylim(0, a.get_ylim()[1] / 1000 / VOL); a2.set_ylabel("C/cm3")
 for a_ in (ax[0, 1], ax[0, 2], ax[1, 1], ax[1, 2], ax[2, 1]):
     if len(clip): a_.axvline(k0, color="k", lw=0.8, ls=":")
 if len(clip): ax[2, 1].annotate(f"CE at +10 V compliance\nfrom cycle {k0}", (k0, 0.5 * d.ce_max_V.max()), fontsize=8, ha="right")
@@ -204,7 +209,7 @@ a.plot(d.cycle, d.i_peak_minus_mA, lw=0.8, color=C_SW, label="peak i, -0.7 V"); 
 a.axhline(0, color="k", lw=0.5); a.set_xlabel("cycle"); a.set_ylabel("mA"); a.set_title("current envelope"); a.legend(fontsize=8)
 a = ax[1, 1]; a.plot(d.cycle, d.swing_per_mC, ".", ms=2, color=C_EF, alpha=0.5); a.plot(d.cycle, d.swing_per_mC.rolling(25, center=True).median(), color=C_EF, lw=1.5)
 a.set_xlabel("cycle"); a.set_ylabel("um per mC (cathodic)"); a.set_title(f"swing per unit charge: {e_ef:.3f} -> {l_ef:.3f} um/mC ({r_ef*100:.0f} % retained)"); a.set_ylim(0, None)
-a2 = a.twinx(); a2.set_ylim(0, a.get_ylim()[1] * 100 * VOL / L0); a2.set_ylabel("% per C/cm3")
+a2 = a.twinx(); _ = np.isfinite(VOL) and a2.set_ylim(0, a.get_ylim()[1] * 100 * VOL / L0); a2.set_ylabel("% per C/cm3")
 a = ax[1, 2]
 for col, c_, lab in (("swing_um", C_SW, "swing"), ("Q_minus_mC", C_Q, "|Q-|"), ("swing_per_mC", C_EF, "swing per mC")):
     v = d[col].rolling(25, center=True).median(); a.plot(d.cycle, v / v.iloc[13:38].mean(), color=c_, lw=1.5, label=lab)
@@ -242,7 +247,7 @@ for lo, hi, col in ((2, 26, "#1a1a19"), (238, 262, "#2e8b57"), (488, 512, "#2a78
 ax[2].axvspan(0, HALF, color="#f6e7c8", alpha=0.4); ax[2].axvspan(HALF, P_POT, color="#cfe9e2", alpha=0.4)
 ax[2].set_xlabel("s in cycle"); ax[2].set_ylabel("um (chord removed)"); ax[2].set_title("cycle-averaged waveform (25 cycles each)"); ax[2].legend(fontsize=8)
 for a in ax: a.grid(alpha=0.3)
-fig.suptitle(f"{NAME}: cycle overlays. " + (f"Late cycles flatten before the 20 s switch because the CE hits +10 V compliance from cycle {k0} ({d.t_clip_s.iloc[-25:].mean():.0f} s into the +0.7 V phase by the end)" if len(clip) else f"The CE never reached the +10 V compliance limit (max {d.ce_max_V.max():+.1f} V)"), fontsize=10)
+fig.suptitle(f"{NAME}: cycle overlays. " + (f"Late cycles flatten before the 20 s switch because the CE hits +10 V compliance from cycle {k0} ({d.t_clip_s.iloc[-25:].mean():.0f} s into the +0.7 V phase by the end)" if len(clip) else "Counter-electrode potential was not recorded" if not HAS_CE else f"The CE never reached the +10 V compliance limit (max {d.ce_max_V.max():+.1f} V)"), fontsize=10)
 fig.tight_layout(); fig.savefig(OUT / f"{PFX}_overlay.png", dpi=120); plt.close(fig)
 
 # ------------------------------------------------------------------ figure 3: 5-cycle chunks end to end, one row per epoch, common y scale
@@ -273,7 +278,7 @@ if SID == "along_3": ax[0].axhline(-7.0, color=C_Q, ls="--", lw=1, label="single
 ax[0].set_ylabel("s"); ax[0].legend(fontsize=8); ax[0].grid(alpha=0.3)
 ax[0].set_title(f"switch delay relative to stamp + k x {P_SC:.3f} s (scope clock): one fixed period mis-cuts parts of the run by up to {np.abs(dl_sm - np.median(dl_sm)).max():.0f} s")
 ax[1].plot(ks_trk, P_local, color=INK, lw=1.2); ax[1].axhline(P_POT, color="k", lw=0.6, ls=":"); ax[1].set_ylabel("s"); ax[1].set_xlabel("cycle"); ax[1].grid(alpha=0.3)
-ax[1].set_title("local cycle period on the scope clock (potentiostat nominal 40.000 s)")
+ax[1].set_title("local cycle period on the scope clock (potentiostat nominal {P_POT:.3f} s)")
 fig.tight_layout(); fig.savefig(OUT / f"{PFX}_timebase.png", dpi=120); plt.close(fig)
 open(OUT / f"{PFX}_summary.txt", "w").write("\n".join(rep))
 print("wrote", OUT / f"{PFX}_endurance.png")

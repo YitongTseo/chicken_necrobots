@@ -1,0 +1,5 @@
+readout,piece,slope_mA_cm2_per_sqrt_mV_s,intercept_mA_cm2,R2,RF_vs_flat_RS
+j_raw,PPy,0.0306,0.3338,0.8451,0.248
+j_raw,ALONG,0.2324,0.8017,0.863,1.8851
+j_avg,PPy,0.0299,0.3161,0.8657,0.2424
+j_avg,ALONG,0.2423,0.5983,0.8835,1.9658

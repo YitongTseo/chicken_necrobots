@@ -1,0 +1,46 @@
+format_version=2.3
+OUTPUT=..\PSData\scriptoutput.txt
+OUTPUT_CHK=False
+COMMENTS=
+cmdMeasure False%poleM01_OCP.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock
+cmdMeasure False%poleSTEP3_EIS.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock
+cmdMeasure False%poleM01_OCP.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock
+cmdMeasure False%poleM04f-5mVpersec-CV.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleTrue%pole%pole%poleFalse%pole2
+EndOfSubBlock
+cmdMeasure False%poleM04g-2.5mVpersec-CV.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleTrue%pole%pole%poleFalse%pole2
+EndOfSubBlock
+cmdMeasure False%poleM04f-5mVpersec-CV.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleTrue%pole%pole%poleFalse%pole2
+EndOfSubBlock
+cmdMeasure False%poleM04e-10mVpersec-CV.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleTrue%pole%pole%poleFalse%pole2
+EndOfSubBlock
+cmdMeasure False%poleM04d-20mVpersec-CV.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleTrue%pole%pole%poleFalse%pole2
+EndOfSubBlock
+cmdMeasure False%poleM04c-50mVpersec-CV.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleTrue%pole%pole11.03.26-pure_ppy\%poleFalse%pole2
+EndOfSubBlock
+cmdMeasure False%poleM04a-100mVpersec-CV.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleTrue%pole%pole11.03.26-pure_ppy\%poleFalse%pole2
+EndOfSubBlock
+cmdMeasure False%poleM04a-200mVpersec-CV.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleTrue%pole%pole%poleFalse%pole2
+EndOfSubBlock
+cmdMeasure False%poleM05a-5sec_waves.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleTrue%pole%pole%poleFalse%pole2
+EndOfSubBlock
+cmdMeasure False%poleM05b-10sec_waves.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleTrue%pole%pole%poleFalse%pole2
+EndOfSubBlock
+cmdMeasure False%poleM05c-20sec_waves.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleTrue%pole%pole%poleFalse%pole2
+EndOfSubBlock
+cmdMeasure False%poleM05d-50sec_waves.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleTrue%pole%pole%poleFalse%pole2
+EndOfSubBlock
+cmdMeasure False%poleM05e-100sec_waves.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleTrue%pole%pole%poleFalse%pole1
+EndOfSubBlock
+cmdMeasure False%poleM05f-200sec_waves.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleTrue%pole%pole%poleFalse%pole2
+EndOfSubBlock
+cmdMeasure False%poleM05g-1500sec_waves.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleTrue%pole%pole%poleFalse%pole2
+EndOfSubBlock
+cmdMeasure False%poleM01_OCP.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock
+cmdMeasure False%poleSTEP3_EIS.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock
+cmdMeasure False%poleSTEP3_EIS.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock

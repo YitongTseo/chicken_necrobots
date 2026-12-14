@@ -1,0 +1,15 @@
+group,piece,before,after,ratio
+ALONG,along_2,439.8,786.8,1.789
+ALONG,along_3,376.5,623,1.655
+ALONG,along_4,525.3,1689,3.215
+AGAINST,against_2,432.6,1132,2.617
+AGAINST,against_3,348.1,1445,4.151
+AGAINST,against_4,577.3,1145,1.984
+PPy,pure_ppy_2,627.8,1391,2.216
+PPy,pure_ppy_4,335.4,1777,5.299
+PPy,pure_ppy_5,399.8,2863,7.16
+Decell,decell_2,1.556e+04,1.215e+04,0.7808
+Decell,decell_3,1.369e+04,7458,0.5448
+Decell,decell_4,9459,4519,0.4777
+Pt,Pt 11.25,1.434e+04,9981,0.696
+Pt,Pt 12.04,6124,8291,1.354

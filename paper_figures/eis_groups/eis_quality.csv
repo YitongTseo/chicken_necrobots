@@ -1,0 +1,38 @@
+group,sample,piece,stage,KK_resid_pct,jaggedness,score
+ALONG,along,ALONG,after,1.411,4.143,2.032
+ALONG,along,ALONG,before,0.714,8.551,2.0
+ALONG,along_2,ALONG #2,after,2.149,1.714,2.402
+ALONG,along_2,ALONG #2,before,3.224,57.227,11.832
+ALONG,along_3,ALONG #3,after,3.228,1.408,3.433
+ALONG,along_3,ALONG #3,before,1.011,11.06,2.674
+ALONG,along_4,ALONG #4,after,1.01,2.503,1.385
+ALONG,along_4,ALONG #4,after (2nd sweep),0.691,1.912,0.977
+ALONG,along_4,ALONG #4,before,0.663,8.116,1.883
+AGAINST,against,AGAINST,after,1.193,2.015,1.494
+AGAINST,against,AGAINST,before,0.558,8.617,1.853
+AGAINST,against_2,AGAINST #2,after,3.271,3.127,3.735
+AGAINST,against_2,AGAINST #2,before,0.559,6.037,1.467
+AGAINST,against_3,AGAINST #3,after,1.002,5.131,1.773
+AGAINST,against_3,AGAINST #3,after (2nd sweep),1.094,7.303,2.191
+AGAINST,against_3,AGAINST #3,before,2.662,38.934,8.518
+PPy film,pure_ppy,PPy,after,0.994,5.481,1.817
+PPy film,pure_ppy,PPy,before,0.636,10.628,2.234
+PPy film,pure_ppy_2,PPy #2,after,0.321,1.745,0.583
+PPy film,pure_ppy_2,PPy #2,before,0.518,4.774,1.236
+PPy film,pure_ppy_3,PPy #3,after,1.003,1.91,1.289
+PPy film,pure_ppy_3,PPy #3,after (2nd sweep),0.451,1.689,0.704
+PPy film,pure_ppy_3,PPy #3,before,0.421,4.484,1.096
+PPy film,pure_ppy_4,PPy #4,after,1.228,1.363,1.431
+PPy film,pure_ppy_4,PPy #4,after (2nd sweep),1.232,1.534,1.46
+PPy film,pure_ppy_4,PPy #4,before,1.002,10.232,2.54
+Decell,decell,decell,after,0.458,3.153,0.931
+Decell,decell,decell,before,0.61,6.643,1.609
+Decell,decell_2,decell #2,after,1.191,11.619,2.937
+Decell,decell_2,decell #2,after (2nd sweep),1.326,14.192,3.459
+Decell,decell_2,decell #2,before,1.371,21.33,4.579
+Decell,decell_3,decell #3,after,0.762,9.066,2.125
+Decell,decell_3,decell #3,after (2nd sweep),0.755,10.114,2.276
+Decell,decell_3,decell #3,before,0.932,11.771,2.702
+Decell,decell_4,decell #4,after,0.597,9.688,2.054
+Decell,decell_4,decell #4,after (2nd sweep),0.722,12.926,2.667
+Decell,decell_4,decell #4,before,1.188,13.252,3.18

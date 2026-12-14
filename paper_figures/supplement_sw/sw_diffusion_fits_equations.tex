@@ -1,0 +1,148 @@
+% Slab-diffusion fits of the square-wave -1 V holds: equations and method.
+% Build: cd paper_figures/supplement_sw && tectonic sw_diffusion_fits_equations.tex
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+
+\title{Slab-diffusion fits of the square-wave $-1$\,V holds}
+\author{}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Physical picture}
+When the potential steps from $+1$\,V to $-1$\,V, the material changes its charge state and ions move in or out to compensate,
+which changes the strain (or stress). The model assumes:
+\begin{itemize}
+  \item the piece is a flat slab of thickness $L$, open to the electrolyte on both faces;
+  \item ions move through it by diffusion only, with a single diffusion coefficient $D$;
+  \item the strain is proportional to the amount of ions taken up so far, so the strain curve has the same shape as the uptake curve.
+\end{itemize}
+
+\section{Model}
+Fick's second law:
+\begin{equation}
+  \frac{\partial c}{\partial t} = D\,\frac{\partial^2 c}{\partial x^2}
+\end{equation}
+
+For a sheet of thickness $L$ with both faces held at the new surface concentration from $t=0$, the fraction of the final uptake
+reached at time $t$ is (Crank, \emph{The Mathematics of Diffusion}):
+\begin{equation}
+  \frac{M(t)}{M_\infty} = 1 - \frac{8}{\pi^2}\sum_{n=0}^{\infty}\frac{1}{(2n+1)^2}
+  \exp\!\left[-\frac{(2n+1)^2\pi^2 D\,t}{L^2}\right]
+  \label{eq:slab}
+\end{equation}
+
+$D$ and $L$ enter only as the ratio $D/L^2$, so the curve is fixed by a single rate:
+\begin{equation}
+  k \equiv \frac{D}{L^2}, \qquad
+  S(t;k) = 1 - \frac{8}{\pi^2}\sum_{n=0}^{\infty}\frac{1}{(2n+1)^2}\exp\!\left[-(2n+1)^2\pi^2 k\,t\right]
+\end{equation}
+
+\section{Time constant and limiting behaviour}
+The slowest ($n=0$) term defines the time constant
+\begin{equation}
+  \tau = \frac{1}{\pi^2 k} = \frac{L^2}{\pi^2 D}
+\end{equation}
+and the curve has two regimes:
+\begin{equation}
+  S(t) \approx \frac{4}{\sqrt{\pi}}\sqrt{\frac{D\,t}{L^2}} \quad (t \ll \tau), \qquad
+  S(t) \approx 1 - \frac{8}{\pi^2}\,e^{-t/\tau} \quad (t \gtrsim \tau), \qquad
+  S(\tau) \approx 0.70 .
+\end{equation}
+The early $\sqrt{t}$ rise is why the fitted curves are steep right at each potential step. At late times the curve is nearly a single
+exponential, so a good slab fit does not by itself distinguish diffusion from simple $RC$ charging.
+
+\section{What is fitted}
+Each $-1$\,V hold is fitted on its own (non-linear least squares, \texttt{scipy.optimize.curve\_fit}) to the lightly smoothed signal $y(t)$:
+\begin{equation}
+  y(t) = d_0 + s\,t + A\,S(t;k)
+\end{equation}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & Meaning \\
+\midrule
+$d_0$ & signal at the start of the hold \\
+$s$   & slow drift (creep) that would occur anyway over a long hold \\
+$A$   & total amplitude of the response ($<0$ for strain, which contracts; $>0$ for stress) \\
+$k$   & rate, $k = D/L^2$; gives $\tau = 1/(\pi^2 k)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Safeguards:
+\begin{itemize}
+  \item Holds shorter than 50\,s: $s$ is fixed at 0 and $\tau \le 2\times$ hold. A hold short compared with $\tau$ shows only the early
+        $\sqrt{t}$ part, where a large $A$ with a slow rate and a small $A$ with a fast rate look the same.
+  \item Only \emph{constrained} fits are used in the figures: $R^2 \ge 0.8$ and $\tau \le$ hold time. If $\tau$ exceeds the hold, the
+        curve never levels off and $\tau$ is not actually measured.
+\end{itemize}
+
+\section{From $\tau$ to $D$}
+The fit determines only $k$ (equivalently $\tau$). Many $(D, L)$ pairs give the same $k$: a slab twice as thick with four times the $D$
+gives an identical curve. $D$ follows only once the measured thickness is supplied:
+\begin{equation}
+  D = k L^2 = \frac{L^2}{\pi^2\tau}
+\end{equation}
+Example, ALONG 2: $L = 0.13$\,mm $= 0.013$\,cm, $\tau = 33.8$\,s,
+\begin{equation}
+  D = \frac{(0.013\ \text{cm})^2}{\pi^2 \times 33.8\ \text{s}} = \frac{1.69\times10^{-4}}{334}\ \text{cm}^2\,\text{s}^{-1}
+    \approx 5.1\times10^{-7}\ \text{cm}^2\,\text{s}^{-1}.
+\end{equation}
+If one face of the piece were blocked, the effective diffusion length would be $2L$ and every $D$ would be four times larger.
+
+\section{Normalisation used in the figure}
+To compare holds, pieces and groups on one axis, each response has its creep removed, is divided by the magnitude of its amplitude, and
+is plotted against $t/\tau$:
+\begin{equation}
+  \tilde{y} = \frac{y(t) - d_0 - s\,t}{|A|} \quad \text{versus} \quad \frac{t}{\tau}.
+\end{equation}
+Dividing by $|A|$ keeps the direction of the response: strain runs $0 \to -1$, stress $0 \to +1$. If every hold follows
+Eq.~\eqref{eq:slab}, every curve lands on $\pm S(t/\tau)$.
+
+\section{Tests of the model}
+\begin{enumerate}
+  \item \textbf{Thickness.} Real diffusion predicts $\tau \propto L^2$ at fixed $D$. The PPy film ($\sim$25\,\textmu m) has
+        $\tau \approx 11$--$20$\,s and the tissue ($\sim$95--155\,\textmu m) $\tau \approx 27$--$36$\,s: about 2--3$\times$ slower for
+        roughly 15--40$\times$ more $L^2$.
+  \item \textbf{Hold time.} A single $D$ gives one $\tau$ whatever the hold. For the tissue, $\tau$ rises with hold time
+        (ALONG: $\approx 20 \to 34 \to 41 \to 50$\,s for 50, 100, 200, 1500\,s holds).
+  \item \textbf{Cell $RC$ time.} The solution resistance from EIS times the capacitance from CV, $R_s C \approx 8$--$31$\,s, is within
+        about $2\times$ of the fitted $\tau$.
+\end{enumerate}
+The slab curve therefore describes the shape of the response well, but $\tau$ appears to be set mainly by the cell's $RC$ charging time.
+The derived $D$ is an apparent value that should not be reported as a material diffusion coefficient.
+
+\section{Square-wave $\tau$ versus EIS $\tau_D$}
+The finite-diffusion element in the EIS fits uses $\tau_D = (L/2)^2/D$, so for the same $D$
+\begin{equation}
+  \tau_D^{\text{EIS}} = \frac{\pi^2}{4}\,\tau^{\text{SW}} \approx 2.5\,\tau^{\text{SW}} .
+\end{equation}
+The measured values do not follow this ratio. The EIS $\tau_D$ is also poorly determined, because the diffusion knee lies below the
+10\,mHz lowest frequency measured, and EIS probes a small signal around open circuit rather than $\pm1$\,V steps.
+
+\clearpage
+\section*{Figures}
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{sw_diffusion_fits_method.pdf}
+  \caption{Where the fitted curves come from (ALONG 2, strain). Top: the square-wave part of the run, 100\,s block highlighted.
+  Middle: each $-1$\,V hold (grey) fitted separately; one hold zoomed with the creep baseline, amplitude $A$ and $t=\tau$ marked.
+  Bottom: normalised responses against $t/\tau$, and $\tau$ for each hold time.}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{sw_diffusion_fits_strain.pdf}
+  \caption{Strain, all constrained fits. Left: normalised responses collapse onto the slab curve. Middle: $\tau$ against hold time,
+  group mean $\pm$ SD across pieces. Right: $\tau$ (50--200\,s holds) against thickness; grey lines are $\tau = L^2/(\pi^2 D)$.}
+\end{figure}
+
+\end{document}

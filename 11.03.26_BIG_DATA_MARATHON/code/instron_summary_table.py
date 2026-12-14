@@ -17,12 +17,13 @@ from pathlib import Path
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from samples import SAMPLES, RESULTS
+from samples import SAMPLES, RESULTS, EXCLUDE_INSTRON
 
 OUT = RESULTS / "instron"
 MATERIAL = {"pure_ppy": "Pure PPy film", "along": "PPy-muscle, ALONG", "against": "PPy-muscle, AGAINST", "decell": "Raw decell ECM"}
 EXCLUDE = {("along_3", "actuated")}
 t = pd.read_csv(OUT / "instron_table.csv")
+t = t[~t["sample"].isin(EXCLUDE_INSTRON)].copy()
 t["material"] = t["sample"].map(lambda s: SAMPLES[s].get("base", s)); t["state2"] = t.state.replace({"unactuated_b": "unactuated"})
 t = t[[(s, st) not in EXCLUDE for s, st in zip(t["sample"], t.state)]].copy()
 t["E_MPa"] = t.E_pull_steepest_MPa; t["break_strain_pct"] = t.strain_at_max_pct; t["strength_MPa"] = t.stress_max_corr_kPa / 1e3; t["toughness_kJ_m3"] = t.toughness_to_max_kJ_m3

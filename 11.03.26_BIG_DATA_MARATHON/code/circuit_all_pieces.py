@@ -17,7 +17,7 @@ import numpy as np, pandas as pd
 from scipy.optimize import least_squares
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from samples import SAMPLES, ORDER, ORDER2, RESULTS
+from samples import SAMPLES, ORDER, ORDER2, EXCLUDE_COMPARE, RESULTS
 from circuit_simulation import simulate, gap_capacitance
 
 OUT = RESULTS / "ecsa"; RATES = [2.5, 5, 10, 20, 50, 100, 200]; C_S_UF_CM2 = 40.0
@@ -32,7 +32,7 @@ def curve(p, rates=RATES, fast=False):
 
 
 rows = []; panels = {}
-for s in ORDER + ORDER2:
+for s in [x for x in ORDER + ORDER2 if x not in EXCLUDE_COMPARE]:
     meas = {}
     for mode in ("FORCE", "LENGTH"):
         f = RESULTS / s / f"{mode}_cv_scan_rate.csv"
@@ -45,10 +45,12 @@ for s in ORDER + ORDER2:
     sim = {st: curve(p) for st, p in eis.items()}
     xr = np.concatenate([v[0] for v in meas.values()]); yr = np.concatenate([v[1] for v in meas.values()]); ur = np.unique(xr)
     p0 = eis["before"]; x0 = np.log([p0.Rs + p0.Rct, p0.R_W, max(p0.C_W_mF, yr.max())])
+    lo_, hi_ = np.log([1, 1, yr.max() * 0.8]), np.log([5e4, 5e4, yr.max() * 30]); x0 = np.clip(x0, lo_ + 1e-6, hi_ - 1e-6)      # decell #2-#4: the EIS start value can lie outside the bounds
     def model(lp, rates=ur, fast=True):
         R, RW, CW = np.exp(lp); return curve(dict(Rs=R, Rct=0.0, R_W=RW, C_W_mF=CW, Cdl_eff_uF=10.0), rates, fast)
     def resid(lp):
         m = dict(zip(ur, model(lp))); return np.log(np.clip([m[x] for x in xr], 1e-6, None)) - np.log(yr)
+    cand = [x0, np.log([1e4, 2e4, yr.max()])] if SAMPLES[s].get("base", s) == "decell" else [x0]; x0 = min((np.clip(c, lo_ + 1e-6, hi_ - 1e-6) for c in cand), key=lambda c: float(np.sum(resid(c) ** 2)))   # decell EIS does not constrain R_W / C_W
     fit = least_squares(resid, x0, bounds=(np.log([1, 1, yr.max() * 0.8]), np.log([5e4, 5e4, yr.max() * 30])), diff_step=0.02, max_nfev=60)
     R, RW, CW = np.exp(fit.x); cfit = model(fit.x, RATES, fast=False); rms = float(np.sqrt(np.mean(fit.fun ** 2)))
     c25 = float(np.mean([v[1][v[0] == 2.5][0] for v in meas.values() if (v[0] == 2.5).any()]))
@@ -59,7 +61,7 @@ for s in ORDER + ORDER2:
     panels[s] = (meas, sim, cfit, rows[-1]); print(f"{SAMPLES[s]['short']:11s} fit: R_series {R:7.0f} ohm, R_W {RW:7.0f} ohm, C_W {CW:7.1f} mF (2.5 mV/s value {c25:6.1f}), rms {rms:.3f}", flush=True)
 tab = pd.DataFrame(rows); tab.to_csv(OUT / "circuit_all_pieces.csv", index=False)
 
-fig, ax = plt.subplots(3, 4, figsize=(20, 13.5)); axf = ax.ravel()
+fig, ax = plt.subplots(4, 4, figsize=(19, 16.5)); axf = ax.ravel()
 for n, (s, (meas, sim, cfit, r)) in enumerate(panels.items()):
     a = axf[n]
     for st, col in (("before", C_BEF), ("after", C_AFT)):

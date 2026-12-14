@@ -3,7 +3,7 @@ mode,FORCE
 unit,mN
 unit_norm,kPa
 norm,3.681885125184094
-vol_cm3,0.0009505999999999999
+vol_cm3,0.0008147999999999999
 delta_s,-4.0
 gain,113.4
 pot_borrowed,False

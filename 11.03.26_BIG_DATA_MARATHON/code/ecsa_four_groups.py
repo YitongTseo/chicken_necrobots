@@ -1,9 +1,9 @@
-"""Capacitance and ECSA for the FOUR groups on the all_pieces piece set (PPy #2 film, decell, ALONG #2 #3 #4, AGAINST #2 #3;
+"""Capacitance and ECSA for the FOUR groups on the all_pieces piece set (PPy #2 #3 #4 films, decell #2-#4, ALONG #2 #3 #4, AGAINST #2 #3;
 round-1 pieces left out), with error bars. Top row: bars at 2.5 mV/s (capacitance in mF, ECSA in cm2, capacitance per volume
 in F/cm3). Bottom row: capacitance and ECSA against scan rate, per-group mean +- sd, thin lines = runs.
 Capacitance = average half-gap of the CV / scan rate (as in ecsa_from_cv.py); ECSA = C / C_S with C_S = 40 uF/cm2 ASSUMED
 (literature 20-60), so every ECSA scales inversely with that choice. Error bars are naive: each FORCE or LENGTH run is one
-measurement, bar = mean, error bar = +- 1 sd across runs (PPy #2 and decell are one piece each, so theirs is run-to-run only).
+measurement, bar = mean, error bar = +- 1 sd across runs.
 PPy #2's FORCE run is included here (its CV is clean; it is excluded only from the stress figures). AGAINST #2 has no LENGTH export.
 Outputs: results/ecsa/ecsa_four_groups.png, ecsa_four_groups_runs.csv, ecsa_four_groups_summary.csv, ecsa_four_groups_vs_rate.csv"""
 import sys
@@ -13,8 +13,8 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from samples import SAMPLES, RESULTS, volume_cm3
 OUT = RESULTS / "ecsa"; C_S_UF_CM2 = 40.0; RATE_REF = 2.5
-GROUPS = {"PPy film\n(#2)": ["pure_ppy_2"], "ALONG\n#2, #3, #4": ["along_2", "along_3", "along_4"], "AGAINST\n#2, #3": ["against_2", "against_3"], "Raw decell ECM\n(no PPy)": ["decell"]}
-COL = {"PPy film\n(#2)": "#1a1a19", "ALONG\n#2, #3, #4": "#2a78d6", "AGAINST\n#2, #3": "#eb6834", "Raw decell ECM\n(no PPy)": "#1baf7a"}
+GROUPS = {"PPy film\n(#2, #3, #4)": ["pure_ppy_2", "pure_ppy_3", "pure_ppy_4"], "ALONG\n#2, #3, #4": ["along_2", "along_3", "along_4"], "AGAINST\n#2, #3": ["against_2", "against_3"], "Raw decell ECM\n(no PPy)": ["decell_2", "decell_3", "decell_4"]}
+COL = {"PPy film\n(#2, #3, #4)": "#1a1a19", "ALONG\n#2, #3, #4": "#2a78d6", "AGAINST\n#2, #3": "#eb6834", "Raw decell ECM\n(no PPy)": "#1baf7a"}
 plt.rcParams.update({"figure.dpi": 130, "font.size": 9, "axes.grid": True, "grid.color": "#e1e0d9", "axes.spines.top": False, "axes.spines.right": False})
 rows = []
 for grp, ss in GROUPS.items():
@@ -52,6 +52,6 @@ for a, key, mkey, skey, ylab in ((ax[1, 0], "C_mF", "C_mean_mF", "C_sd_mF", "cap
     a.set_xlabel("scan rate (mV/s)"); a.set_ylabel(ylab); a.set_title(f"{ylab.split(' (')[0]} vs scan rate (thin: runs, LENGTH solid / FORCE dotted)", fontsize=9.5)
 ax[1, 1].legend(fontsize=7.5, loc="lower left")
 ax[1, 2].text(0, 0.95, "Reading these\n\n- Capacitance = average half-gap of the CV loop divided by the scan rate.\n  It keeps rising towards slow scans (no plateau), so the 2.5 mV/s value\n  is a lower bound, not THE capacitance.\n- ECSA = capacitance / 40 uF/cm2, the capacitance of 1 cm2 of smooth\n  surface. 40 is an ASSUMPTION (literature 20-60 uF/cm2): every ECSA here\n  scales inversely with it. And PPy stores charge through its volume\n  (doping), so for the PPy groups this is an EQUIVALENT area, how much\n  smooth surface would store the same charge, not a literal surface.\n- Per volume is the assumption-free number: it divides by L0 x W x T.\n- Error bars: each FORCE or LENGTH run counts once; the PPy film and the\n  decell are one piece each, so their bars are run-to-run only.\n- ECSA vs scan rate is the capacitance curve rescaled, so it has the same\n  1/sqrt(rate) fall: a porous electrode that is only partly reached at\n  faster scans.", fontsize=8.4, va="top", linespacing=1.35)
-fig.suptitle(f"Capacitance and ECSA, four groups on the all_pieces piece set (PPy #2 film, decell, ALONG #2 #3 #4, AGAINST #2 #3); bars at {RATE_REF:g} mV/s, lines over the scan-rate series", fontsize=10)
+fig.suptitle(f"Capacitance and ECSA, four groups on the all_pieces piece set (PPy #2 #3 #4 films, decell #2-#4, ALONG #2 #3 #4, AGAINST #2 #3); bars at {RATE_REF:g} mV/s, lines over the scan-rate series", fontsize=10)
 fig.tight_layout(); fig.savefig(OUT / "ecsa_four_groups.png", dpi=150); plt.close(fig)
 pd.set_option("display.width", 200); print(S.round(1).to_string(index=False))

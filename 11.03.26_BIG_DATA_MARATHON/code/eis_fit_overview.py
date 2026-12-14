@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from samples import SAMPLES, ORDER, ORDER2, RESULTS
+from samples import SAMPLES, ORDER, ROUND2, ORDER3, RESULTS
 from eis_models import load_fits, z_of, label_of
 OUT = RESULTS / "eis"
 plt.rcParams.update({"figure.dpi": 130, "font.size": 9, "axes.grid": True, "grid.color": "#e1e0d9", "axes.spines.top": False, "axes.spines.right": False})
@@ -39,4 +39,5 @@ def draw(pieces, fname, title):
 
 
 draw(ORDER, "eis_fits_overview_round1.png", "Fits on the measured spectra, round-1 pieces: one arc (R-Wo) before in blue, two arcs (HF+R-Wo) after in orange")
-draw(ORDER2, "eis_fits_overview_round2.png", "Fits on the measured spectra, round-2 pieces: one arc (R-Wo) before in blue, two arcs (HF+R-Wo) after in orange, second after-sweep dotted")
+draw(ROUND2, "eis_fits_overview_round2.png", "Fits on the measured spectra, round-2 pieces: one arc (R-Wo) before in blue, two arcs (HF+R-Wo) after in orange, second after-sweep dotted")
+draw(ORDER3, "eis_fits_overview_round3.png", "Fits on the measured spectra, 11.23-11.30 pieces: one arc (R-Wo) before in blue, two arcs (HF+R-Wo) after in orange, second after-sweep dotted")

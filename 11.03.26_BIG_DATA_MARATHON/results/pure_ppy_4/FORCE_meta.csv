@@ -1,0 +1,17 @@
+sample,pure_ppy_4
+mode,FORCE
+unit,mN
+unit_norm,kPa
+norm,7.168458781362006
+vol_cm3,0.0007532999999999999
+delta_s,-0.5
+gain,113.4
+pot_borrowed,False
+ch_corr_m1V,0.7589486111530357
+b_half,0.16603182152698506
+b_sw,-0.5920837025745441
+b_qc,-0.6300666122020211
+T0,2026-11-25 11:08:14
+hours,2.693871219583333
+net_change,-110.4650946
+net_change_norm,-791.8644774193548

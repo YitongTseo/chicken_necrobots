@@ -62,6 +62,19 @@ ASSIGN = [
     ("along_4", "after (2nd sweep)", "11.16.26-ALONG-DISTANC.csv", "2026-11-16 17:38:40"),
     ("against_3", "before", "11.17.26-AGAINST_DISTANCE_finalEIS.csv", "2026-11-17 11:28:30"), ("against_3", "after", "11.17.26-AGAINST_DISTANCE_finalEIS.csv", "2026-11-17 17:21:56"),
     ("against_3", "after (2nd sweep)", "11.17.26-AGAINST_DISTANCE_finalEIS.csv", "2026-11-17 17:40:12"),
+    # 11.23-11.30: one before, two after sweeps each. Not used: 11.23 13:47:34 (58 of 67 points, between FORCE and LENGTH), 11.24 11:48:39 (test), 11.25 10:00:41 / 17:11:05 (bare platinum, eis_platinum.py)
+    ("decell_2", "before", "11.23.26_DECELL_LENGTH.csv", "2026-11-23 10:47:43"), ("decell_2", "after", "11.23.26_DECELL_LENGTH.csv", "2026-11-23 16:36:48"), ("decell_2", "after (2nd sweep)", "11.23.26_DECELL_LENGTH.csv", "2026-11-23 16:55:03"),
+    ("pure_ppy_3", "before", "11.24.26_PURE_PPY_LENGTH_ANDFINALEIS.csv", "2026-11-24 12:42:59"), ("pure_ppy_3", "after", "11.24.26_PURE_PPY_LENGTH_ANDFINALEIS.csv", "2026-11-24 18:43:08"), ("pure_ppy_3", "after (2nd sweep)", "11.24.26_PURE_PPY_LENGTH_ANDFINALEIS.csv", "2026-11-24 19:01:23"),
+    ("pure_ppy_4", "before", "11.25.26-PUREPPY_LENGTH_withfinalEIS.csv", "2026-11-25 10:47:09"), ("pure_ppy_4", "after", "11.25.26-PUREPPY_LENGTH_withfinalEIS.csv", "2026-11-25 16:31:20"), ("pure_ppy_4", "after (2nd sweep)", "11.25.26-PUREPPY_LENGTH_withfinalEIS.csv", "2026-11-25 16:49:35"),
+    ("decell_3", "before", "11.27.26_DECELL_LENGTH.csv", "2026-11-27 12:17:28"), ("decell_3", "after", "11.27.26_DECELL_LENGTH.csv", "2026-11-27 18:12:06"), ("decell_3", "after (2nd sweep)", "11.27.26_DECELL_LENGTH.csv", "2026-11-27 18:30:21"),
+    ("decell_4", "before", "11.30.26_DECELL_LENGTH.csv", "2026-11-30 10:41:55"), ("decell_4", "after", "11.30.26_DECELL_LENGTH.csv", "2026-11-30 16:28:37"), ("decell_4", "after (2nd sweep)", "11.30.26_DECELL_LENGTH.csv", "2026-11-30 16:46:52"),
+    # round 4 (12.02-12.08, added 2026-12-10; stamps as registered in samples.py). Not used: 12.04 09:47:49 (= the bare-Pt "before" control, see eis_platinum.py; NOT an AGAINST 4 try),
+    # the 12.08 RC-test sweeps 13:31:50 ... 20:52:07 (PPy 6 with series resistors / after its FORCE run; see rc_series_resistor.py). Two-muscle cell: no EIS.
+    # PPy 6 "after" = end of its LENGTH run (23:58), i.e. after FORCE + the whole RC test + LENGTH, a longer history than any other piece.
+    ("pure_ppy_5", "before", "12.2.26-PURE_PPY_LENGTH.csv", "2026-12-02 10:48:37"), ("pure_ppy_5", "after", "12.2.26-PURE_PPY_LENGTH.csv", "2026-12-02 17:06:52"), ("pure_ppy_5", "after (2nd sweep)", "12.2.26-PURE_PPY_LENGTH.csv", "2026-12-02 17:25:07"),
+    ("against_4", "before", "12.4.26-AGAINST-LENGTH.csv", "2026-12-04 11:02:17"), ("against_4", "after", "12.4.26-AGAINST-LENGTH.csv", "2026-12-04 16:47:20"), ("against_4", "after (2nd sweep)", "12.4.26-AGAINST-LENGTH.csv", "2026-12-04 17:05:35"),
+    ("pure_ppy_6", "before", "12.09.26_PURE_PPY_RCEXPERIMENTS_0OHMS_AND_LENGTH_EXPERIMENT.csv", "2026-12-08 10:32:09"), ("pure_ppy_6", "after", "12.09.26_PURE_PPY_RCEXPERIMENTS_0OHMS_AND_LENGTH_EXPERIMENT.csv", "2026-12-08 23:58:28"),
+    ("pure_ppy_6", "after (2nd sweep)", "12.09.26_PURE_PPY_RCEXPERIMENTS_0OHMS_AND_LENGTH_EXPERIMENT.csv", "2026-12-09 00:16:43"),
 ]
 FALLBACK = {"11.12.26-EIS-extracted-1655.csv": "11.14.26-ALONG-DISTANCE_FINALEIS.csv"}     # before the exports were cleaned
 cache = {}
@@ -93,7 +106,7 @@ print(tab.to_string(index=False))
 
 C_BEF, C_AFT = "#2a78d6", "#eb6834"        # before = blue, after = orange, the same in every panel
 # layout: the 10 pieces in order (round 1 then round 2) split into two equal blocks of 5, each block a Nyquist row over a Bode row; saved at 250 dpi + PDF
-H = (len(PANELS) + 1) // 2; ROWS = [PANELS[:H], PANELS[H:]]; NC = max(len(r) for r in ROWS); lf_slopes = []
+H = 5; ROWS = [PANELS[i:i + H] for i in range(0, len(PANELS), H)]; NC = max(len(r) for r in ROWS); lf_slopes = []
 fig, ax = plt.subplots(2 * len(ROWS), NC, figsize=(4.6 * NC, 4.4 * 2 * len(ROWS)))
 for ri, row in enumerate(ROWS):
     for n in range(NC):
@@ -121,7 +134,7 @@ for ri, row in enumerate(ROWS):
         b.plot([flo, flo * 10 ** (2 * half)], [10 ** (mid + half), 10 ** (mid - half)], "--", color="0.55", lw=0.9, zorder=0, label="slope -1 (pure capacitor)")
         h1, l1 = b.get_legend_handles_labels(); h2, l2 = b2.get_legend_handles_labels(); b.legend(h1 + h2, l1 + l2, fontsize=6.5, loc="upper right")
         if n == len(row) - 1: b2.set_ylabel("-phase (deg), dotted")
-fig.suptitle("EIS before (blue) / after (orange; ALONG #4 and AGAINST #3 have two back-to-back after-sweeps: 1st solid, 2nd dotted) the marathon. Pieces in run order: round 1 (11.03-11.06) = first four panels, round 2 (11.10-11.17) = the rest.\n"
+fig.suptitle("EIS before (blue) / after (orange; ALONG #4, AGAINST #3 and the 11.23-11.30 pieces have two back-to-back after-sweeps: 1st solid, 2nd dotted) the marathon. Pieces in run order: round 1 (11.03-11.06) = first four panels, then round 2 (11.10-11.17), then 11.23-11.30.\n"
              "EIS at the rest potential measured after a 300 s open-circuit rest; Idc sign flips before->after (the after OCP is still drifting), so DC bias differs. Nyquist axes start at the origin, each panel on its own scale; grey dashed = slope-1 line from the origin (45 deg at equal scales). Bode |Z| axes span 2 decades; grey dashed = slope -1", y=0.995)
 fig.tight_layout(rect=(0, 0, 1, 0.975))
 fig.savefig(OUT / "eis_before_after.png", dpi=250); fig.savefig(OUT / "eis_before_after.pdf"); plt.close(fig)

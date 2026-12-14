@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from samples import SAMPLES, ORDER, ORDER2, RESULTS
+from samples import SAMPLES, ORDER, ORDER2, EXCLUDE_COMPARE, RESULTS
 
 OUT = RESULTS / "ecsa"; OUT.mkdir(parents=True, exist_ok=True)
 RATE_REF = 2.5
@@ -22,7 +22,7 @@ MATERIAL = {"pure_ppy": "Pure PPy film", "along": "PPy-muscle, ALONG grain", "ag
 plt.rcParams.update({"figure.dpi": 130, "font.size": 9, "axes.grid": True, "grid.color": "#e1e0d9", "axes.spines.top": False, "axes.spines.right": False})
 
 curves = []      # one row per (piece, run, rate): forward (anodic-going) and return branch on the common grid, in mA
-for s in ORDER + ORDER2:
+for s in [x for x in ORDER + ORDER2 if x not in EXCLUDE_COMPARE]:
     for mode in ("FORCE", "LENGTH"):
         f = RESULTS / s / f"{mode}_res.pkl"
         if not f.exists(): continue

@@ -1,0 +1,10 @@
+group,state,n_cyclic,n_pull,E_300_MPa_mean,loss_frac_mean,slack_growth_c2_last_pct_mean,UTS_MPa_mean,strain_pct_mean,toughness_mean,E_300_MPa_sd,loss_frac_sd,slack_growth_c2_last_pct_sd,UTS_MPa_sd,strain_pct_sd,toughness_sd
+PPy film,before,3,3,146.701,24.171,0.122,13.694,20.202,2002.151,40.634,7.528,0.215,2.486,9.838,1210.054
+PPy film,after,3,3,169.841,23.806,0.486,12.171,17.866,1593.815,47.557,6.73,0.225,3.778,7.836,1139.495
+"PPy-tissue, ALONG",before,3,3,21.844,38.936,0.858,3.185,23.654,450.085,17.443,7.292,0.214,2.029,4.162,324.085
+"PPy-tissue, ALONG",after,3,3,36.016,32.367,0.328,6.566,19.352,687.306,14.989,3.349,0.491,3.142,9.534,432.813
+"PPy-tissue, AGAINST",before,0,1,,,,0.366,8.881,18.823,,,,,,
+"PPy-tissue, AGAINST",after,0,3,,,,0.25,11.182,21.506,,,,0.211,4.388,23.771
+"Decell, ALONG",before,3,3,14.955,36.69,0.972,2.72,35.501,572.49,7.296,1.928,0.471,0.722,5.369,79.879
+"Decell, ALONG",after,3,3,31.378,43.318,3.014,2.289,21.823,308.528,20.641,7.686,3.559,0.43,13.978,236.307
+"Decell, AGAINST",before,0,3,,,,0.548,11.422,42.444,,,,0.103,2.748,18.549

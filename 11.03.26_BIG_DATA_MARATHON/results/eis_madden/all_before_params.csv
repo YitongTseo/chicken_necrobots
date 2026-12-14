@@ -1,0 +1,55 @@
+group,piece,short,fit_on,n_points,rms_fit_pct,rms_all_points_pct,round1,set_aside,any_bound,bound_params,Rs_ohm,Rct_ohm,R_D_ohm,tau_D_s,C_bulk_mF,C_bulk_F_cm3,n_cpe,Q_cpe,T_mm,D_app_cm2_s
+ALONG,along,ALONG,window,60,1.988,2.918,True,False,True,Rs,99.08,290.1,399.8,79.08,197.8,199.1,0.4795,0.0004805,0.0845,2.257e-07
+ALONG,along,ALONG,all,67,2.642,2.642,True,False,False,,94.07,308.4,583.8,155.3,265.9,267.6,0.4431,0.0005588,0.0845,1.15e-07
+ALONG,along,ALONG,series_all,67,2.651,2.651,True,False,False,,94.28,292.5,566.2,160.4,283.2,285,0.4458,0.0005577,0.0845,1.113e-07
+ALONG,along_2,ALONG #2,window,60,3.434,3.959,False,False,False,,181.2,109.6,94.59,5.714,60.41,46.59,0.5335,4.01e-05,0.13,7.394e-06
+ALONG,along_2,ALONG #2,all,67,3.681,3.681,False,False,False,,171.8,118.2,132.8,9.375,70.62,54.46,0.501,4.283e-05,0.13,4.507e-06
+ALONG,along_2,ALONG #2,series_all,67,3.682,3.682,False,False,False,,172.3,117,133.4,9.459,70.92,54.69,0.5045,4.188e-05,0.13,4.467e-06
+ALONG,along_3,ALONG #3,window,60,1.21,1.677,False,False,False,,47.96,192.3,339.7,69.65,205,251.6,0.4833,0.0006195,0.097,3.377e-07
+ALONG,along_3,ALONG #3,all,67,1.489,1.489,False,False,False,,46.99,196.4,594,211.8,356.6,437.6,0.4708,0.0006572,0.097,1.111e-07
+ALONG,along_3,ALONG #3,series_all,67,1.492,1.492,False,False,False,,47.04,186.4,579.6,216.6,373.7,458.6,0.4719,0.0006653,0.097,1.086e-07
+ALONG,along_4,ALONG #4,window,60,0.9251,1.477,False,False,False,,255.7,90.66,710.7,153,215.3,202,0.3072,0.0003245,0.0935,1.428e-07
+ALONG,along_4,ALONG #4,all,67,1.276,1.276,False,False,False,,111.4,231.6,1077,333.2,309.4,290.3,0.2609,4.914e-05,0.0935,6.559e-08
+ALONG,along_4,ALONG #4,series_all,67,1.28,1.28,False,False,False,,89.01,253.2,1061,332.4,313.3,293.9,0.2613,3.94e-05,0.0935,6.576e-08
+AGAINST,against,AGAINST,window,60,0.6006,0.9484,True,False,False,,213.4,131.8,491,89.97,183.2,109.6,0.4554,0.000328,0.11,3.362e-07
+AGAINST,against,AGAINST,all,67,0.8899,0.8899,True,False,False,,210.8,136.3,1003,384.3,383.3,229.2,0.4312,0.0003678,0.11,7.872e-08
+AGAINST,against,AGAINST,series_all,67,0.8924,0.8924,True,False,False,,211.1,131.3,974.4,385.1,395.2,236.4,0.4359,0.0003581,0.11,7.854e-08
+AGAINST,against_2,AGAINST #2,window,60,1.055,2.156,False,False,False,,187.9,63.65,153.6,9.396,61.17,16.95,0.6152,3.268e-05,0.155,6.393e-06
+AGAINST,against_2,AGAINST #2,all,67,1.922,1.922,False,False,False,,181.2,69.69,191.9,12.54,65.36,18.11,0.5662,3.872e-05,0.155,4.789e-06
+AGAINST,against_2,AGAINST #2,series_all,67,1.923,1.923,False,False,False,,181.8,68.61,192.7,12.64,65.57,18.17,0.5725,3.74e-05,0.155,4.752e-06
+AGAINST,against_3,AGAINST #3,window,60,2.906,3.28,False,False,False,,93.33,132.6,142.5,13.88,97.42,22.26,0.3965,6.19e-05,0.143,3.682e-06
+AGAINST,against_3,AGAINST #3,all,67,3.063,3.063,False,False,False,,97.58,126.5,198.5,23.05,116.1,26.54,0.4172,5.224e-05,0.143,2.218e-06
+AGAINST,against_3,AGAINST #3,series_all,67,3.066,3.066,False,False,False,,98.97,124.6,198.3,23.17,116.8,26.7,0.4221,5.079e-05,0.143,2.207e-06
+PPy film,pure_ppy,PPy,window,60,1.205,1.962,True,False,False,,158,65.04,94.76,6.04,63.74,149.7,0.4656,0.0001207,0.021,1.825e-07
+PPy film,pure_ppy,PPy,all,67,1.748,1.748,True,False,False,,141.3,82.09,114.8,7.757,67.59,158.7,0.3932,0.0001343,0.021,1.421e-07
+PPy film,pure_ppy,PPy,series_all,67,1.772,1.772,True,False,False,,147.1,74.58,118,8.112,68.72,161.4,0.4322,0.0001063,0.021,1.359e-07
+PPy film,pure_ppy_2,PPy #2,window,60,1.495,2.818,False,False,False,,254.4,88.8,183.6,7.286,39.68,125.6,0.5449,7.683e-05,0.0235,1.895e-07
+PPy film,pure_ppy_2,PPy #2,all,67,1.796,1.796,False,False,True,"n,tau",231.4,203.4,2.106,0.05,23.74,75.16,0.2,0.001664,0.0235,2.761e-05
+PPy film,pure_ppy_2,PPy #2,series_all,67,2.541,2.541,False,False,False,,250.5,88.71,254.9,11.25,44.12,139.7,0.536,6.951e-05,0.0235,1.228e-07
+PPy film,pure_ppy_3,PPy #3,window,60,0.6808,1.538,False,True,False,,192.7,472.3,5.268,0.06023,11.43,7.791,0.2478,0.002961,0.0575,0.0001372
+PPy film,pure_ppy_3,PPy #3,all,67,1.192,1.192,False,True,False,,191.4,312.9,282.8,4.781,16.9,11.52,0.2606,0.002439,0.0575,1.729e-06
+PPy film,pure_ppy_3,PPy #3,series_all,67,1.467,1.467,False,True,True,n,185.2,960.1,4.475,0.2587,57.81,39.4,0.2,0.003823,0.0575,3.195e-05
+PPy film,pure_ppy_4,PPy #4,window,60,1.094,1.224,False,False,False,,112.9,71.82,156.2,8.022,51.37,68.2,0.2064,0.002076,0.031,2.995e-07
+PPy film,pure_ppy_4,PPy #4,all,67,1.156,1.156,False,False,True,n,105.3,77.32,157.9,8.676,54.95,72.95,0.2,0.001567,0.031,2.769e-07
+PPy film,pure_ppy_4,PPy #4,series_all,67,1.567,1.567,False,False,False,,98.89,75.38,160.2,11.95,74.56,98.98,0.2226,0.0008576,0.031,2.011e-07
+Decell,decell,decell,window,60,1.052,1.474,True,False,True,n,5864,7310,4187,51.03,12.19,30.67,0.2,0.0002007,0.024,2.822e-08
+Decell,decell,decell,all,67,1.427,1.427,True,False,True,n,5812,7601,3758,94.45,25.13,63.23,0.2,0.000194,0.024,1.525e-08
+Decell,decell,decell,series_all,67,1.399,1.399,True,False,True,n,5776,6449,1817,98.96,54.45,137,0.2,0.0001805,0.024,1.455e-08
+Decell,decell_2,decell #2,window,60,1.225,1.692,False,False,False,,5001,2.502e+04,624.3,13.55,21.7,21.21,0.2495,0.0001173,0.0825,1.256e-06
+Decell,decell_2,decell #2,all,67,1.653,1.653,False,False,True,"RD,tau",4926,3.248e+04,1,1e+04,1e+07,9.775e+06,0.2347,0.000124,0.0825,1.702e-09
+Decell,decell_2,decell #2,series_all,67,1.653,1.653,False,False,True,"RD,tau",4926,3.248e+04,1,1e+04,1e+07,9.775e+06,0.2347,0.000124,0.0825,1.702e-09
+Decell,decell_3,decell #3,window,60,1.52,2.159,False,False,True,n,4598,8081,2.254e+05,49.27,0.2186,0.2643,0.2,0.0001841,0.064,2.078e-07
+Decell,decell_3,decell #3,all,67,2.105,2.105,False,False,True,"n,tau",4571,2.078e+04,5059,0.05,0.009884,0.01195,0.2,0.0001977,0.064,0.0002048
+Decell,decell_3,decell #3,series_all,67,2.346,2.346,False,False,True,"n,Rct",4587,1e+06,2202,107.3,48.71,58.91,0.2,0.0002156,0.064,9.547e-08
+Decell,decell_4,decell #4,window,60,1.704,2.262,False,False,True,"n,RD,tau",3522,4.809e+04,1,1e+04,1e+07,1.754e+07,0.2,0.0002617,0.043,4.623e-10
+Decell,decell_4,decell #4,all,67,2.233,2.233,False,False,True,"n,RD,tau",3475,3.892e+04,1,1e+04,1e+07,1.754e+07,0.2,0.0002513,0.043,4.623e-10
+Decell,decell_4,decell #4,series_all,67,2.225,2.225,False,False,True,n,3451,2.092e+04,1505,108.5,72.08,126.4,0.2,0.000239,0.043,4.262e-08
+AGAINST,against_4,AGAINST #4,window,60,1.242,2.124,False,False,False,,77.34,307.2,381.5,63.16,165.6,185.2,0.2472,0.0001324,0.065,1.672e-07
+AGAINST,against_4,AGAINST #4,all,67,1.754,1.754,False,False,False,,73.48,311,643.5,148.9,231.4,258.9,0.2446,0.0001306,0.065,7.093e-08
+AGAINST,against_4,AGAINST #4,series_all,67,1.749,1.749,False,False,False,,78.21,303.2,618.8,150.3,242.9,271.8,0.2507,0.0001253,0.065,7.026e-08
+PPy film,pure_ppy_5,PPy #5,window,60,0.9274,1.492,False,False,True,n,168,84.44,188.8,8.982,47.57,58.38,0.2,0.001778,0.0485,6.547e-07
+PPy film,pure_ppy_5,PPy #5,all,67,1.377,1.377,False,False,True,n,169.3,86.43,199.9,9.61,48.06,58.99,0.2,0.002011,0.0485,6.119e-07
+PPy film,pure_ppy_5,PPy #5,series_all,67,1.519,1.519,False,False,True,Rs,57.22,177.6,228.5,17.82,77.98,95.7,0.2461,8.676e-05,0.0485,3.3e-07
+PPy film,pure_ppy_6,PPy #6,window,60,1.004,2.293,False,False,False,,202.7,149.2,322,4.681,14.54,21.63,0.2466,0.003475,0.04,8.545e-07
+PPy film,pure_ppy_6,PPy #6,all,67,1.52,1.52,False,False,False,,200.7,110,381.9,9.92,25.98,38.66,0.2723,0.002298,0.04,4.032e-07
+PPy film,pure_ppy_6,PPy #6,series_all,67,1.605,1.605,False,False,True,n,205.9,5840,1.267,0.08017,63.28,94.17,0.2,0.007324,0.04,4.989e-05

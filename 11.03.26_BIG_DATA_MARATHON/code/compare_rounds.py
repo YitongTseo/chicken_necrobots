@@ -10,7 +10,7 @@ from samples import SAMPLES, ORDER, ORDER2, RESULTS, volume_cm3
 
 OUT = RESULTS / "all_pieces"
 plt.rcParams.update({"figure.dpi": 140, "font.size": 10, "axes.grid": True, "grid.color": "#e1e0d9", "grid.linewidth": 0.6, "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#c3c2b7"})
-ALL = [s for s in ORDER if s != "decell"] + ORDER2
+ALL = [s for s in ORDER + ORDER2 if SAMPLES[s]["base"] != "decell"]
 
 
 def load(s, m):
@@ -23,12 +23,12 @@ def load(s, m):
 
 
 def sty(s):
-    S = SAMPLES[s]; r2 = S["round"] == 2
-    return dict(color=S["color"], ls="--" if r2 else "-", mfc="none" if r2 else S["color"], label=S["short"] + (" (round 2: -30 C, 0.15 mA/cm2)" if r2 else " (round 1)"))
+    S = SAMPLES[s]; r2 = S["round"] >= 2
+    return dict(color=S["color"], ls="--" if r2 else "-", mfc="none" if r2 else S["color"], label=S["short"] + (" (round 2: -30 C, 0.15 mA/cm2)" if S["round"] == 2 else " (11.23-11.30)" if S["round"] == 3 else " (round 1)"))
 
 
 D = {(s, m): load(s, m) for s in ALL for m in ("LENGTH", "FORCE")}
-dec = {m: load("decell", m) for m in ("LENGTH", "FORCE")}
+dec_new = {k: {m: load(k, m) for m in ("LENGTH", "FORCE")} for k in ("decell_2", "decell_3", "decell_4")}
 
 # ---- 1. swing vs f, 2x2
 fig, ax = plt.subplots(2, 2, figsize=(13, 10))
@@ -36,8 +36,11 @@ for j, m in enumerate(("LENGTH", "FORCE")):
     name, un = ("strain", "%") if m == "LENGTH" else ("stress", "kPa")
     for col, kind in enumerate(("step", "CV")):
         a = ax[j, col]
-        d0 = dec[m]; xf = d0["sw"].f_Hz if kind == "step" else d0["cv"].rate_mV_s / 4000; yf = d0["sw"].swing_cycle_norm if kind == "step" else d0["cv"].swing_norm
-        a.fill_between(xf, 1e-12, yf, color="#1baf7a", alpha=0.12, label="decell floor (round 1)")
+        fl = [(dv[m]["sw"].f_Hz if kind == "step" else dv[m]["cv"].rate_mV_s / 4000, dv[m]["sw"].swing_cycle_norm if kind == "step" else dv[m]["cv"].swing_norm) for dv in dec_new.values()]
+        xf = np.mean([x.values for x, _ in fl], axis=0); yf = np.mean([y.values for _, y in fl], axis=0)      # every decell has the same blocks in the same order
+        a.fill_between(xf, 1e-12, yf, color="#1baf7a", alpha=0.12, label="decell floor (mean of #2-#4)")
+        for dk, dv in dec_new.items():
+            if dv[m] is not None: a.plot(dv[m]["sw"].f_Hz if kind == "step" else dv[m]["cv"].rate_mV_s / 4000, dv[m]["sw"].swing_cycle_norm if kind == "step" else dv[m]["cv"].swing_norm, ":", color="#1baf7a", lw=1.2, label=SAMPLES[dk]["short"])
         for s in ALL:
             d = D[(s, m)]
             if d is None: continue
@@ -48,7 +51,7 @@ for j, m in enumerate(("LENGTH", "FORCE")):
                 a.plot(d["cv"].rate_mV_s / 4000, d["cv"].swing_norm, "o", ls=k["ls"], color=k["color"], mfc=k["mfc"], ms=5, lw=1.4, label=k["label"])
         a.set_xscale("log"); a.set_yscale("log"); a.set_ylim(bottom=yf.min() * 0.3); a.set_xlabel("f (Hz)"); a.set_ylabel(f"{name} swing ({un})")
         a.set_title(f"{name}, {'square waves +-1 V' if kind == 'step' else 'CVs +-1 V'}", fontsize=10.5); a.legend(fontsize=7)
-fig.suptitle("Round 1 (filled, solid) vs round 2 (hollow, dashed): actuation swing vs frequency", y=0.995)
+fig.suptitle("Round 1 (filled, solid) vs later pieces (hollow, dashed): actuation swing vs frequency", y=0.995)
 fig.tight_layout(rect=(0, 0, 1, 0.975)); fig.savefig(OUT / "rounds_swing_vs_f.png"); plt.close(fig)
 
 # ---- 2. j and Q vs f
@@ -69,7 +72,7 @@ for col, kind in enumerate(("step", "CV")):
     ax[0, col].set_title(f"j_peak, {'square waves' if kind == 'step' else 'CVs'}", fontsize=10.5); ax[0, col].set_ylabel("peak current density (A/cm3)")
     ax[1, col].set_title(f"Q_V, {'square waves (-1 V step)' if kind == 'step' else 'CVs (cathodic)'}", fontsize=10.5); ax[1, col].set_ylabel("charge density (C/cm3)")
     for a in ax[:, col]: a.set_xscale("log"); a.set_yscale("log"); a.set_xlabel("f (Hz)"); a.legend(fontsize=6.5, ncol=2)
-fig.suptitle("Round 1 (filled, solid) vs round 2 (hollow, dashed): current and charge density per volume", y=0.995)
+fig.suptitle("Round 1 (filled, solid) vs later pieces (hollow, dashed): current and charge density per volume", y=0.995)
 fig.tight_layout(rect=(0, 0, 1, 0.975)); fig.savefig(OUT / "rounds_j_Q_vs_f.png"); plt.close(fig)
 
 # ---- 3. step traces, 200 s and 1500 s, both modes
@@ -88,7 +91,7 @@ for j, m in enumerate(("LENGTH", "FORCE")):
         for n in range(int(c["t"].max() // (2 * half)) + 1):
             a.axvspan(2 * n * half, (2 * n + 1) * half, color="#eda100", alpha=0.07); a.axvspan((2 * n + 1) * half, (2 * n + 2) * half, color="#1baf7a", alpha=0.07)
         a.set_xlim(-2, c["t"].max()); a.set_xlabel("time in block (s)"); a.set_ylabel(f"{name} ({un}), chord per cycle removed"); a.set_title(f"{m}: +-1 V steps, {half} s holds", fontsize=10.5); a.legend(fontsize=7)
-fig.suptitle("Step responses, round 1 (solid) vs round 2 (dashed); yellow +1 V, green -1 V", y=0.995)
+fig.suptitle("Step responses, round 1 (solid) vs later pieces (dashed); yellow +1 V, green -1 V", y=0.995)
 fig.tight_layout(rect=(0, 0, 1, 0.975)); fig.savefig(OUT / "rounds_step_traces.png"); plt.close(fig)
 
 # ---- 4. headline bars + table
@@ -122,8 +125,8 @@ for a, (key, title) in zip(ax.ravel(), items):
         rnd = S["round"]; lab = f"round {rnd}" if rnd not in seen else None; seen.add(rnd)
         a.bar(xi, v, w, color=S["color"], alpha=1 if rnd == 1 else 0.55, hatch="" if rnd == 1 else "//", edgecolor="white", label=lab)
         if np.isfinite(v): a.text(xi, v, f"{v:.3g}", ha="center", va="bottom", fontsize=7, rotation=90)
-    a.set_xticks(x); a.set_xticklabels([SAMPLES[b]["short"] + ("\n(#1 | #2 | #3)" if nper[b] > 2 else "\n(#1 | #2)") for b in bases], fontsize=8); a.set_title(title, fontsize=10); a.set_yscale("log"); a.legend(fontsize=7, loc="lower left")
-fig.suptitle("Round 1 (solid) vs round 2 (hatched; -30 C, 0.15 mA/cm2). Missing bars: PPy #2 FORCE (aborted), AGAINST #2 LENGTH charge (no export).", y=0.995)
+    a.set_xticks(x); a.set_xticklabels([SAMPLES[b]["short"] + "\n(" + " | ".join(f"#{i + 1}" for i in range(nper[b])) + ")" for b in bases], fontsize=8); a.set_title(title, fontsize=10); a.set_yscale("log"); a.legend(fontsize=7, loc="lower left")
+fig.suptitle("Round 1 (solid) vs later pieces (hatched; PPy #3 and #4 are 11.24 / 11.25). Missing bars: PPy #2 FORCE (aborted), AGAINST #2 LENGTH charge (no export).", y=0.995)
 fig.tight_layout(rect=(0, 0, 1, 0.975)); fig.savefig(OUT / "rounds_headline_bars.png"); plt.close(fig)
 pd.set_option("display.width", 250, "display.float_format", "{:.3g}".format)
 print(T.drop(columns=["label"]).to_string(index=False)); print("wrote rounds_*")

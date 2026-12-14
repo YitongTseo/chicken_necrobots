@@ -71,6 +71,10 @@ class Config:
     pot_borrowed: bool = False               # True: `pot` is another run's export used only for the block schedule / step signs; all current and charge outputs are set to NaN
     trim_after_ocp_s: float = 10.0
     despike_V: float = 0.02                  # scope dropouts: 0.02 V = 8 um or 1.1 mN; vs an 11-point rolling median
+    start_meas: tuple | None = None          # (kind, meas): first block of the protocol proper. Earlier blocks (conditioning CVs, OCP, EIS lead-in, 11.23-11.30 FORCE logs)
+                                             # are dropped and the scope log is cut and re-zeroed at that block. lever_jumps windows stay in ORIGINAL scope time.
+    lever_dips: tuple = ()                   # (t_a, t_b) ORIGINAL scope-time windows of a brief bump that returns to the trend: bridged by a straight line, NO offset removed afterwards
+    resample_dt: float | None = None         # if the log is sampled >= 1.5x faster than this, average consecutive samples down to ~resample_dt (11.23+ logs: 0.25 s -> 0.5 s), so filters match older logs
     lever_jumps: tuple = ()                  # (t_a, t_b) scope-time windows in which the instrument was touched: the signal inside is held at its
                                              # pre-window level and the net offset across the window is removed from everything after it
     smooth_frac: float = 0.15                # denoise: Savitzky-Golay window = smooth_frac x half step (steps) or 0.02 x scan time (CVs), after a 5-pt median
@@ -177,7 +181,8 @@ def run(cfg: Config):
     T_end = T0 + pd.to_timedelta(t_sc[-1], unit="s")
     n_full = len(t_sc)
     # despike: single-sample dropouts of the scope (|v - rolling median(5)| > despike_V) are replaced by the median
-    med = pd.Series(v_sc).rolling(11, center=True, min_periods=1).median().values     # 11 points: dropouts up to ~5 samples (2.5 s)
+    kres = max(1, int(round(cfg.resample_dt / np.median(np.diff(t_sc))))) if cfg.resample_dt else 1
+    med = pd.Series(v_sc).rolling(10 * kres + 1, center=True, min_periods=1).median().values     # 11 points: dropouts up to ~5 samples (2.5 s)
     spikes = np.abs(v_sc - med) > cfg.despike_V
     n_spikes = int(spikes.sum()); v_sc = np.where(spikes, med, v_sc)
     jump_notes = []
@@ -185,6 +190,12 @@ def run(cfg: Config):
         pre = float(np.median(v_sc[(t_sc >= ta - 5) & (t_sc < ta)])); post = float(np.median(v_sc[(t_sc >= tb) & (t_sc < tb + 5)]))
         v_sc = np.where((t_sc >= ta) & (t_sc < tb), pre, np.where(t_sc >= tb, v_sc - (post - pre), v_sc))
         jump_notes.append((ta, tb, post - pre))
+    dip_notes = []
+    for ta, tb in (cfg.lever_dips or ()):
+        pre = float(np.median(v_sc[(t_sc >= ta - 2) & (t_sc < ta)])); post = float(np.median(v_sc[(t_sc >= tb) & (t_sc < tb + 2)])); m_ = (t_sc >= ta) & (t_sc < tb)
+        dip_notes.append((ta, tb, float(np.abs(v_sc[m_] - (pre + post) / 2).max()))); v_sc = np.where(m_, np.interp(t_sc, [ta, tb], [pre, post]), v_sc)
+    if kres > 1:
+        m_ = len(t_sc) // kres * kres; t_sc = t_sc[:m_].reshape(-1, kres).mean(axis=1); v_sc = v_sc[:m_].reshape(-1, kres).mean(axis=1)
     vol_cm3 = cfg.L0_mm * cfg.W_mm * cfg.T_mm * 1e-3
     if cfg.mode == "LENGTH":
         U, UN = "um", "%"; norm = 100.0 / (cfg.L0_mm * 1000.0)
@@ -197,9 +208,20 @@ def run(cfg: Config):
         b["stamp"] = b["stamp"] + pd.Timedelta(seconds=cfg.pot_stamp_shift_s)
     if cfg.pot_borrowed:
         say(f"NOTE: no potentiostat export exists for this run; the block schedule (and step signs) are BORROWED from {cfg.pot.split('/')[-1]} shifted by {cfg.pot_stamp_shift_s:+.1f} s, then synced on the scope signal. Current/charge columns (i, Q, j, CE) are NaN.")
+    t_lead, v_lead, lead_blocks, T0_raw = t_sc, v_sc, [], T0
+    if cfg.start_meas is not None:
+        sb = [b for b in allb if (b["kind"], b["meas"]) == tuple(cfg.start_meas)]
+        assert len(sb) >= 1, f"start_meas {cfg.start_meas} not in the export"
+        t_cut = (sb[0]["stamp"] - T0).total_seconds() + (cfg.pot_delta_s or 0.0)
+        lead_blocks = [b for b in allb if T0 - pd.Timedelta(seconds=cfg.stamp_pad_s) <= b["stamp"] < sb[0]["stamp"]]
+        keep = t_sc >= t_cut; t_sc, v_sc = t_sc[keep] - t_cut, v_sc[keep]; T0 = T0 + pd.Timedelta(seconds=t_cut)
+        jump_notes = [(ta - t_cut, tb - t_cut, dv) for ta, tb, dv in jump_notes]
+        say(f"LEAD-IN: log starts at {T0_raw}; protocol starts with {cfg.start_meas} at log t = {t_cut:.1f} s -> the first {t_cut:.0f} s ({len(lead_blocks)} curves: {', '.join(b['name'][:40] for b in lead_blocks)}) are cut and drawn in lead_in.png only; all times below are from the protocol start")
+    for ta, tb, dv in dip_notes:
+        say(f"LEVER DIP (found in the trace 2026-11-30): log t {ta:.1f}-{tb:.1f} s, excursion {dv:.3f} V, bridged linearly, nothing removed after it")
     blocks, dropped = [], []
     for b in allb:
-        inside = (T0 - pd.Timedelta(seconds=cfg.stamp_pad_s)) <= b["stamp"] <= T_end and (b["kind"], b["meas"]) not in [tuple(x) for x in cfg.exclude_meas]
+        inside = (T0 - pd.Timedelta(seconds=0 if cfg.start_meas else cfg.stamp_pad_s)) <= b["stamp"] + pd.Timedelta(seconds=0.5 + (cfg.pot_delta_s or 0.0) if cfg.start_meas else 0) and b["stamp"] <= T_end and (b["kind"], b["meas"]) not in [tuple(x) for x in cfg.exclude_meas]
         (blocks if inside else dropped).append(b)
     for k, b in enumerate(blocks):
         b["k"] = k
@@ -493,6 +515,14 @@ def run(cfg: Config):
     ax[2].set_yscale("symlog", linthresh=100); ax[2].set_ylabel("current (uA, symlog)"); ax[2].set_xlabel("scope time (s)")
     for a in ax: label_blocks(a)
     fig.tight_layout(); fig.savefig(cfg.out + "timeline.png"); plt.close(fig)
+    if cfg.start_meas is not None:            # 1b lead-in: conditioning CVs / OCP / EIS recorded before the protocol proper
+        m = t_lead <= t_cut + 900; fig, a = plt.subplots(figsize=(14, 4.5)); g_ = cfg.force_gain_mN_per_V
+        a.plot(t_lead[m], (g_ * (v_lead[m] - cfg.force_noload_V) if cfg.mode == "FORCE" else gain * (v_lead[m] - v_lead[0])) * norm, color=INK, lw=0.7); a.set_ylabel(YN); a.set_xlabel("s since the scope log started")
+        for b in lead_blocks + [x for x in blocks[:2]]:
+            if b["scan"] > 0: continue
+            tb = (b["stamp"] - T0_raw).total_seconds() + delta; a.axvline(tb, color="#c3c2b7", lw=0.8); a.text(tb + 8, a.get_ylim()[1], b["name"].split(":")[0], fontsize=7, rotation=90, va="top", color=INK2)
+        a.axvspan(0, t_cut, color="0.5", alpha=0.07); a.set_title(f"{cfg.title}: lead-in (shaded, not analysed), then the protocol. The gap after the first OCP is the before-EIS sweep", fontsize=9)
+        fig.tight_layout(); fig.savefig(cfg.out + "lead_in.png"); plt.close(fig)
     # 2 CV
     show = list(last.block)
     fig = plt.figure(figsize=(16, 12)); gs = fig.add_gridspec(3, 4)

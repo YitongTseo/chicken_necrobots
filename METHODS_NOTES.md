@@ -1,0 +1,1 @@
+- eis_before_nyquist_fits: labels removed; three circuits overlaid, refitted in-script: nested Madden+Rct (solid, type colour) 1.2-3.7 %, series Albery (dashed) same for tissue / 1.6-2.5 % PPy, Madden without Rct (dotted) 4.6-31 %. rms per piece in eis_before_nyquist_fits_rms.csv.

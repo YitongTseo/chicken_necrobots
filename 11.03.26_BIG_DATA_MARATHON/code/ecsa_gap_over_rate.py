@@ -13,12 +13,12 @@ from pathlib import Path
 import numpy as np
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from samples import SAMPLES, ORDER, ORDER2, RESULTS
+from samples import SAMPLES, ORDER, ORDER2, EXCLUDE_COMPARE, RESULTS
 
 OUT = RESULTS / "ecsa"; OUT.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({"figure.dpi": 130, "font.size": 9, "axes.grid": True, "grid.color": "#e1e0d9", "axes.spines.top": False, "axes.spines.right": False})
 data = {}
-for s in ORDER + ORDER2:
+for s in [x for x in ORDER + ORDER2 if x not in EXCLUDE_COMPARE]:
     for mode in ("LENGTH", "FORCE"):
         f = RESULTS / s / f"{mode}_res.pkl"
         if not f.exists(): continue
@@ -29,7 +29,7 @@ for s in ORDER + ORDER2:
 rates = sorted({rt for _, v in data.values() for rt, _ in v}); cmap = plt.cm.viridis_r
 col = {rt: cmap(0.08 + 0.87 * k / (len(rates) - 1)) for k, rt in enumerate(rates)}
 
-fig, ax = plt.subplots(3, 4, figsize=(19, 12.5)); axf = ax.ravel()
+fig, ax = plt.subplots(4, 4, figsize=(19, 16.5)); axf = ax.ravel()
 for n, (s, (mode, cs)) in enumerate(data.items()):
     a = axf[n]
     for rt, c in cs:

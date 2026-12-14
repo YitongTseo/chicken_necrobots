@@ -1,0 +1,17 @@
+sample,against_4
+mode,LENGTH
+unit,um
+unit_norm,%
+norm,0.04
+vol_cm3,0.00089375
+delta_s,3.5
+gain,536.9
+pot_borrowed,False
+ch_corr_m1V,-0.947524243305794
+b_half,-0.4418787117596519
+b_sw,-1.0109848068403284
+b_qc,-1.0411957594796353
+T0,2026-12-04 14:08:43
+hours,2.692972126388889
+net_change,-57.28951182499997
+net_change_norm,-2.291580472999999

@@ -1,0 +1,169 @@
+cutoff,category,row,metric,mean,sd,n
+no cutoff,PPy AGAINST,after,modulus 100-300 mN (MPa),68.17802967490853,,1
+no cutoff,PPy AGAINST,after,modulus 0.1-0.3 MPa (MPa),68.95050357717687,,1
+no cutoff,PPy AGAINST,after,unloading modulus (MPa),85.48638842142168,,1
+no cutoff,PPy AGAINST,after,energy lost per cycle,0.22079229354858398,,1
+no cutoff,PPy AGAINST,after,strain at 300 mN (%),0.481091171503067,,1
+no cutoff,PPy AGAINST,after,"stiffening, cycle 2 to last (%)",-1.2504523199957207,,1
+no cutoff,PPy AGAINST,after,"permanent stretch, cycle 2 to last (%)",0.048530293623582514,,1
+no cutoff,PPy AGAINST,before,modulus 100-300 mN (MPa),27.835025735984054,,1
+no cutoff,PPy AGAINST,before,modulus 0.1-0.3 MPa (MPa),26.112120534821468,,1
+no cutoff,PPy AGAINST,before,unloading modulus (MPa),61.85044630094295,,1
+no cutoff,PPy AGAINST,before,energy lost per cycle,0.1857534646987915,,1
+no cutoff,PPy AGAINST,before,strain at 300 mN (%),1.4152653217315674,,1
+no cutoff,PPy AGAINST,before,"stiffening, cycle 2 to last (%)",1.2623084338455826,,1
+no cutoff,PPy AGAINST,before,"permanent stretch, cycle 2 to last (%)",0.023518859646224542,,1
+no cutoff,PPy ALONG,after,modulus 100-300 mN (MPa),36.01616413554909,14.988578183182476,3
+no cutoff,PPy ALONG,after,modulus 0.1-0.3 MPa (MPa),33.45255280759241,15.98071955211703,3
+no cutoff,PPy ALONG,after,unloading modulus (MPa),63.25825553367694,20.775506073604262,3
+no cutoff,PPy ALONG,after,energy lost per cycle,0.323666512966156,0.03349103544463843,3
+no cutoff,PPy ALONG,after,strain at 300 mN (%),2.451730171839396,1.6750768698834744,3
+no cutoff,PPy ALONG,after,"stiffening, cycle 2 to last (%)",12.740281399606966,3.0966783672319647,3
+no cutoff,PPy ALONG,after,"permanent stretch, cycle 2 to last (%)",0.3284726246502433,0.4914647509939366,3
+no cutoff,PPy ALONG,before,modulus 100-300 mN (MPa),21.412135169949103,14.268261210981192,4
+no cutoff,PPy ALONG,before,modulus 0.1-0.3 MPa (MPa),21.353267747548074,17.27772204501822,4
+no cutoff,PPy ALONG,before,unloading modulus (MPa),39.110218005974474,23.561362727893364,4
+no cutoff,PPy ALONG,before,energy lost per cycle,0.38097786762817487,0.061855150331230666,4
+no cutoff,PPy ALONG,before,strain at 300 mN (%),4.3996889084882485,3.2939762114733973,4
+no cutoff,PPy ALONG,before,"stiffening, cycle 2 to last (%)",10.223093007751654,8.072397769524514,4
+no cutoff,PPy ALONG,before,"permanent stretch, cycle 2 to last (%)",0.727553045878655,0.31372764934969033,4
+no cutoff,PPy film,after,modulus 100-300 mN (MPa),168.7298566995981,38.89382921700924,4
+no cutoff,PPy film,after,modulus 0.1-0.3 MPa (MPa),167.18450402297233,,1
+no cutoff,PPy film,after,unloading modulus (MPa),247.66938900910958,29.04734404466487,4
+no cutoff,PPy film,after,energy lost per cycle,0.2431662380695343,0.05589192057334666,4
+no cutoff,PPy film,after,strain at 300 mN (%),2.151969015598297,1.4392761178107605,4
+no cutoff,PPy film,after,"stiffening, cycle 2 to last (%)",10.636929459343092,9.61672981747135,4
+no cutoff,PPy film,after,"permanent stretch, cycle 2 to last (%)",0.47629365608170204,0.1847975335902849,4
+no cutoff,PPy film,before,modulus 100-300 mN (MPa),138.4649992057641,37.04148969459397,4
+no cutoff,PPy film,before,modulus 0.1-0.3 MPa (MPa),,,0
+no cutoff,PPy film,before,unloading modulus (MPa),201.6293686848685,34.612251229675806,4
+no cutoff,PPy film,before,energy lost per cycle,0.24747206270694733,0.06253447860259406,4
+no cutoff,PPy film,before,strain at 300 mN (%),3.0017649233341217,1.5401599584958,4
+no cutoff,PPy film,before,"stiffening, cycle 2 to last (%)",12.67446657902624,8.5268186501328,4
+no cutoff,PPy film,before,"permanent stretch, cycle 2 to last (%)",0.2545593438694607,0.3183654505728084,4
+no cutoff,decell ALONG,after,modulus 100-300 mN (MPa),31.378493530594586,20.641368299315868,3
+no cutoff,decell ALONG,after,modulus 0.1-0.3 MPa (MPa),17.43044839262866,7.616830987826121,3
+no cutoff,decell ALONG,after,unloading modulus (MPa),66.80442628940011,35.00486229899353,3
+no cutoff,decell ALONG,after,energy lost per cycle,0.4331815044085185,0.07685711128366295,3
+no cutoff,decell ALONG,after,strain at 300 mN (%),6.047810872395833,2.825670288112942,3
+no cutoff,decell ALONG,after,"stiffening, cycle 2 to last (%)",27.424045638881367,31.687122071005877,3
+no cutoff,decell ALONG,after,"permanent stretch, cycle 2 to last (%)",3.013699508497203,3.559245642293283,3
+no cutoff,decell ALONG,before,modulus 100-300 mN (MPa),14.95505784316874,7.296151311514484,3
+no cutoff,decell ALONG,before,modulus 0.1-0.3 MPa (MPa),12.44469644322312,6.82559207358951,3
+no cutoff,decell ALONG,before,unloading modulus (MPa),28.44006751445851,13.138091852551167,3
+no cutoff,decell ALONG,before,energy lost per cycle,0.36689792076746625,0.01927951810424534,3
+no cutoff,decell ALONG,before,strain at 300 mN (%),5.99658465385437,3.868504633394121,3
+no cutoff,decell ALONG,before,"stiffening, cycle 2 to last (%)",73.28095673685198,47.6995286916145,3
+no cutoff,decell ALONG,before,"permanent stretch, cycle 2 to last (%)",0.9724769932599564,0.47101133301930154,3
+15 % (headline),PPy AGAINST,after,modulus 100-300 mN (MPa),68.17802967490853,,1
+15 % (headline),PPy AGAINST,after,modulus 0.1-0.3 MPa (MPa),68.95050357717687,,1
+15 % (headline),PPy AGAINST,after,unloading modulus (MPa),85.48638842142168,,1
+15 % (headline),PPy AGAINST,after,energy lost per cycle,0.22079229354858398,,1
+15 % (headline),PPy AGAINST,after,strain at 300 mN (%),0.481091171503067,,1
+15 % (headline),PPy AGAINST,after,"stiffening, cycle 2 to last (%)",-1.2504523199957207,,1
+15 % (headline),PPy AGAINST,after,"permanent stretch, cycle 2 to last (%)",0.048530293623582514,,1
+15 % (headline),PPy AGAINST,before,modulus 100-300 mN (MPa),27.835025735984054,,1
+15 % (headline),PPy AGAINST,before,modulus 0.1-0.3 MPa (MPa),26.112120534821468,,1
+15 % (headline),PPy AGAINST,before,unloading modulus (MPa),61.85044630094295,,1
+15 % (headline),PPy AGAINST,before,energy lost per cycle,0.1857534646987915,,1
+15 % (headline),PPy AGAINST,before,strain at 300 mN (%),1.4152653217315674,,1
+15 % (headline),PPy AGAINST,before,"stiffening, cycle 2 to last (%)",1.2623084338455826,,1
+15 % (headline),PPy AGAINST,before,"permanent stretch, cycle 2 to last (%)",0.023518859646224542,,1
+15 % (headline),PPy ALONG,after,modulus 100-300 mN (MPa),36.01616413554909,14.988578183182476,3
+15 % (headline),PPy ALONG,after,modulus 0.1-0.3 MPa (MPa),33.45255280759241,15.98071955211703,3
+15 % (headline),PPy ALONG,after,unloading modulus (MPa),63.25825553367694,20.775506073604262,3
+15 % (headline),PPy ALONG,after,energy lost per cycle,0.323666512966156,0.03349103544463843,3
+15 % (headline),PPy ALONG,after,strain at 300 mN (%),2.451730171839396,1.6750768698834744,3
+15 % (headline),PPy ALONG,after,"stiffening, cycle 2 to last (%)",12.740281399606966,3.0966783672319647,3
+15 % (headline),PPy ALONG,after,"permanent stretch, cycle 2 to last (%)",0.3284726246502433,0.4914647509939366,3
+15 % (headline),PPy ALONG,before,modulus 100-300 mN (MPa),21.412135169949103,14.268261210981192,4
+15 % (headline),PPy ALONG,before,modulus 0.1-0.3 MPa (MPa),21.353267747548074,17.27772204501822,4
+15 % (headline),PPy ALONG,before,unloading modulus (MPa),39.110218005974474,23.561362727893364,4
+15 % (headline),PPy ALONG,before,energy lost per cycle,0.38097786762817487,0.061855150331230666,4
+15 % (headline),PPy ALONG,before,strain at 300 mN (%),4.3996889084882485,3.2939762114733973,4
+15 % (headline),PPy ALONG,before,"stiffening, cycle 2 to last (%)",10.223093007751654,8.072397769524514,4
+15 % (headline),PPy ALONG,before,"permanent stretch, cycle 2 to last (%)",0.727553045878655,0.31372764934969033,4
+15 % (headline),PPy film,after,modulus 100-300 mN (MPa),168.7298566995981,38.89382921700924,4
+15 % (headline),PPy film,after,modulus 0.1-0.3 MPa (MPa),167.18450402297233,,1
+15 % (headline),PPy film,after,unloading modulus (MPa),247.66938900910958,29.04734404466487,4
+15 % (headline),PPy film,after,energy lost per cycle,0.2431662380695343,0.05589192057334666,4
+15 % (headline),PPy film,after,strain at 300 mN (%),2.151969015598297,1.4392761178107605,4
+15 % (headline),PPy film,after,"stiffening, cycle 2 to last (%)",10.636929459343092,9.61672981747135,4
+15 % (headline),PPy film,after,"permanent stretch, cycle 2 to last (%)",0.47629365608170204,0.1847975335902849,4
+15 % (headline),PPy film,before,modulus 100-300 mN (MPa),138.4649992057641,37.04148969459397,4
+15 % (headline),PPy film,before,modulus 0.1-0.3 MPa (MPa),,,0
+15 % (headline),PPy film,before,unloading modulus (MPa),201.6293686848685,34.612251229675806,4
+15 % (headline),PPy film,before,energy lost per cycle,0.24747206270694733,0.06253447860259406,4
+15 % (headline),PPy film,before,strain at 300 mN (%),3.0017649233341217,1.5401599584958,4
+15 % (headline),PPy film,before,"stiffening, cycle 2 to last (%)",12.67446657902624,8.5268186501328,4
+15 % (headline),PPy film,before,"permanent stretch, cycle 2 to last (%)",0.2545593438694607,0.3183654505728084,4
+15 % (headline),decell ALONG,after,modulus 100-300 mN (MPa),31.378493530594586,20.641368299315868,3
+15 % (headline),decell ALONG,after,modulus 0.1-0.3 MPa (MPa),17.43044839262866,7.616830987826121,3
+15 % (headline),decell ALONG,after,unloading modulus (MPa),66.80442628940011,35.00486229899353,3
+15 % (headline),decell ALONG,after,energy lost per cycle,0.4331815044085185,0.07685711128366295,3
+15 % (headline),decell ALONG,after,strain at 300 mN (%),6.047810872395833,2.825670288112942,3
+15 % (headline),decell ALONG,after,"stiffening, cycle 2 to last (%)",27.424045638881367,31.687122071005877,3
+15 % (headline),decell ALONG,after,"permanent stretch, cycle 2 to last (%)",3.013699508497203,3.559245642293283,3
+15 % (headline),decell ALONG,before,modulus 100-300 mN (MPa),18.63444407129739,5.023977490651444,2
+15 % (headline),decell ALONG,before,modulus 0.1-0.3 MPa (MPa),16.20820880939909,2.862387522321041,2
+15 % (headline),decell ALONG,before,unloading modulus (MPa),34.38079379094758,11.552728807478205,2
+15 % (headline),decell ALONG,before,energy lost per cycle,0.36833488941192627,0.027037203319738523,2
+15 % (headline),decell ALONG,before,strain at 300 mN (%),3.765752911567688,0.26644816160102097,2
+15 % (headline),decell ALONG,before,"stiffening, cycle 2 to last (%)",46.42114225045867,14.89269180986195,2
+15 % (headline),decell ALONG,before,"permanent stretch, cycle 2 to last (%)",0.7899499053246999,0.49376768290815637,2
+10 %,PPy AGAINST,after,modulus 100-300 mN (MPa),68.17802967490853,,1
+10 %,PPy AGAINST,after,modulus 0.1-0.3 MPa (MPa),68.95050357717687,,1
+10 %,PPy AGAINST,after,unloading modulus (MPa),85.48638842142168,,1
+10 %,PPy AGAINST,after,energy lost per cycle,0.22079229354858398,,1
+10 %,PPy AGAINST,after,strain at 300 mN (%),0.481091171503067,,1
+10 %,PPy AGAINST,after,"stiffening, cycle 2 to last (%)",-1.2504523199957207,,1
+10 %,PPy AGAINST,after,"permanent stretch, cycle 2 to last (%)",0.048530293623582514,,1
+10 %,PPy AGAINST,before,modulus 100-300 mN (MPa),27.835025735984054,,1
+10 %,PPy AGAINST,before,modulus 0.1-0.3 MPa (MPa),26.112120534821468,,1
+10 %,PPy AGAINST,before,unloading modulus (MPa),61.85044630094295,,1
+10 %,PPy AGAINST,before,energy lost per cycle,0.1857534646987915,,1
+10 %,PPy AGAINST,before,strain at 300 mN (%),1.4152653217315674,,1
+10 %,PPy AGAINST,before,"stiffening, cycle 2 to last (%)",1.2623084338455826,,1
+10 %,PPy AGAINST,before,"permanent stretch, cycle 2 to last (%)",0.023518859646224542,,1
+10 %,PPy ALONG,after,modulus 100-300 mN (MPa),36.01616413554909,14.988578183182476,3
+10 %,PPy ALONG,after,modulus 0.1-0.3 MPa (MPa),33.45255280759241,15.98071955211703,3
+10 %,PPy ALONG,after,unloading modulus (MPa),63.25825553367694,20.775506073604262,3
+10 %,PPy ALONG,after,energy lost per cycle,0.323666512966156,0.03349103544463843,3
+10 %,PPy ALONG,after,strain at 300 mN (%),2.451730171839396,1.6750768698834744,3
+10 %,PPy ALONG,after,"stiffening, cycle 2 to last (%)",12.740281399606966,3.0966783672319647,3
+10 %,PPy ALONG,after,"permanent stretch, cycle 2 to last (%)",0.3284726246502433,0.4914647509939366,3
+10 %,PPy ALONG,before,modulus 100-300 mN (MPa),21.412135169949103,14.268261210981192,4
+10 %,PPy ALONG,before,modulus 0.1-0.3 MPa (MPa),21.353267747548074,17.27772204501822,4
+10 %,PPy ALONG,before,unloading modulus (MPa),39.110218005974474,23.561362727893364,4
+10 %,PPy ALONG,before,energy lost per cycle,0.38097786762817487,0.061855150331230666,4
+10 %,PPy ALONG,before,strain at 300 mN (%),4.3996889084882485,3.2939762114733973,4
+10 %,PPy ALONG,before,"stiffening, cycle 2 to last (%)",10.223093007751654,8.072397769524514,4
+10 %,PPy ALONG,before,"permanent stretch, cycle 2 to last (%)",0.727553045878655,0.31372764934969033,4
+10 %,PPy film,after,modulus 100-300 mN (MPa),168.7298566995981,38.89382921700924,4
+10 %,PPy film,after,modulus 0.1-0.3 MPa (MPa),167.18450402297233,,1
+10 %,PPy film,after,unloading modulus (MPa),247.66938900910958,29.04734404466487,4
+10 %,PPy film,after,energy lost per cycle,0.2431662380695343,0.05589192057334666,4
+10 %,PPy film,after,strain at 300 mN (%),2.151969015598297,1.4392761178107605,4
+10 %,PPy film,after,"stiffening, cycle 2 to last (%)",10.636929459343092,9.61672981747135,4
+10 %,PPy film,after,"permanent stretch, cycle 2 to last (%)",0.47629365608170204,0.1847975335902849,4
+10 %,PPy film,before,modulus 100-300 mN (MPa),138.4649992057641,37.04148969459397,4
+10 %,PPy film,before,modulus 0.1-0.3 MPa (MPa),,,0
+10 %,PPy film,before,unloading modulus (MPa),201.6293686848685,34.612251229675806,4
+10 %,PPy film,before,energy lost per cycle,0.24747206270694733,0.06253447860259406,4
+10 %,PPy film,before,strain at 300 mN (%),3.0017649233341217,1.5401599584958,4
+10 %,PPy film,before,"stiffening, cycle 2 to last (%)",12.67446657902624,8.5268186501328,4
+10 %,PPy film,before,"permanent stretch, cycle 2 to last (%)",0.2545593438694607,0.3183654505728084,4
+10 %,decell ALONG,after,modulus 100-300 mN (MPa),31.378493530594586,20.641368299315868,3
+10 %,decell ALONG,after,modulus 0.1-0.3 MPa (MPa),17.43044839262866,7.616830987826121,3
+10 %,decell ALONG,after,unloading modulus (MPa),66.80442628940011,35.00486229899353,3
+10 %,decell ALONG,after,energy lost per cycle,0.4331815044085185,0.07685711128366295,3
+10 %,decell ALONG,after,strain at 300 mN (%),6.047810872395833,2.825670288112942,3
+10 %,decell ALONG,after,"stiffening, cycle 2 to last (%)",27.424045638881367,31.687122071005877,3
+10 %,decell ALONG,after,"permanent stretch, cycle 2 to last (%)",3.013699508497203,3.559245642293283,3
+10 %,decell ALONG,before,modulus 100-300 mN (MPa),15.08195551912918,,1
+10 %,decell ALONG,before,modulus 0.1-0.3 MPa (MPa),14.184195181982123,,1
+10 %,decell ALONG,before,unloading modulus (MPa),26.21178090997056,,1
+10 %,decell ALONG,before,energy lost per cycle,0.3492166996002197,,1
+10 %,decell ALONG,before,strain at 300 mN (%),3.577345609664917,,1
+10 %,decell ALONG,before,"stiffening, cycle 2 to last (%)",35.890418881583926,,1
+10 %,decell ALONG,before,"permanent stretch, cycle 2 to last (%)",1.1390963822398261,,1

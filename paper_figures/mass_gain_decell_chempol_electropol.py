@@ -4,8 +4,10 @@ Bar 1  Decell       0 % by definition.
 Bar 2  Chem-pol     07.23.26 4-dunk chem-pol dataset, 1000 um slices, ALONG + AGAINST pooled.
                     Decell dry weights (and chem-pol dry weights where not measured) are ESTIMATED from wet weights with the origin-forced wet->dry fits of
                     7.15.26_thin_ppy_chicken_experiments/wet_dry_weight_analysis_v3.py (same 10x decimal-slip
-                    corrections). Samples with a negative change would be dropped (none are); one Tukey outlier
-                    (+152 %, the row whose chem-pol wet weight was decimal-corrected 0.345 -> 0.0345) is excluded.
+                    corrections). Both slopes: 07.23 fixed pieces only (decell n = 14, chem-pol n = 4). The 1000 um
+                    pieces are used except the +152 % Tukey outlier (Yitong, 2026-11-30: decell 35.2 mg -> chem-pol
+                    0.345 g read as 34.5 mg: barely any wet loss, dry weight never measured). EXCLUDE_TUKEY_CHEMPOL =
+                    False keeps it; POOL_NOFIX_CHEMPOL = True pools the 8.17 no-fix pairs into the chem-pol slope.
 Bar 3  Electropol   MEASURED. November 2026 pieces (11.03.26_Sample_area_pictures sheet): weight after
                     electropol (or after actuation when that is the only later weight; split pieces summed) as a %
                     of the pre-electropol (chem-pol'd) weight; negative changes dropped (same rule as chem-pol);
@@ -33,6 +35,16 @@ J = 0.15e-3        # A/cm2
 T_RUN = 60_000     # s
 MG_PER_C = 0.74    # mg PPy per coulomb (from the electropol weights sheet)
 RED = "#d62728"
+NOFIX_TSV = ROOT / "8.17.26_no_fix_decell_tissue_experiments/no_fix_chicken_dry_wet_weights.tsv"
+POOL_NOFIX_CHEMPOL = False      # True = add the 8.17 no-fix pairs to the chem-pol slope (n = 9)
+EXCLUDE_TUKEY_CHEMPOL = True
+DROP_NEGATIVE_CHEMPOL = True    # original rule; no chem-pol piece is negative with the fixed-only fit
+
+
+def nofix_chempol_pairs():
+    """wet, dry (g) of the 8.17 no-fix 4-dunk pieces that were dried."""
+    n = pd.read_csv(NOFIX_TSV, sep="\t").apply(pd.to_numeric, errors="coerce").dropna(subset=["4 Dunks - Chem Pol (dry weight)"])
+    return n["4 Dunks - Chem Pol (wet weight)"].to_numpy(), n["4 Dunks - Chem Pol (dry weight)"].to_numpy()
 
 
 def chempol_changes():
@@ -47,12 +59,18 @@ def chempol_changes():
     slope = lambda x, y: float(np.sum(x * y) / np.sum(x * x))        # dry = slope * wet, through origin
     d = df.dropna(subset=["decell_wet", "decell_dry"]); k_dec = slope(d["decell_wet"], d["decell_dry"])
     c = df.dropna(subset=["cp_wet", "cp_dry"]);         k_cp = slope(c["cp_wet"], c["cp_dry"])
+    if POOL_NOFIX_CHEMPOL:
+        w, y = nofix_chempol_pairs(); k_cp = slope(np.r_[c["cp_wet"], w], np.r_[c["cp_dry"], y])
     s = df[df["cp_wet"].notna() & df["type"].str.contains("1000um")].copy()
     cp_dry = s["cp_dry"].fillna(k_cp * s["cp_wet"])                   # measured chem-pol dry weight when it exists (as v3)
     s["pct"] = 100 * (cp_dry / (k_dec * s["decell_wet"]) - 1)
-    s = s[s["pct"] >= 0]                                               # drop unrealistic losses
+    if DROP_NEGATIVE_CHEMPOL:
+        s = s[s["pct"] >= 0]
     q1, q3 = s["pct"].quantile([0.25, 0.75])
     out = (s["pct"] < q1 - 1.5 * (q3 - q1)) | (s["pct"] > q3 + 1.5 * (q3 - q1))
+    print("Tukey-flagged (%):", s.loc[out, "pct"].round(1).tolist(), "excluded" if EXCLUDE_TUKEY_CHEMPOL else "kept")
+    if not EXCLUDE_TUKEY_CHEMPOL:
+        out[:] = False
     print(f"wet->dry fractions: decell {k_dec:.4f}, chem-pol {k_cp:.4f}")
     print("chem-pol 1000 um (%):", s["pct"].round(1).tolist(), "| Tukey-excluded:", s.loc[out, "pct"].round(1).tolist())
     return s.loc[~out, "pct"].to_numpy()
@@ -136,7 +154,8 @@ def main():
     ax.axhline(0, color="black", lw=0.6)
     ax.set_xlim(-0.6, 2.6)
     top = 50 * np.ceil(max(pts.max(), ceiling, ep_m + ep_sd) * 1.05 / 50)
-    ax.set_ylim(0, top); ax.set_yticks(np.arange(0, top + 1, 50)); ax.set_yticks(np.arange(0, top + 1, 25), minor=True)
+    low = min(0, 25 * np.floor(min(cp.min(), pts.min()) / 25))       # room below zero if a piece lost mass
+    ax.set_ylim(low, top); ax.set_yticks(np.arange(0, top + 1, 50)); ax.set_yticks(np.arange(low, top + 1, 25), minor=True)
     ax.set_xticks(x, ["Decell", "Chem-\npol", "Electro-\npol"])
     ax.set_ylabel("Mass change (%)")
     for ext in ("pdf", "svg", "png"):

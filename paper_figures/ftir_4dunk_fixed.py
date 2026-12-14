@@ -1,4 +1,5 @@
-"""ATR-FTIR, formalin-fixed tissue: bare decell (x2 spots) -> 4-dunk chem-pol (x2 spots) -> electropolymerised (x1).
+"""ATR-FTIR: bare decell (x2 spots) -> 4-dunk chem-pol (x2 spots) -> electropolymerised (x2 pieces). Decell and chem-pol are formalin-fixed tissue;
+the two electropol traces are two separate experiments, one fixed and one NOT fixed (both 4-dunk chem-pol first), added 2026-12-02.
 
 Data: 8.19.26_FTIR/*.dpt (Bruker export, tab-separated, wavenumber descending 1998 -> 798 cm-1, absorbance,
 already edge-anchored baseline). The 7.17.26 bare-decell spectra are this run's baseline on Yitong's word
@@ -21,7 +22,7 @@ D = ROOT / "8.19.26_FTIR"
 GROUPS = [  # top -> bottom
     ("Decell",     "0.45",    ["7.17.26-bare-decell.0.dpt", "7.17.26-bare-decell-2.0.dpt"]),
     ("Chem-pol",   "black",   ["4_DUNK_FIXED.0.dpt", "4_DUNK_FIXED.1.dpt"]),
-    ("Electropol", "#d62728", ["ELECTROPOLED_4_DUNK_FIXED.0.dpt"]),
+    ("Electropol", "#d62728", ["ELECTROPOLED_4_DUNK_FIXED.0.dpt", "ELECTROPOLED_4_DUNK_NO_FIXED.0.dpt"]),   # 2nd = UNFIXED tissue, separate experiment (Yitong 2026-12-02; noted in methods)
 ]
 STEP = 1.15   # vertical offset between groups (normalised units)
 # guide lines + labels from Yitong's FTIR slide (screenshot 2026-11-27 5.52.41 PM)

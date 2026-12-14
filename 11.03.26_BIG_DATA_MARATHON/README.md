@@ -333,3 +333,68 @@ PPy 150 > ALONG 100-125 > AGAINST 28 > decell 8-24 F/cm3.
 (C / 40 uF/cm2 assumed) and C per volume at 2.5 mV/s, four groups on the all_pieces set, mean +- sd across runs; lines vs rate.
 `code/longterm_1k_showcase.py` (2026-11-18) -> `results/along_1000cycle_comparison/showcase.png/.pdf`: both 1000-cycle runs overlaid
 (strain per cycle + rolling median, retention bins, raw 3-cycle windows at start/middle/end). whole_run.png top panel fixed (sharex bug).
+
+## Round 3: 11.23-11.30 (added 2026-11-30): decell #2-#4, PPy #3-#4
+Originals were dropped in `results/`, COPIED byte-identical to `scope_logs/` and `potentiostat_readings/` (the 11.23 `-makingsure` re-export, same curves, to
+`potentiostat_readings/duplicates/`; three quail-wing exports to `../11.28.26_quail_wing_experiments/electrical_signals/`). Exports NOT cleaned (they still carry 11.16/11.17 spectra; everything is read by stamp).
+
+| id | day | L0 x W x T (mm) | before EIS | after EIS (2 sweeps) | FORCE log starts with |
+|---|---|---|---|---|---|
+| decell_2 | 11.23 | 4.0 x 3.1 x 0.0825 | 10:47:43 | 16:36:48, 16:55:03 | 3 (not 2) 10 mV/s conditioning scans, OCP, EIS |
+| pure_ppy_3 | 11.24 | 5.8 x 4.4 x 0.0575 | 12:42:59 | 18:43:08, 19:01:23 | OCP, EIS |
+| pure_ppy_4 | 11.25 | 5.4 x 4.5 x 0.031 | 10:47:09 | 16:31:20, 16:49:35 | OCP, EIS |
+| decell_3 | 11.27 | 3.4 x 3.8 x 0.0640 | 12:17:28 | 18:12:06, 18:30:21 | 2 conditioning scans, OCP, EIS |
+| decell_4 | 11.30 | 3.4 x 3.9 x 0.043 | 10:41:55 | 16:28:37, 16:46:52 | 2 conditioning scans, OCP, EIS |
+
+* Clock: PalmSens stamps are 170 s BEHIND the scope PC in this batch (PPy cross-correlation, all four runs; `CLOCK3` in samples.py). Decell uses exactly 170 s.
+* FORCE lead-in: `start_meas` cuts and re-zeroes the log at the protocol's own start OCP; the cut part is drawn in `FORCE_lead_in.png`.
+* Logs sampled at 0.25 s (0.49 s before): averaged to 0.5 s (`resample_dt`) so filters match. Brief lever bumps bridged without offset (`lever_dips`): PPy #3 FORCE 5305.5-5313.5 s, PPy #3 LENGTH 16.4-24.5 s, decell #3 LENGTH 2704.5-2721.5 s (raw log time).
+* FORCE (113.4 mN/V) and LENGTH (536.9 um/V) gains assumed unchanged from 11.17; polymerisation recipe of PPy #3/#4 not recorded here.
+* PPy #4 FORCE: 20 kPa/s drop at 400 s of the conditioning CV (exactly the -1 V turn). Pretension 1555 -> ~900 kPa; excluded conditioning scan only.
+* New groups `pure_ppy_comparisons/`, `decell_comparisons/`; `eis_platinum.py` = bare platinum EIS of 11.25; `eis_fits_overview_round3.png`.
+* compare_pairs `agg` now merges x within 2 % (9.995 vs 10 s holds used to split the type means).
+* Known: `clean_potentiostat_exports.py` skips the LAST column pair (the final OCP) and crashes on `_eis_spectra_preclean_snapshot_20261117.csv` (UTF-8). Do not --apply before fixing.
+* Not updated: Instron (no new tests), walkthrough page, paper_figures/.
+
+**2026-12-01:** decell #1 removed from every comparison / pooled figure (`EXCLUDE_COMPARE` in samples.py and the group lists); decell = #2-#4. Its own folder, one-pager and the
+per-piece EIS panels stay; the Instron tables still hold it (the only decell pulled). PPy #2 = LENGTH only: FORCE figures now say so instead of listing it in the title.
+
+## Instron sort + ALONG line-up (2026-12-01)
+`instron_readings/` sorted: 266 redundant files deleted (byte-identical copy verified at deletion, or 0-byte " copy"), 48 moved; log `instron_readings/_SORT_LOG_20261201.csv`. Pre-cleaning PSTrace exports
+found there -> `potentiostat_readings/raw_uncleaned_originals/` (KEEP: the cleaner of 11.17 rewrote the working copies); psmethod/psscript -> `potentiostat_readings/protocol_methods/`; rest -> `set_aside_from_instron_20261201/`.
+New Instron tests 11.24-11.30 (decell #2-#4, PPy #3-#4, unactuated decell ALONG/AGAINST) are NOT yet in `instron_analysis.py`. `code/instron_along_electropol.py` -> `results/instron/along_electropol_pulls.png`, `_table.csv`.
+ALONG #4 11.16 21:47 is the unactuated strip (the actuated piece was on the lever, 1000-cycle run from 18:12). ALONG #3/#4 actuated had marathon + 1000 cycles; #1/#2 marathon only.
+
+Decell Instron (2026-12-01): `code/instron_decell.py` -> `results/instron/decell_pulls.png`, `decell_table.csv`, `decell_summary.csv`. Same reduction as the marathon pieces. Unactuated ALONG = GOOD files only (Yitong);
+213359 (unmarked), 222028 (MESSY) and 221321 (15 mN, no test) left out, raw files kept. Grip length 3 mm. `20211127_224033` = decell #3, actuated ALONG (confirmed by Yitong 2026-12-01; the file name carries 4.5 x 3 x 0.064 mm but not the sample or state). All actuated decells are ALONG (Yitong).
+
+PPy #3/#4 pulls added to `instron_analysis.py` (2026-12-01). `code/instron_all_before_after.py` -> `results/instron/all_before_after.png` (+ `_zoom`, `_summary`, .csv): all categories, before/after, same axes. PPy #4 actuated is flagged "no failure" by the rule but its trace breaks at the end.
+
+Cyclic part only: `code/instron_cyclic_all.py` -> `results/instron/cyclic_stress_strain.png`, `cyclic_force_strain.png`, `cyclic_per_cycle.png/.csv` (2026-12-01).
+
+2026-12-01: cyclic figures re-zeroed per cycle at the 0-force crossing (slack cut, gauge length = taut length); `cyclic_stress_strain*.png` (+`_zoom`, `_conditioned` = no cycle 1); early breaks drawn dashed; force figure removed. Slack tails read -15..-30 mN.
+
+2026-12-01: `code/instron_cyclic_table.py` -> `results/instron/cyclic_table.csv/.png`, `_groups.csv` (means at no / 15 % / 10 % settling cutoff), `_pairs.csv`, `cyclic_modulus_compare.png`. 222548 (not settled) and 200323 (tore on cycle 3; cycle 2 shown) are listed but not averaged.
+
+2026-12-02 outliers: `code/instron_outliers.py` (Grubbs / MAD / Tukey on logs, >= 2 votes) removes PPy film #3 after and PPy ALONG #3 after; cleaned figures/tables (scripts with `--clean`) in `results/instron/outliers_removed/`; the full set stays in `results/instron/`.
+
+2026-12-02: `code/fig_cyclic_modulus_loss.py` -> `results/instron/fig_cyclic_modulus_loss.png/.pdf` (+ `_own_axes`, data/summary csv). #0 (10.14) cycle labels corrected by +1 (loads 2-20); cyclic tables rerun.
+
+2026-12-02: `code/fig_cyclic_bars.py` -> `results/instron/fig_cyclic_bars.png/.pdf` (settled values, bars) and `fig_cyclic_map.png/.pdf` (modulus vs energy loss).
+
+2026-12-02: **ALONG #3 length re-measured 3.0 mm (was 3.5; Yitong).** Strain and per-volume values x 1.167; per-area values use the smaller face; FORCE stress, raw um/mC/ohm and % retention unchanged. Regenerated: every results file that depends on it (133, checked against a 3.5 mm control run). Supersedes the 3.5 mm in older notes above. Not regenerated: walkthrough page. Instron strips have their own dimensions (3.0 mm long already).
+
+2026-12-02: PPy film #3 out of every Instron comparison, before and after (`EXCLUDE_INSTRON`, Yitong); raw files and `instron_table.csv` rows kept; outlier screen rerun.
+
+## Mechanical analysis piece set (2026-12-03, Yitong)
+The strips used for the mechanical analysis are listed, with their Instron files and dimensions, in `../paper_figures/mechanics_pieces.csv` and explained in
+`../paper_figures/METHODS_NOTES.md` ("MECHANICAL ANALYSIS PIECE SET"). The source of truth is the DROP set in `../paper_figures/cyclic_table.py`.
+
+## Round 4 (2026-12-09): PPy #5 (12.02), AGAINST #4 (12.04), two-muscle cell (12.05), PPy #6 (12.08) + RC test
+Copied from the USB (originals untouched): exports to `potentiostat_readings/`, logs to `scope_logs/`, numbered single-curve exports -373..-471 and pssessions -29..-39 to
+their subfolders, psmethod/psscript to `protocol_methods/`. Registered in `samples.py` (`_r4`, `ORDER4`, not appended to ORDER2). Clock lag still 170 s (+2..4.5 s lever sync).
+* `12.4.26_DECELL_LENGTH_scope_log_20261204_140845.csv` is the AGAINST #4 LENGTH run (name wrong).
+* PPy #6 LENGTH log begins with the 0 ohm RC run; `start_meas=("OCP", 8)` cuts it. The RC test (100/330/1000/3300/0 ohm) -> `code/rc_series_resistor.py`, `results/rc_series_resistor/`.
+* Two-muscle FORCE log: 2 x 10 mV/s conditioning, no OCP -> start at CV[0] (5 mV/s); LENGTH log starts at CV[9].
+* Not done for round 4: compare_pairs groups, EIS fits, Instron (12.03 PPy and 12.04 AGAINST strips are on the USB, not copied).
+* 2026-12-10: PPy #5 length corrected 5.0 -> 4.0 mm (Yitong); results/pure_ppy_5 regenerated.

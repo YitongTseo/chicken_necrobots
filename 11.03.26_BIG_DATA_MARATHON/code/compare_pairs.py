@@ -23,13 +23,16 @@ GROUPS = {   # ids, one colour per run, one line style per run
     # AGAINST #1 (11.04) is left out: polymerised with the round-1 recipe (-40 C, 0.1 mA/cm2, not -30 C / 0.15) and its lever log is spiky (Yitong 2026-11-16)
     "against_comparisons": dict(ids=["against_2", "against_3"], colors=[BLUE, ORANGE], ls=["-", "-"]),
     "along_vs_against": dict(ids=["along_2", "along_3", "along_4", "against_2", "against_3"], colors=[BLUE, BLUE, BLUE, ORANGE, ORANGE], ls=["-", "--", ":", "-", "--"]),
+    # added 2026-11-30: the films together and the raw-decell controls together, one colour per piece
+    "pure_ppy_comparisons": dict(ids=["pure_ppy_2", "pure_ppy_3", "pure_ppy_4"], colors=[BLUE, ORANGE, GREEN], ls=["-"] * 3),
+    "decell_comparisons": dict(ids=["decell_2", "decell_3", "decell_4"], colors=[BLUE, ORANGE, GREEN], ls=["-"] * 3),
     # everything on one graph (Yitong 2026-11-17): PPy #2 (not PPy #1, round-1 film), the decell control, the round-2 ALONG and AGAINST pieces; one colour each
     # by_type (Yitong 2026-11-17): one colour per TYPE (all ALONG blue, all AGAINST orange, decell green, PPy black); the CV figure drops the
     # i-vs-E and half-width panels and shows swing / charge vs scan rate as one point per type with error bars (sd across pieces)
-    "all_pieces": dict(ids=["pure_ppy_2", "decell", "along_2", "along_3", "along_4", "against_2", "against_3"], by_type=True),
-    "tissue_vs_decell": dict(ids=["decell", "along_2", "along_3", "along_4", "against_2", "against_3"], by_type=True),
+    "all_pieces": dict(ids=["pure_ppy_2", "pure_ppy_3", "pure_ppy_4", "decell_2", "decell_3", "decell_4", "along_2", "along_3", "along_4", "against_2", "against_3"], by_type=True),
+    "tissue_vs_decell": dict(ids=["decell_2", "decell_3", "decell_4", "along_2", "along_3", "along_4", "against_2", "against_3"], by_type=True),
     # the same in raw lever units (displacement mm, force mN) instead of strain / stress (Yitong 2026-11-17)
-    "tissue_vs_decell_raw_data": dict(ids=["decell", "along_2", "along_3", "along_4", "against_2", "against_3"], by_type=True, raw=True),
+    "tissue_vs_decell_raw_data": dict(ids=["decell_2", "decell_3", "decell_4", "along_2", "along_3", "along_4", "against_2", "against_3"], by_type=True, raw=True),
 }
 TYPE_COL = {"pure_ppy": "#1a1a19", "decell": GREEN, "along": BLUE, "against": ORANGE}
 TYPE_NAME = {"pure_ppy": "pure PPy", "decell": "decell (no PPy)", "along": "ALONG", "against": "AGAINST"}
@@ -94,7 +97,7 @@ def timeline(runs, mode, out, title):
     allv = np.concatenate([R["yn_sc"] for R in runs]); lo, hi = np.percentile(allv, [0.2, 99.8]); pad = 0.15 * (hi - lo)
     ax[1].set_ylim(lo - pad, hi + pad); ax[1].set_ylabel(YN); ax[1].legend(fontsize=8)
     ax[2].set_yscale("symlog", linthresh=100); ax[2].set_ylabel("current (uA, symlog)"); ax[2].set_xlabel("s since the first powered block")
-    fig.tight_layout(); fig.savefig(out / f"{mode}_timeline.png"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(out / f"{mode}_timeline.png", bbox_inches="tight"); plt.close(fig)
 
 
 def swing_per_charge(R):
@@ -111,6 +114,7 @@ def slab_fig(runs, mode, out, title):
     Below: the measured responses themselves (chord removed) with their fits dashed, one panel per hold. Colours = group colours."""
     UN = runs[0]["unit_norm"]; YN = ylab(runs, mode)
     ok_runs = [(n, R) for n, R in enumerate(runs) if R["S"].get("has_ppy", True)]        # the decell has no response to fit
+    if not ok_runs: return                                           # decell-only group: no PPy, nothing to fit
     holds = sorted({round(float(f["hold"])) for _, R in ok_runs for f in R["fits"].values()})
     nh = len(holds); nrow_h = int(np.ceil(nh / 4))
     fig = plt.figure(figsize=(17, 5.2 + 3.6 * nrow_h)); gs = fig.add_gridspec(1 + nrow_h, 4, height_ratios=[1.3] + [1] * nrow_h)
@@ -153,6 +157,7 @@ def slab_fig_50s(runs, mode, out, title, W=50.0):
     from scipy.optimize import curve_fit
     UN = runs[0]["unit_norm"]; YN = ylab(runs, mode)
     ok_runs = [(n, R) for n, R in enumerate(runs) if R["S"].get("has_ppy", True)]
+    if not ok_runs: return
     refits = []                                                     # (n, R, hold, t_full, y_full, p, r2)
     for n, R in ok_runs:
         for (k, stp), f in sorted(R["fits"].items()):
@@ -206,7 +211,10 @@ def types_of(runs):
 def agg(series_by_run, xkey, ykey, xround=4):
     """mean / sd / n of y at each x across runs (x matched after rounding); returns a DataFrame x, mean, sd, n"""
     d = pd.concat([pd.DataFrame({"x": np.round(t[xkey].values.astype(float), xround), "y": t[ykey].values.astype(float)}) for t in series_by_run if t is not None and len(t)], ignore_index=True)
-    g = d.dropna().groupby("x").y; return pd.DataFrame({"mean": g.mean(), "sd": g.std(ddof=1), "n": g.size()}).reset_index()
+    d = d.dropna().sort_values("x").reset_index(drop=True)
+    if len(d):      # the real hold wanders by < 1 % between runs (9.995 vs 10 s): x within 2 % is the same protocol step, otherwise its mean splits in two
+        grp = (d.x / d.x.shift() > 1.02).cumsum(); d["x"] = d.groupby(grp).x.transform("median")
+    g = d.groupby("x").y; return pd.DataFrame({"mean": g.mean(), "sd": g.std(ddof=1), "n": g.size()}).reset_index()
 
 
 def type_label(typ, idx, runs):
@@ -243,7 +251,7 @@ def cv_fig_by_type(runs, mode, out, title):
         a.invert_xaxis(); a.set_title(f"{rate:g} mV/s: {YN} vs E, every piece in its type colour", fontsize=7.5); a.set_xlabel("E (V)  (+1 V at left)"); a.set_ylabel(f"{YN}, ends stitched")
         if j == 0: a.legend(fontsize=7)
     fig.suptitle(f"{title}: CV scan-rate series ({mode}); colours by type", y=1.0)
-    fig.tight_layout(); fig.savefig(out / f"{mode}_cv_scan_rate.png"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(out / f"{mode}_cv_scan_rate.png", bbox_inches="tight"); plt.close(fig)
 
 
 def sw_summary_by_type(runs, mode, out, title):
@@ -282,8 +290,8 @@ def sw_summary_by_type(runs, mode, out, title):
         ax[1, 2].bar([i + (ti - (len(T) - 1) / 2) * w for i in range(len(labs))], mean, yerr=np.nan_to_num(sd), width=w, color=TYPE_COL[typ], edgecolor="white", capsize=2, error_kw=dict(lw=0.6), label=type_label(typ, idx, runs))
     ax[1, 2].set_xticks(range(len(labs))); ax[1, 2].set_xticklabels([l[:22] for l in labs], rotation=75, fontsize=6); ax[1, 2].axhline(0, color="k", lw=0.8)
     ax[1, 2].set_ylabel(f"{UN}/h"); ax[1, 2].set_title("linear drift per segment; mean per type +- sd", fontsize=10); ax[1, 2].legend(fontsize=7)
-    fig.suptitle(f"{title}: square-wave summary ({mode}); one point per type, error bars = sd across pieces", y=1.0)
-    fig.tight_layout(h_pad=3.0, w_pad=2.5); fig.savefig(out / f"{mode}_square_wave_summary.png"); plt.close(fig)
+    fig.suptitle(f"{title}\nsquare-wave summary ({mode}); one point per type, error bars = sd across pieces", y=1.0)
+    fig.tight_layout(h_pad=3.0, w_pad=2.5); fig.savefig(out / f"{mode}_square_wave_summary.png", bbox_inches="tight"); plt.close(fig)
 
 
 def cv_fig(runs, mode, out, title):
@@ -330,7 +338,7 @@ def cv_fig(runs, mode, out, title):
         a.invert_xaxis(); a.set_title(f"{rate:g} mV/s: swing " + " | ".join(ttl) if len(runs) <= 2 else f"{rate:g} mV/s\n" + " | ".join(ttl), fontsize=7 if len(runs) <= 2 else 6.5); a.set_xlabel("E (V)  (+1 V at left)"); a.set_ylabel(f"{YN}, ends stitched")
         if j == 0: a.legend(fontsize=7)
     fig.suptitle(f"{title}: CV scan-rate series ({mode})" + ("; " + "; ".join(f"{R['name']} {dims(R['id'])}" for R in runs) if len(runs) <= 2 else ""), y=1.0)
-    fig.tight_layout(); fig.savefig(out / f"{mode}_cv_scan_rate.png"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(out / f"{mode}_cv_scan_rate.png", bbox_inches="tight"); plt.close(fig)
 
 
 def sw_traces(runs, mode, out, title):
@@ -359,7 +367,7 @@ def sw_traces(runs, mode, out, title):
         a2.set_yscale("symlog", linthresh=100); a2.set_title("current (uA, symlog)", fontsize=8)
     ax[-1, 0].set_xlabel("time in block (s)"); ax[-1, 1].set_xlabel("time in block (s)")
     fig.suptitle(f"{title}: square waves, {mode}, raw lever signal after the per-cycle chord (yellow +1 V, green -1 V)", y=0.995); fig.tight_layout(rect=(0, 0, 1, 0.985))
-    fig.savefig(out / f"{mode}_square_wave_traces.png"); plt.close(fig)
+    fig.savefig(out / f"{mode}_square_wave_traces.png", bbox_inches="tight"); plt.close(fig)
 
 
 def sw_summary(runs, mode, out, title):
@@ -394,7 +402,7 @@ def sw_summary(runs, mode, out, title):
     ax[1, 2].set_xticks(range(len(labs))); ax[1, 2].set_xticklabels([l[:22] for l in labs], rotation=75, fontsize=6); ax[1, 2].axhline(0, color="k", lw=0.8)
     ax[1, 2].set_ylabel(f"{UN}/h"); ax[1, 2].set_title("linear drift per segment", fontsize=10); ax[1, 2].legend(fontsize=7)
     fig.suptitle(f"{title}: square-wave summary ({mode})" + ("; " + "; ".join(f"{R['name']} {dims(R['id'])}" for R in runs) if len(runs) <= 2 else ""), y=1.0)
-    fig.tight_layout(h_pad=3.0, w_pad=2.5); fig.savefig(out / f"{mode}_square_wave_summary.png"); plt.close(fig)
+    fig.tight_layout(h_pad=3.0, w_pad=2.5); fig.savefig(out / f"{mode}_square_wave_summary.png", bbox_inches="tight"); plt.close(fig)
 
 
 EIS = pd.read_csv(RESULTS / "eis" / "eis_spectra.csv") if (RESULTS / "eis" / "eis_spectra.csv").exists() else None
@@ -490,18 +498,23 @@ def group(name, spec):
     PAIR = [COL_ID[s] for s in ids]; LS = [LS_ID[s] for s in ids]
     out = RESULTS / name; out.mkdir(exist_ok=True); rep = [f"{name}: " + " vs ".join(f"{SAMPLES[s]['label']} [{s}] {dims(s)}" for s in ids), ""]
     title = " vs ".join(f"{SAMPLES[s]['short']} ({SAMPLES[s]['date']})" for s in ids) if len(ids) <= 5 else f"{name.replace('_', ' ')}: " + ", ".join(SAMPLES[s]["short"] for s in ids)
+    title0 = title
     for mode in ("FORCE", "LENGTH"):
         runs = [r for r in (load(s, mode) for s in ids) if r is not None]
         if spec.get("raw"): runs = [to_raw(R, mode) for R in runs]
         if len(runs) < 2:
             rep.append(f"{mode}: only {len(runs)} run(s) available, skipped"); continue
+        gone = [s for s in ids if s not in [R["id"] for R in runs]]; title = title0      # a title must not list a piece that is not drawn
+        if gone:
+            here = [R["S"]["short"] for R in runs]; title = (f"{name.replace('_', ' ')}: " + ", ".join(here) if len(ids) > 5 else " vs ".join(f"{R['S']['short']} ({R['S']['date']})" for R in runs)) + f"\n[no usable {mode} run: " + ", ".join(SAMPLES[s]["short"] for s in gone) + "]"
+            rep.append(f"NOTE: no usable {mode} run for " + ", ".join(SAMPLES[s]["short"] for s in gone) + " (PPy #2: LENGTH only; its FORCE try lost all pretension in the first two CVs)")
         PAIR = [COL_ID[R["id"]] for R in runs]; LS = [LS_ID[R["id"]] for R in runs]   # colours follow the runs actually loaded (a missing run, e.g. PPy #2 FORCE, must not shift them)
         timeline(runs, mode, out, title); cv_fig(runs, mode, out, title); sw_traces(runs, mode, out, title); sw_summary(runs, mode, out, title); slab_fig(runs, mode, out, title); slab_fig_50s(runs, mode, out, title)
         rep += tables(runs, mode, out) + [""]
         for R in runs:
             if R["meta"].get("pot_borrowed"):
                 rep.append(f"NOTE: {R['name']} {mode} has no potentiostat export; its schedule is borrowed from its FORCE run, so E/i traces shown are the FORCE run's and charge is NaN.")
-    PAIR = [COL_ID[s] for s in ids]; LS = [LS_ID[s] for s in ids]
+    title = title0; PAIR = [COL_ID[s] for s in ids]; LS = [LS_ID[s] for s in ids]
     rep += eis_fig(ids, out, title) + eis_fig(ids, out, title, area_norm=True)
     (out / "summary.txt").write_text("\n".join(rep)); print("\n".join(rep)); print("wrote", out)
 

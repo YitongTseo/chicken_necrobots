@@ -1,0 +1,16 @@
+group,sample,piece,KK_before,KK_after,after_sweep,jag_before,jag_after,score_before,score_after,score_worst,rank_in_group,chosen
+ALONG,along_4,ALONG #4,0.663,0.691,after (2nd sweep),8.116,1.912,1.883,0.977,1.883,1,True
+ALONG,along,ALONG,0.714,1.411,after,8.551,4.143,2.0,2.032,2.032,2,True
+ALONG,along_3,ALONG #3,1.011,3.228,after,11.06,1.408,2.674,3.433,3.433,3,True
+ALONG,along_2,ALONG #2,3.224,2.149,after,57.227,1.714,11.832,2.402,11.832,4,False
+AGAINST,against,AGAINST,0.558,1.193,after,8.617,2.015,1.853,1.494,1.853,1,True
+AGAINST,against_2,AGAINST #2,0.559,3.271,after,6.037,3.127,1.467,3.735,3.735,2,True
+AGAINST,against_3,AGAINST #3,2.662,1.094,after (2nd sweep),38.934,7.303,8.518,2.191,8.518,3,True
+PPy film,pure_ppy_3,PPy #3,0.421,0.451,after (2nd sweep),4.484,1.689,1.096,0.704,1.096,1,True
+PPy film,pure_ppy_2,PPy #2,0.518,0.321,after,4.774,1.745,1.236,0.583,1.236,2,True
+PPy film,pure_ppy,PPy,0.636,0.994,after,10.628,5.481,2.234,1.817,2.234,3,True
+PPy film,pure_ppy_4,PPy #4,1.002,1.232,after (2nd sweep),10.232,1.534,2.54,1.46,2.54,4,False
+Decell,decell,decell,0.61,0.458,after,6.643,3.153,1.609,0.931,1.609,1,True
+Decell,decell_3,decell #3,0.932,0.755,after (2nd sweep),11.771,10.114,2.702,2.276,2.702,2,True
+Decell,decell_4,decell #4,1.188,0.722,after (2nd sweep),13.252,12.926,3.18,2.667,3.18,3,True
+Decell,decell_2,decell #2,1.371,1.326,after (2nd sweep),21.33,14.192,4.579,3.459,4.579,4,False

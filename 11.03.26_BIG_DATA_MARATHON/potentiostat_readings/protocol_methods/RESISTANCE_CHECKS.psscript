@@ -1,0 +1,10 @@
+format_version=2.3
+OUTPUT=..\PSData\scriptoutput.txt
+OUTPUT_CHK=False
+COMMENTS=
+cmdMeasure False%poleM05f-200sec_waves.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleTrue%pole%pole%poleFalse%pole2
+EndOfSubBlock
+cmdMeasure False%poleM01_OCP.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock
+cmdMeasure False%poleSTEP3_EIS.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock

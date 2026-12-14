@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from samples import SAMPLES, ORDER, ORDER2, RESULTS, ROOT
+from samples import SAMPLES, ORDER, ORDER2, ORDER4, RESULTS, ROOT, EXCLUDE_INSTRON
 
 RAW = ROOT / "instron_readings"; OUT = RESULTS / "instron"; OUT.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({"figure.dpi": 130, "font.size": 9, "axes.grid": True, "grid.color": "#e1e0d9", "axes.spines.top": False, "axes.spines.right": False})
@@ -47,9 +47,19 @@ TESTS = {  # (sample, state): file stem, L0, W, T  (mm)
     ("along_4", "unactuated"): ("20211116_214759_ALONG_4mmwide-3mmlong-0.0945mmthick", 3.0, 4.0, 0.0945),                   # state NOT in the file name: assumed unactuated (its partner of 11.17 says actuated)
     ("along_4", "actuated"): ("20211117_190116_ALONG_actuated_4mmwide_3mmlong_0.095mmthick", 3.0, 4.0, 0.095),
     ("against_3", "actuated"): ("20211117_213654_AGAINST_actuated_7mmwide_3mmlong_0.14mmthick", 3.0, 7.0, 0.14),            # single ramp, broke before any cycle; no unactuated test
+    # ---- 11.24 / 11.25 films (added 2026-12-01), dimensions from the file names
+    ("pure_ppy_3", "unactuated"): ("20211124_231717_unactuated_PUREPPY_5.3mmwide_3mmlong_0.0535mmthick", 3.0, 5.3, 0.0535),
+    ("pure_ppy_3", "actuated"): ("20211124_230628_actuated_PURE_PPY_5.3mmwide_3mmlong_0.0575mmthik", 3.0, 5.3, 0.0575),
+    ("pure_ppy_4", "unactuated"): ("20211125_20350_unactuated_PPY_pure_5mmwide_3mmlong_0.035mmthick", 3.0, 5.0, 0.035),
+    ("pure_ppy_4", "actuated"): ("20211125_204831_actuated_ppy_5mmwide_3mmlong_0.031mmthick", 3.0, 5.0, 0.031),
+    # ---- round 4 (copied 2026-12-10), dimensions from the file names. No unactuated strip of either piece was pulled.
+    ("pure_ppy_5", "actuated"): ("20211203_193958_actuated_PUREPPY_4.4mmwide_3mmlong_0.0485mmthick", 3.0, 4.4, 0.0485),
+    ("against_4", "actuated"): ("20211204_211024_actuated_AGaINST_3.8mmwide_3mmlng_0.065mmthick", 3.0, 3.8, 0.065),          # single ramp, broke before any cycle; thickness = the piece's 0.065 mm
+    # NOT registered (2026-12-10, pending Yitong): 20211204_210643_actuated_AGAINST_3.4mmwide_3mmlong_0.184mmthickness (2nd 12.04 AGAINST strip, 0.184 mm vs the piece's 0.065 mm);
+    #   20211201_174824_unactuated_ALONG_2.5mmwide_3mmlong_notagreatsample (no thickness, "not a great sample", 6 cycles); 20211204_210103 / _210403 (unnamed, 3-4 cycles, ~0.05 mm extension).
 }
 STATES = (("unactuated", "-", "o", ""), ("unactuated_b", ":", "^", ".."), ("actuated", "--", "s", "//"))
-PANELS = [s_ for s_ in ORDER + ORDER2 if any(k[0] == s_ for k in TESTS)]
+PANELS = [s_ for s_ in ORDER + ORDER2 + ORDER4 if any(k[0] == s_ for k in TESTS) and s_ not in EXCLUDE_INSTRON]
 
 
 def decode(path):

@@ -1,0 +1,13 @@
+group,piece,Rs_ohm,Rct_ohm,C_mF
+ALONG,along_2,171.8,118.2,112.6
+ALONG,along_3,46.99,196.4,142.3
+ALONG,along_4,111.4,231.6,89.27
+AGAINST,against_2,181.2,69.69,88.75
+AGAINST,against_3,97.58,126.5,122.5
+AGAINST,against_4,73.48,311,109.8
+PPy,pure_ppy_2,231.4,203.4,40.73
+PPy,pure_ppy_4,105.3,77.32,86.47
+PPy,pure_ppy_5,169.3,86.43,68.12
+Decell,decell_2,4926,3.248e+04,2.541
+Decell,decell_3,4571,2.078e+04,3.564
+Decell,decell_4,3475,3.892e+04,4.935

@@ -115,7 +115,7 @@ SAMPLES["against_2"] = dict(
 )
 SAMPLES["along_3"] = dict(
     label="ALONG #3 (-30 C, 0.15 mA/cm2)", short="ALONG #3", color="#7fb3e8", base="along", round=2, date="2026-11-14", has_ppy=True,
-    L0_mm=3.5, W_mm=2.8, T_mm=0.097,         # measured 2026-11-16 (same piece for the marathon and the 1000-cycle test)
+    L0_mm=3.0, W_mm=2.8, T_mm=0.097,         # L re-measured 3.0 on 2026-12-02 (was 3.5, 2026-11-16) (same piece for the marathon and the 1000-cycle test)
     runs=dict(
         FORCE=dict(pot=POT / "11.14.26-ALONG_FORC.csv", scope=SCOPE / "11.14.26_ALONG_FORCE_scope_log_20261114_131232.csv"),
         LENGTH=dict(pot=POT / "11.14.26-ALONG-DISTANCE_FINALEIS.csv", scope=SCOPE / "11.14.26_ALONG_DISTANCE_scope_log_20261114_155646.csv", length_sign="auto"),
@@ -150,10 +150,81 @@ SAMPLES["against_3"] = dict(
     eis_before="11.17 11:28:30, appended spectrum in 11.17.26-AGAINST_DISTANCE_finalEIS.csv (read by stamp)",
     eis_after="two sweeps back to back, 17:21:56 and 17:40:12, appended spectra in 11.17.26-AGAINST_DISTANCE_finalEIS.csv",
 )
+# ---------------------------------------------------------------- round 3 (11.23-11.30: three raw decell controls, two pure PPy films). Dimensions from Yitong, 2026-11-30.
+# The PalmSens PC clock runs ~170 s BEHIND the scope PC in this batch (it was ~10 s ahead before): the four PPy runs cross-correlate at +169..+171 s
+# (|r| up to 0.92) and all ten scope logs start 168.7-170.8 s after their block's stamp. CLOCK3 is added to every stamp; PPy runs then sync on the lever, the decells
+# (no response) use exactly this value. FORCE logs start early: decell with the 10 mV/s conditioning CVs, PPy with OCP + EIS -> start=("OCP", n) is the protocol's own start OCP.
+CLOCK3 = 170.0
+
+
+def _r3(id_, date, label, short, color, base, dims, f_pot, l_pot, f_scope, l_scope, start, eis_before, eis_after, f_dips=(), l_dips=(), note=""):
+    ppy = base == "pure_ppy"; W, L0, T = dims
+    common = dict(stamp_shift_s=CLOCK3, resample_dt=0.49, **({} if ppy else {"pot_delta_s": 0.0}))
+    SAMPLES[id_] = dict(label=label, short=short, color=color, base=base, round=3, date=date, has_ppy=ppy, L0_mm=L0, W_mm=W, T_mm=T,
+                        runs=dict(FORCE=dict(pot=POT / f_pot, scope=SCOPE / f_scope, start_meas=start, lever_dips=list(f_dips), note=note, **common),
+                                  LENGTH=dict(pot=POT / l_pot, scope=SCOPE / l_scope, length_sign="auto" if ppy else +1, lever_dips=list(l_dips), **common)),
+                        eis_before=eis_before, eis_after=eis_after)
+
+
+_r3("decell_2", "2026-11-23", "Raw decell ECM #2 (no PPy)", "decell #2", "#0b7a52", "decell", (3.1, 4.0, 0.0825), "11.23.26_DECELL_FORC.csv", "11.23.26_DECELL_LENGTH.csv",
+    "11.23.26_DECELL_FORCE_scope_log_20261123_102527_NOTE--startedwithtwo10mvpersec_conditioning_cycles_then5minOCP_then_EIS_andonlythendidtheactualusualstuffstart.csv",
+    "11.23.26_DECELL_LENGTH_scope_log_20261123_135805.csv", ("OCP", 1), "11.23 10:47:43", "11.23 16:36:48 and 16:55:03 (an EIS at 13:47:34, between the runs, stopped at 58 of 67 points: not used)",
+    note="conditioning was THREE 10 mV/s scans (10:22:37, 1204 s), after one aborted 10:18:46")
+_r3("pure_ppy_3", "2026-11-24", "Pure PPy film #3", "PPy #3", "#5b5b59", "pure_ppy", (4.4, 5.8, 0.0575), "11.24.26_PURE_PPY_FORCE_FIRST_EIS.csv", "11.24.26_PURE_PPY_LENGTH_ANDFINALEIS.csv",
+    "11.24.26_PURE_PPY_FORCE_scope_log_20261124_124045_one_note_reading_started_right_with_open_circuit5min_andEIS_first_run_notlike11.23.26_which_also_included_conditioning_also_thefirstEISwasatest.csv",
+    "11.24.26_PURE_PPY_LENGTHscope_log_20261124_160424.csv", ("OCP", 2), "11.24 12:42:59 (11:48:39 was a test)", "11.24 18:43:08 and 19:01:23",
+    f_dips=[(5305.5, 5313.5)], l_dips=[(16.4, 24.5)])            # lever bumped: 7 s excursions that return to the trend (dips: bridged, no offset removed)
+_r3("pure_ppy_4", "2026-11-25", "Pure PPy film #4", "PPy #4", "#a3a3a0", "pure_ppy", (4.5, 5.4, 0.031), "11.25.26-PurePPY_FORC.csv", "11.25.26-PUREPPY_LENGTH_withfinalEIS.csv",
+    "11.25.26_PURE_PPY_FORCE_scope_log_20261125_104456_note-5minOCP_and_EIS_tacked_to_the_start_of_this_recording_Like_in11.24.26.csv",
+    "11.25.26_PURE_PPY_LENGTH_scope_log_20261125_135234.csv", ("OCP", 2), "11.25 10:47:09", "11.25 16:31:20 and 16:49:35 (10:00:41 and 17:11:05 are bare platinum: code/eis_platinum.py)")
+_r3("decell_3", "2026-11-27", "Raw decell ECM #3 (no PPy)", "decell #3", "#66c9a0", "decell", (3.8, 3.4, 0.0640), "11.27.26_DECELL_FORCE.csv", "11.27.26_DECELL_LENGTH.csv",
+    "11.27.26_DECELL_FORCE_scope_log_20261127_120152_NOTE-started_with_two10mvpersec_conditioning_cycles_EIS_and5minOCP_before_noraml_start.csv",
+    "11.27.26_DECELL_LENGTH_scope_log_20261127_153323.csv", ("OCP", 1), "11.27 12:17:28", "11.27 18:12:06 and 18:30:21", l_dips=[(2704.5, 2721.5)])
+_r3("decell_4", "2026-11-30", "Raw decell ECM #4 (no PPy)", "decell #4", "#2f9e44", "decell", (3.9, 3.4, 0.043), "11.30.26_DECELL_FORC.csv", "11.30.26_DECELL_LENGTH.csv",
+    "11.30.26_DECELL_FORCE_scope_log_20261130_102619_note-startedwithconditioning_then5minocp_thenEIS_before_gettingintoit.csv",
+    "11.30.26_DECELL_LENGTH_scope_log_20261130_135000.csv", ("OCP", 1), "11.30 10:41:55", "11.30 16:28:37 and 16:46:52")
+# ---------------------------------------------------------------- round 4 (12.02-12.08, added 2026-12-09). Same 170 s PalmSens clock lag (checked: every log starts
+# 168-173 s after the stamp of its first block). Dimensions from Yitong 2026-12-09 (W, L0, T in mm).
+def _r4(id_, date, label, short, color, base, dims, f_pot, l_pot, f_scope, l_scope, f_start, l_start, eis_before, eis_after, sync=True, note="", **extra):
+    W, L0, T = dims
+    common = dict(stamp_shift_s=CLOCK3, resample_dt=0.49, **({} if sync else {"pot_delta_s": 0.0}))
+    SAMPLES[id_] = dict(label=label, short=short, color=color, base=base, round=4, date=date, has_ppy=True, L0_mm=L0, W_mm=W, T_mm=T,
+                        runs=dict(FORCE=dict(pot=POT / f_pot, scope=SCOPE / f_scope, start_meas=f_start, note=note, **common),
+                                  LENGTH=dict(pot=POT / l_pot, scope=SCOPE / l_scope, start_meas=l_start, length_sign="auto", **common)),
+                        eis_before=eis_before, eis_after=eis_after, **extra)
+
+
+_r4("pure_ppy_5", "2026-12-02", "Pure PPy film #5", "PPy #5", "#6e6e6b", "pure_ppy", (4.2, 4.0, 0.0485), "12.2.26-PURE_PPY_FORCE.csv", "12.2.26-PURE_PPY_LENGTH.csv",
+    "12.2.26_PURE_PPY_FORCE_scope_log_20261202_113010.csv", "12.2.26_PURE_PPY_LENGTH_scope_log_20261202_142816.csv", ("OCP", 2), ("OCP", 4),
+    "12.02 10:48:37", "12.02 17:06:52 and 17:25:07",
+    note="export also holds OCP 10:43, OCP 11:06, a 5 mV/s CV at 11:11 and an aborted CV at 11:25, all before the log started (dropped)")
+_r4("against_4", "2026-12-04", "AGAINST #4", "AGAINST #4", "#e0855a", "against", (5.5, 2.5, 0.065), "12.4.26-AGAINST-FORCE.csv", "12.4.26-AGAINST-LENGTH.csv",
+    "12.4.26_AGAINST_FORCE_scope_log_20261204_104646_note_started_with_conditioning_OCP_EIS_before_meat.csv",
+    "12.4.26_DECELL_LENGTH_scope_log_20261204_140845.csv",            # file says DECELL but it is the AGAINST LENGTH run (starts at the AGAINST export's OCP[3], 14:05:53 + 170 s)
+    ("OCP", 1), ("OCP", 3), "12.04 11:02:17 (09:47:49 = the bare-Pt control's before sweep, not this piece)", "12.04 16:47:20 and 17:05:35",
+    note="Yitong's message called the 12/4 piece ALONG; every file says AGAINST (and the 12.04 Instron strip AGaINST, 0.065 mm). Registered as AGAINST; "
+         "dims 5.5 W x 2.5 L x 0.065 T as given ('5.5mm thick' read as width)")
+_r4("pure_ppy_6", "2026-12-08", "Pure PPy film #6", "PPy #6", "#8c8c89", "pure_ppy", (2.8, 6.0, 0.04),
+    "12.09.26_PURE_PPY_RCEXPERIMENTS_0OHMS_AND_LENGTH_EXPERIMENT.csv", "12.09.26_PURE_PPY_RCEXPERIMENTS_0OHMS_AND_LENGTH_EXPERIMENT.csv",
+    "12.08.26_PURE_PPY_FORCE_scope_log_20261208_103000_note_started_along_OCP_then_EIS_thenOCP_andonlythenthefullyitinerary_5mvpersecscan,2.5mvpersecscan,etc.csv",
+    "12.08.26_ADoozy!_RCExperiments_0Ohm_resistor_PurePPY_thenmoves_straightinto_OCP_then_EIS_thentheCV_curves_and_square_wave_experiments_withEIS_at_the_end_for_DISTANCEscope_log_20261208_202956.csv",
+    ("OCP", 1), ("OCP", 8), "12.08 10:32:09", "12.08 23:58:28 and 12.09 00:16:43 (FORCE end: 13:31:50, 13:50:04)",
+    note="between FORCE and LENGTH the same mount ran the series-resistor (RC) test: 100/330/1000/3300 ohm (own scope logs) and 0 ohm (start of the LENGTH log, "
+         "cut by start_meas); see code/rc_series_resistor.py. The 200 s block of the LENGTH run has 3 cycles (200SEC_WAVES_3CYCLES), the FORCE run 2.")
+# Two PPy-tissue electrodes (WE + CE both muscle) on the lever, WE = the piece on the lever (2.8 W x 3.3 L x 0.099 T). FORCE log starts with 2 x 10 mV/s
+# conditioning scans and NO OCP (straight into 5 mV/s): start = the 5 mV/s CV[0]. LENGTH log starts at the 5 mV/s CV[9] (its OCP[0] ran 16 min earlier).
+_r4("two_muscle", "2026-12-05", "Two-muscle cell (PPy-tissue WE and CE)", "2-muscle", "#7b5cd6", "two_muscle", (2.8, 3.3, 0.099),
+    "12.5.26_TWO_MUSCLE_ELECTRODES_FORCE.csv", "12.5.26_TWO_MUSCLE_ELECTRODES_DISTANCE.csv",
+    "12.5.26_bicep_tricep_twomuscle_electrodes_FORCE_scope_log_20261205_140540_note_starts_with_2cyclesof_10mvpersec_conditionig_then_NO_OCP_immediately_into5mvpersec_then2.5mvpersec_then5mvpersec_etc.csv",
+    "12.05.26_BICEP_TRICEP_2muscle_electrode_LENGTH_scope_log_20261205_170644.csv", ("CV", 0), ("CV", 9), "none", "none")
 for k, S in SAMPLES.items():
     S.setdefault("round", 1); S.setdefault("base", k)
 ORDER = ["pure_ppy", "along", "against", "decell"]
 ORDER2 = ["pure_ppy_2", "along_2", "against_2", "along_3", "along_4", "against_3"]
+ORDER3 = ["decell_2", "pure_ppy_3", "pure_ppy_4", "decell_3", "decell_4"]      # 11.23-11.30
+ORDER2 = ORDER2 + ORDER3      # every script that loops ORDER + ORDER2 picks the new pieces up; ROUND2 below is round 2 alone
+ROUND2 = [s_ for s_ in ORDER2 if s_ not in ORDER3]
+ORDER4 = ["pure_ppy_5", "against_4", "two_muscle", "pure_ppy_6"]   # 12.02-12.08; NOT appended to ORDER2 (comparison scripts would pick up the two-muscle cell)
 
 
 def volume_cm3(s):
@@ -164,3 +235,21 @@ def out_prefix(sample, mode):
     d = RESULTS / sample
     d.mkdir(parents=True, exist_ok=True)
     return str(d / f"{mode}_")
+
+
+# decell #1 (11.06, 0.024 mm) is OUT of every comparison and pooled figure (Yitong 2026-12-01): 99 kPa creep artefact at 1500 s, decell #2-#4 agree at 4-5 kPa.
+# Its own folder, one-pager and the per-piece EIS inventory stay.
+EXCLUDE_COMPARE = {"decell"}
+
+# Pieces that only have a 1000-cycle run (kept out of SAMPLES so the marathon loops do not pick them up).
+# Separate ALONG piece, +/-0.7 V, same lever mount and gain as #3/#4 (confirmed by Yitong 2026-12-02); "#5" is a working label.
+LONGTERM_ONLY = {"along_5": dict(
+    short="ALONG #5", date="2026-12-01", L0_mm=3.2, W_mm=4.0, T_mm=0.24,   # given 2026-12-02
+   
+    longterm=dict(pot=POT / "12.2.26_1000_run_ALONG.csv", scope=SCOPE / "12.2.26_1000_run_ALONG_scope_log_20261201_103130.csv",
+                  half_s=19.8, scope_t0_s=0.0, scope_average=2,
+                  note="sign switches every 19.8 s on the export clock, 0.3 s sampling, no CE potential. Stamp is 421 s after the scope start, but the "
+                       "ripple runs from scope t ~0 to ~39840 s = 1000 x 39.84 s, so the stamp is not used."))}
+
+# PPy film #3 (11.24) is out of every Instron comparison, before AND after (Yitong 2026-12-02: "a bit rubbish", actuation being redone). Raw files and instron_table.csv rows stay.
+EXCLUDE_INSTRON = {"pure_ppy_3"}

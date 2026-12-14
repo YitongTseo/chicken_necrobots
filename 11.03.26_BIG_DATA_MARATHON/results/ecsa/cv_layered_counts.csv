@@ -13,17 +13,17 @@ along,20.0,8,4,ALONG FORCE; ALONG LENGTH; ALONG #2 FORCE; ALONG #2 LENGTH; ALONG
 along,50.0,8,4,ALONG FORCE; ALONG LENGTH; ALONG #2 FORCE; ALONG #2 LENGTH; ALONG #3 FORCE; ALONG #3 LENGTH; ALONG #4 FORCE; ALONG #4 LENGTH
 along,100.0,8,4,ALONG FORCE; ALONG LENGTH; ALONG #2 FORCE; ALONG #2 LENGTH; ALONG #3 FORCE; ALONG #3 LENGTH; ALONG #4 FORCE; ALONG #4 LENGTH
 along,200.0,8,4,ALONG FORCE; ALONG LENGTH; ALONG #2 FORCE; ALONG #2 LENGTH; ALONG #3 FORCE; ALONG #3 LENGTH; ALONG #4 FORCE; ALONG #4 LENGTH
-decell,2.5,2,1,decell FORCE; decell LENGTH
-decell,5.0,2,1,decell FORCE; decell LENGTH
-decell,10.0,2,1,decell FORCE; decell LENGTH
-decell,20.0,2,1,decell FORCE; decell LENGTH
-decell,50.0,2,1,decell FORCE; decell LENGTH
-decell,100.0,2,1,decell FORCE; decell LENGTH
-decell,200.0,2,1,decell FORCE; decell LENGTH
-pure_ppy,2.5,4,2,PPy FORCE; PPy LENGTH; PPy #2 FORCE; PPy #2 LENGTH
-pure_ppy,5.0,3,2,PPy FORCE; PPy LENGTH; PPy #2 LENGTH
-pure_ppy,10.0,3,2,PPy FORCE; PPy LENGTH; PPy #2 LENGTH
-pure_ppy,20.0,3,2,PPy FORCE; PPy LENGTH; PPy #2 LENGTH
-pure_ppy,50.0,3,2,PPy FORCE; PPy LENGTH; PPy #2 LENGTH
-pure_ppy,100.0,2,2,PPy FORCE; PPy #2 LENGTH
-pure_ppy,200.0,3,2,PPy FORCE; PPy LENGTH; PPy #2 LENGTH
+decell,2.5,6,3,decell #2 FORCE; decell #2 LENGTH; decell #3 FORCE; decell #3 LENGTH; decell #4 FORCE; decell #4 LENGTH
+decell,5.0,6,3,decell #2 FORCE; decell #2 LENGTH; decell #3 FORCE; decell #3 LENGTH; decell #4 FORCE; decell #4 LENGTH
+decell,10.0,6,3,decell #2 FORCE; decell #2 LENGTH; decell #3 FORCE; decell #3 LENGTH; decell #4 FORCE; decell #4 LENGTH
+decell,20.0,6,3,decell #2 FORCE; decell #2 LENGTH; decell #3 FORCE; decell #3 LENGTH; decell #4 FORCE; decell #4 LENGTH
+decell,50.0,6,3,decell #2 FORCE; decell #2 LENGTH; decell #3 FORCE; decell #3 LENGTH; decell #4 FORCE; decell #4 LENGTH
+decell,100.0,6,3,decell #2 FORCE; decell #2 LENGTH; decell #3 FORCE; decell #3 LENGTH; decell #4 FORCE; decell #4 LENGTH
+decell,200.0,6,3,decell #2 FORCE; decell #2 LENGTH; decell #3 FORCE; decell #3 LENGTH; decell #4 FORCE; decell #4 LENGTH
+pure_ppy,2.5,8,4,PPy FORCE; PPy LENGTH; PPy #2 FORCE; PPy #2 LENGTH; PPy #3 FORCE; PPy #3 LENGTH; PPy #4 FORCE; PPy #4 LENGTH
+pure_ppy,5.0,7,4,PPy FORCE; PPy LENGTH; PPy #2 LENGTH; PPy #3 FORCE; PPy #3 LENGTH; PPy #4 FORCE; PPy #4 LENGTH
+pure_ppy,10.0,7,4,PPy FORCE; PPy LENGTH; PPy #2 LENGTH; PPy #3 FORCE; PPy #3 LENGTH; PPy #4 FORCE; PPy #4 LENGTH
+pure_ppy,20.0,7,4,PPy FORCE; PPy LENGTH; PPy #2 LENGTH; PPy #3 FORCE; PPy #3 LENGTH; PPy #4 FORCE; PPy #4 LENGTH
+pure_ppy,50.0,7,4,PPy FORCE; PPy LENGTH; PPy #2 LENGTH; PPy #3 FORCE; PPy #3 LENGTH; PPy #4 FORCE; PPy #4 LENGTH
+pure_ppy,100.0,6,4,PPy FORCE; PPy #2 LENGTH; PPy #3 FORCE; PPy #3 LENGTH; PPy #4 FORCE; PPy #4 LENGTH
+pure_ppy,200.0,7,4,PPy FORCE; PPy LENGTH; PPy #2 LENGTH; PPy #3 FORCE; PPy #3 LENGTH; PPy #4 FORCE; PPy #4 LENGTH
