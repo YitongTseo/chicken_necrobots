@@ -5,6 +5,8 @@ PPy AGAINST,after,#3,True,False,True,0,broke before completing the cycles (pull 
 PPy AGAINST,after,#4,True,False,True,0,broke before completing the cycles (pull values only),instron_readings/20211204_211024_actuated_AGaINST_3.8mmwide_3mmlng_0.065mmthick (3 x 3.8 x 0.065 mm)
 PPy AGAINST,before,#1,True,False,True,0,broke before completing the cycles (pull values only),instron_readings/20211105_20205-AGAINST-unactuated (4 x 4 x 0.11 mm)
 PPy AGAINST,before,#2,False,False,False,20,"excluded: only AGAINST strip to survive the cycles, not trusted (Yitong)",instron_readings/20211112_204326_UNACTUATED_AGAINST_5.8mmwide_3mmlong_0.163mmthick (3 x 5.8 x 0.163 mm)
+PPy AGAINST,before,1216a,True,False,True,0,broke before completing the cycles (pull values only),instron_readings/20211216_175320_AGAINST_UNACTUATED_4mmwide-3mmlong-0.25mmthick (3 x 4 x 0.25 mm)
+PPy AGAINST,before,1216b,True,False,True,0,broke before completing the cycles (pull values only),instron_readings/20211216_175826_AGAINST_unactuated_3.2mmwide_3mmlong_0.14mmthick (3 x 3.2 x 0.14 mm)
 PPy ALONG,after,#1,True,True,True,20,,instron_readings/20211107_213136_ALONG_actuated-4mmwide-4mmlong-0.0965mmthick (4 x 4 x 0.0845 mm)
 PPy ALONG,after,#2,True,True,True,20,,instron_readings/20211111_203859-ALONG-actuated-5cmwide-3cmtall-0.13mmthick (3 x 5 x 0.13 mm)
 PPy ALONG,after,#3,False,False,False,0,excluded: run 3 after strip broke on first ramp; both strips removed (Yitong),instron_readings/20211115_170044_FAILED_ALONG_actuated_4mmthick_3mmlong_0.097mmthick (3 x 4 x 0.097 mm)

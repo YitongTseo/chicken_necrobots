@@ -1,0 +1,46 @@
+panel,group,piece,value
+R$_s$ before (Ω),PPy,pure_ppy,173.5
+R$_s$ before (Ω),PPy,pure_ppy_4,137
+R$_s$ before (Ω),PPy,pure_ppy_5,190.7
+R$_s$ before (Ω),ALONG,along_2,199.2
+R$_s$ before (Ω),ALONG,along_3,49.13
+R$_s$ before (Ω),ALONG,along_4,294.1
+R$_s$ before (Ω),AGAINST,against_2,195.9
+R$_s$ before (Ω),AGAINST,against_3,152.7
+R$_s$ before (Ω),AGAINST,against_4,240.4
+R$_s$ before (Ω),Decell,decell_2,5385
+R$_s$ before (Ω),Decell,decell_3,4807
+R$_s$ before (Ω),Decell,decell_4,3687
+R$_s$ after (Ω),PPy,pure_ppy,271.1
+R$_s$ after (Ω),PPy,pure_ppy_4,931.4
+R$_s$ after (Ω),PPy,pure_ppy_5,2551
+R$_s$ after (Ω),ALONG,along_2,464.7
+R$_s$ after (Ω),ALONG,along_3,538.6
+R$_s$ after (Ω),ALONG,along_4,857.2
+R$_s$ after (Ω),AGAINST,against_2,358.1
+R$_s$ after (Ω),AGAINST,against_3,375.9
+R$_s$ after (Ω),AGAINST,against_4,701.9
+R$_s$ after (Ω),Decell,decell_2,6295
+R$_s$ after (Ω),Decell,decell_3,4380
+R$_s$ after (Ω),Decell,decell_4,3008
+R$_{ct}$ (Ω),PPy,pure_ppy,82.09
+R$_{ct}$ (Ω),PPy,pure_ppy_4,77.32
+R$_{ct}$ (Ω),PPy,pure_ppy_5,86.43
+R$_{ct}$ (Ω),ALONG,along_2,118.2
+R$_{ct}$ (Ω),ALONG,along_3,196.4
+R$_{ct}$ (Ω),ALONG,along_4,231.6
+R$_{ct}$ (Ω),AGAINST,against_2,69.69
+R$_{ct}$ (Ω),AGAINST,against_3,126.5
+R$_{ct}$ (Ω),AGAINST,against_4,311
+R$_{ct}$ (Ω),Decell,decell_2,3.248e+04
+R$_{ct}$ (Ω),Decell,decell_3,2.078e+04
+R$_{ct}$ (Ω),Decell,decell_4,3.892e+04
+σ$_W$ = R$_D$/√τ$_D$ (Ω s$^{-1/2}$),PPy,pure_ppy,41.22
+σ$_W$ = R$_D$/√τ$_D$ (Ω s$^{-1/2}$),PPy,pure_ppy_4,53.61
+σ$_W$ = R$_D$/√τ$_D$ (Ω s$^{-1/2}$),PPy,pure_ppy_5,64.48
+σ$_W$ = R$_D$/√τ$_D$ (Ω s$^{-1/2}$),ALONG,along_2,43.37
+σ$_W$ = R$_D$/√τ$_D$ (Ω s$^{-1/2}$),ALONG,along_3,40.82
+σ$_W$ = R$_D$/√τ$_D$ (Ω s$^{-1/2}$),ALONG,along_4,59
+σ$_W$ = R$_D$/√τ$_D$ (Ω s$^{-1/2}$),AGAINST,against_2,54.19
+σ$_W$ = R$_D$/√τ$_D$ (Ω s$^{-1/2}$),AGAINST,against_3,41.35
+σ$_W$ = R$_D$/√τ$_D$ (Ω s$^{-1/2}$),AGAINST,against_4,52.74

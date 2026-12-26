@@ -1,0 +1,167 @@
+\documentclass[10pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,siunitx,hyperref}
+\usepackage[T1]{fontenc}
+\sisetup{per-mode=symbol}
+\title{Electroactive area from Ru(NH$_3$)$_6^{3+}$ cyclic voltammetry:\\ the model behind the roughness-factor fits}
+\author{Notes for \texttt{roughness\_ruhex.py} / \texttt{roughness\_ruhex\_new.py}}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{What we want and why a simple formula does not work}
+
+The \emph{roughness factor} is
+\begin{equation}
+  \mathrm{RF} = \frac{A_\text{ea}}{A_\text{geo}},
+\end{equation}
+where $A_\text{geo}$ is the measured footprint area (both faces of the piece) and $A_\text{ea}$ is the \emph{electroactive} area that a diffusing redox probe can reach.
+The probe is hexaammineruthenium(III), a fast one-electron outer-sphere couple:
+\begin{equation}
+  \mathrm{Ru(NH_3)_6^{3+}} + e^- \rightleftharpoons \mathrm{Ru(NH_3)_6^{2+}}, \qquad n = 1 .
+\end{equation}
+
+On an ideal electrode the textbook route is the Randles--\v{S}ev\v{c}\'{i}k equation (\SI{25}{\celsius}):
+\begin{equation}
+  i_p = 2.69\times10^{5}\, n^{3/2} A_\text{ea} D^{1/2} c^{*} v^{1/2},
+  \label{eq:rs}
+\end{equation}
+so a plot of peak current $i_p$ against $\sqrt{v}$ gives $A_\text{ea}$ from its slope.
+On our electrodes this fails for three reasons:
+\begin{enumerate}
+  \item \textbf{Uncompensated resistance} $R_u$: the current flowing through the electrolyte and the PPy drops a voltage $i R_u$, so the electrode sees a smaller, distorted potential sweep. The faster the scan, the larger the current and the bigger the distortion. Peaks are lowered, broadened and shifted, and on the tissue they disappear completely.
+  \item \textbf{Background current}: PPy itself is charged and discharged in the same window (double layer plus its own redox), adding a sloping, scan-rate-dependent current on top of the RuHex wave.
+  \item \textbf{Slow electron transfer}: on the new PPy film the peak separation grows from \SI{78}{\milli\volt} (\SIrange{1}{2}{\milli\volt\per\second}) to \SI{174}{\milli\volt} (\SI{100}{\milli\volt\per\second}), more than $iR_u$ alone explains.
+\end{enumerate}
+Instead of reading peaks, we therefore \emph{simulate the whole CV}, including all three effects, and fit the simulation to the data. $A_\text{ea}$ is one of the fitted parameters.
+
+\section{The model}
+
+\subsection{Circuit}
+The applied potential $E_\text{app}(t)$ (the programmed triangle wave) is split between the uncompensated resistance and the electrode:
+\begin{equation}
+  E(t) = E_\text{app}(t) - R_u\, i_\text{tot}(t), \qquad
+  i_\text{tot} = i_F + i_C + i_\text{bg},
+  \label{eq:ir}
+\end{equation}
+where $E$ is the potential the electrode surface actually sees. Three currents flow in parallel at the electrode:
+\begin{align}
+  i_C &= C\, \frac{dE}{dt} &&\text{capacitive charging (double layer + PPy pseudocapacitance)}, \\
+  i_\text{bg} &= G\,(E - E_l) &&\text{linear background (PPy's own redox, leakage)}, \\
+  i_F &&&\text{faradaic RuHex current (below)}.
+\end{align}
+Because $i_\text{tot}$ depends on $E$ and $E$ depends on $i_\text{tot}$, Eq.~\eqref{eq:ir} is solved self-consistently at every time step (Newton iteration).
+
+\subsection{Faradaic current: diffusion to a planar electrode}
+RuHex reaches the surface by diffusion through a stagnant layer of solution. For a planar electrode with semi-infinite linear diffusion (the solution extends ``forever'' compared with the diffusion layer), and equal diffusion coefficients $D$ for both oxidation states, the surface concentrations are fixed by the history of the current through the \emph{semi-integral}
+\begin{equation}
+  m(t) = \frac{1}{\sqrt{\pi}} \int_0^t \frac{i_F(u)}{\sqrt{t-u}}\,du ,
+\end{equation}
+(Oldham's convolution; cathodic current taken positive here):
+\begin{equation}
+  c_O(0,t) = c^{*} - \frac{m(t)}{nFA_\text{ea}\sqrt{D}}, \qquad
+  c_R(0,t) = \frac{m(t)}{nFA_\text{ea}\sqrt{D}} .
+  \label{eq:surf}
+\end{equation}
+This is exact for planar semi-infinite diffusion and avoids solving the diffusion equation on a grid.
+
+\subsection{Electron-transfer kinetics (Butler--Volmer)}
+The rate at the surface follows Butler--Volmer kinetics with overpotential $\eta = E - E^{0\prime}$:
+\begin{equation}
+  i_F = nFA_\text{ea} k^0 \left[ c_O(0,t)\, e^{-\alpha f \eta} - c_R(0,t)\, e^{(1-\alpha) f \eta} \right],
+  \qquad f = \frac{F}{RT},\ \alpha = 0.5 .
+  \label{eq:bv}
+\end{equation}
+For $k^0 \to \infty$ this becomes the Nernst equation (reversible wave), $c_O(0)/c_R(0) = e^{f\eta}$, which was the original model (fits of the 12.05 data). The new fits include $k^0$; we checked numerically that with $k^0 = \SI{100}{\centi\meter\per\second}$ the kinetic code reproduces the reversible code to $5\times10^{-6}$ of the peak current.
+
+\subsection{How $A_\text{ea}$ enters}
+$A_\text{ea}$ multiplies the faradaic current only (Eqs.~\ref{eq:surf}--\ref{eq:bv}): it sets the height of the RuHex wave, and through $R_u$ also how strongly the wave is distorted. The capacitive and background currents have their own free parameters ($C$, $G$, $E_l$), so they cannot be mistaken for area.
+
+\section{Numerics}
+
+\paragraph{Discretisation.} The semi-integral is evaluated with the G1 algorithm on an equally spaced time grid $\Delta t$:
+\begin{equation}
+  m_k = \sqrt{\Delta t}\sum_{j=0}^{k} w_j\, i_{F,k-j}, \qquad
+  w_j = \frac{\Gamma(j+\tfrac12)}{\Gamma(\tfrac12)\,\Gamma(j+1)} .
+\end{equation}
+Inserting $m_k$ into Eqs.~\eqref{eq:surf}--\eqref{eq:bv} gives a linear equation for the new current $i_{F,k}$, solved in closed form for a trial $E_k$; Newton iteration on $E_k$ then enforces Eq.~\eqref{eq:ir}.
+
+\paragraph{Time step.} The data are subsampled to $\approx\SI{4}{\milli\volt}$ potential steps and $\Delta t = \Delta E / v$ with $\Delta E$ the \emph{actual} subsampled step.
+(Bug fixed 2026-12-16: the \SI{5}{\milli\volt\per\second} block of the new runs is recorded at \SI{0.08}{\milli\volt} steps, not \SI{1}{\milli\volt}; the old code assumed \SI{1}{\milli\volt} everywhere and simulated that scan $13\times$ too slowly. The 12.05 data all use \SI{1}{\milli\volt} steps and were not affected.)
+
+\paragraph{History.} Every scan of a block is simulated from the start of the block at \SI{0}{\volt}, so the depletion left by earlier scans is included; only the last scan is compared with the data.
+
+\section{Fitting}
+
+\paragraph{Parameters} (seven, fitted jointly to all fitted scan rates of one piece):
+$A_\text{ea}$, $R_u$, $C$ (log-scaled), $E^{0\prime}$, $G$, $E_l$, $k^0$ (log-scaled).
+Fixed: $D = \SI{8.4e-6}{\centi\meter\squared\per\second}$, $c^{*} = 5\,\mathrm{mM}$, $T = \SI{295}{\kelvin}$, $\alpha = 0.5$, $n = 1$.
+
+\paragraph{Objective.} For each scan rate the residual $i_\text{sim} - i_\text{meas}$ is divided by the peak-to-peak current of that CV, so slow and fast scans weigh equally, and all rates are fitted together by nonlinear least squares (\texttt{scipy.optimize.least\_squares}) from a grid of nine starting points ($A_\text{ea} = 0.5, 1, 3 \times A_\text{geo}$; $R_u = 30, 300, 1000\ \Omega$).
+
+\paragraph{Which scan rates.} 5--\SI{100}{\milli\volt\per\second} (new runs: 5, 10, 50, 100; 12.05: 5, 10, 20, 50, 100). Slower scans are shown but not fitted: their diffusion layer grows to $\gtrsim\SI{0.5}{\milli\meter}$, where natural convection in the cell flattens it into a steady state that the semi-infinite model does not describe.
+
+\paragraph{Uncertainty (profile).} $A_\text{ea}$ is fixed on a grid from $0.37\times$ to $2.7\times$ the best value and the other six parameters are refitted at each point. The bar on the roughness factor is the range where the cost stays within 10\,\% of the best fit (panel c of the figure).
+This captures how well the data pin down $A_\text{ea}$ \emph{within} the model; it does not include the uncertainty in $D$.
+
+\paragraph{Sensitivity to $D$.} The wave height scales as $A_\text{ea}\sqrt{D}$, so the fitted area scales as $D^{-1/2}$. Literature values for RuHex span roughly $5.5$--$\SI{9.1e-6}{\centi\meter\squared\per\second}$, i.e.\ $A_\text{ea}$ (and RF) $\times 1.24$ to $\times 0.96$. Ratios between pieces (ALONG/PPy) do not depend on $D$.
+
+\section{What length scale does RF measure?}
+The diffusion layer thickness during one sweep is about $\delta \approx \sqrt{D t}$, $t = \Delta E_\text{window} / v$:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+$v$ (\si{\milli\volt\per\second}) & 100 & 10 & 1 \\
+$\delta$ (\si{\micro\meter}) & $\approx 60$ & $\approx 190$ & $\approx 600$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Surface features much \emph{smaller} than $\delta$ are averaged over (the diffusion field sees a flat envelope), features much \emph{larger} add area. The fitted RF is therefore the roughness on the tens-of-micrometre scale probed by the fitted rates, and the model-free ALONG/PPy current ratio falling from $\approx 4$ to $\approx 1$ as $v$ slows is the same effect.
+
+\section{Results}
+
+\begin{center}
+\begin{tabular}{llcccccc}
+\toprule
+run & piece & $A_\text{geo}$ (cm$^2$) & $A_\text{ea}$ (cm$^2$) & RF (10\,\% band) & $R_u$ ($\Omega$) & $k^0$ (cm/s) & rms / loop \\
+\midrule
+12.05 (reversible) & PPy   & 0.27  & 0.31 & 1.13 (1.00--1.28) & 1344 & $\infty$ & 1.8\,\% \\
+12.05 (reversible) & ALONG & 0.22  & 1.06 & 4.8 (4.2--6.2)    & 366  & $\infty$ & 2.3\,\% \\
+new (BV)           & PPy \#2   & 1.79  & 1.49 & 0.84 (sharp)      & 37   & 0.012    & 1.3\,\% \\
+new (BV)           & ALONG \#2 & 0.736 & 6.56 & 8.9 (6.9--13.0)   & 145  & $\to 0$  & 4.0\,\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{PPy films}: both come out at RF $\approx 1$ (0.84 and 1.13), i.e.\ geometrically flat on this length scale. The new film's CVs are reproduced almost exactly (Fig.~\ref{fig:check}).
+  \item \textbf{ALONG}: both pieces are clearly rougher than the film (RF 4.8 and 8.9). But the tissue CVs have no resolved peaks, and the fit pushes $k^0 \to 0$, i.e.\ it uses slow kinetics to flatten a wave it cannot otherwise describe; the shapes are systematically off (Fig.~\ref{fig:check}). Treat the ALONG RF as indicative (``about 5--10$\times$ the film'').
+\end{itemize}
+
+\section{Assumptions and known limits}
+\begin{enumerate}
+  \item \textbf{Planar, semi-infinite diffusion.} Valid for the film. A porous 3D construct is better described by a transmission-line (porous-electrode) model in which the resistance and the charge are distributed through the thickness; the single lumped $R_u$ used here is the main reason the tissue fits are imperfect.
+  \item \textbf{Linear background} $G(E - E_l)$: a crude stand-in for PPy's own redox, which is not linear in reality.
+  \item \textbf{PPy conductivity changes in the window.} Near \SI{-0.4}{\volt} PPy is partly reduced and becomes less conductive, which a constant $R_u$ cannot capture.
+  \item \textbf{Cationic probe.} Ru(NH$_3$)$_6^{3+}$ may be pre-concentrated by the negatively charged extracellular matrix, inflating the apparent tissue area. A neutral probe (ferrocenemethanol) would test this.
+  \item \textbf{Fixed $D$, $c^{*}$, $\alpha$, equal $D_O = D_R$}; and the geometric areas are hand-measured (both faces).
+\end{enumerate}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth]{roughness_ruhex_new.png}
+  \caption{New runs (PPy \#2, 12.15; ALONG \#2, 12.16). (a) CVs per geometric area, coloured by scan rate; dashed = fitted model (5--100 mV/s). (b) Roughness factor; bar = 10\,\% cost band. (c) Fit cost with $A_\text{ea}$ fixed, other parameters refitted (dotted line = 1.10).}
+  \vspace{1em}
+  \includegraphics[width=\linewidth]{roughness_ruhex_new_fit_check.png}
+  \caption{Fit check, one panel per fitted scan rate (solid = data, dashed = model; mA\,cm$^{-2}$ vs V). Top: PPy film, bottom: ALONG.}
+  \label{fig:check}
+\end{figure}
+
+\section*{References for the method}
+\begin{itemize}
+  \item A.~J.~Bard, L.~R.~Faulkner, \emph{Electrochemical Methods}, 2nd ed., Wiley (2001): Randles--\v{S}ev\v{c}\'{i}k, Butler--Volmer, convolution voltammetry.
+  \item K.~B.~Oldham, J.~Spanier, \emph{The Fractional Calculus}, Academic Press (1974); K.~B.~Oldham, \emph{Anal.\ Chem.} \textbf{44}, 196 (1972): semi-integral electroanalysis and the G1 algorithm.
+\end{itemize}
+(Check the exact citations before using them in the paper.)
+
+\end{document}

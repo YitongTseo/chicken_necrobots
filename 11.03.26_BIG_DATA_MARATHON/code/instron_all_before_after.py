@@ -19,6 +19,8 @@ for col, base, n in (("PPy film", "pure_ppy", 5), ("PPy ALONG", "along", 4), ("P
         if s in EXCLUDE_INSTRON: continue
         for st, row, suf in (("unactuated", "before", ""), ("unactuated_b", "before", "b"), ("actuated", "after", "")):
             if (s, st) in C: add(col, row, f"#{i}{suf}", PAL[4] if suf else PAL[i - 1], C[(s, st)]["pull"], T[(T["sample"] == s) & (T.state == st)].iloc[0])
+for i, s in enumerate(("against_1216a", "against_1216b")):          # 12.16 unpaired unactuated AGAINST strips (source piece unknown)
+    if (s, "unactuated") in C: add("PPy AGAINST", "before", s.replace("against_", ""), PAL[4 + i], C[(s, "unactuated")]["pull"], T[(T["sample"] == s) & (T.state == "unactuated")].iloc[0])
 for g, col, row in (("unactuated ALONG", "decell ALONG", "before"), ("actuated ALONG", "decell ALONG", "after"), ("unactuated AGAINST", "decell AGAINST", "before")):
     for i, r in enumerate(DT[DT.state == g].itertuples()): add(col, row, r.sample.replace("decell ", ""), PAL[i + 1], DC[(r.sample, g)], r)
 # 10.14 test #0 of PPy ALONG: curve from instron_along_electropol.py's reduction

@@ -22,7 +22,7 @@ plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "
     "xtick.major.size": 2.5, "ytick.major.size": 2.5, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.pad": 2, "ytick.major.pad": 2, "axes.labelpad": 2,
     "lines.linewidth": 0.8, "axes.grid": False, "axes.spines.top": True, "axes.spines.right": True, "axes.edgecolor": "black", "xtick.color": "black", "ytick.color": "black", "pdf.fonttype": 42, "svg.fonttype": "none", "savefig.dpi": 600})
 PIECES = {"PPy": dict(meas={1: 100, 2: 50, 3: 20, 4: 10, 5: 5, 6: 2, 7: 1, 8: 0.5}, Ageo=0.27, col=GCOL["PPy"], label="PPy film"),
-          "ALONG": dict(meas={11: 100, 12: 50, 13: 20, 14: 10, 15: 5, 16: 2, 17: 1, 18: 0.5}, Ageo=0.22, col=GCOL["ALONG"], label="ALONG tissue")}
+          "ALONG": dict(meas={11: 100, 12: 50, 13: 20, 14: 10, 15: 5, 16: 2, 17: 1, 18: 0.5}, Ageo=0.22, col=GCOL["ALONG"], label="ALONG")}
 D = 8.4e-6; BL = load_pot(str(DATA))
 def last(m, Ageo):
     b = [b for b in BL if b["meas"] == m][-1]; return b["x"], b["i_uA"] * 1e-3 / Ageo          # V, mA/cm2
@@ -41,12 +41,12 @@ for k, v in enumerate(SHOW):
     a = fig.add_axes([(0.45 + 1.38 * k) / W, 0.36 / H, 1.15 / W, 1.3 / H])
     for name, P in PIECES.items():
         m = [m for m, r in P["meas"].items() if r == v][0]; x, j = last(m, P["Ageo"]); a.plot(x, j, color=P["col"], label=P["label"])
-    a.axvspan(-0.38, -0.36, color="#ececec", lw=0, zorder=0); a.set_xlim(-0.42, 0.02); a.set_title(f"{v:g} mV s$^{{-1}}$", pad=2); a.set_xlabel("E (V vs Ag/AgCl)")
-    if k == 0: a.set_ylabel("j (mA cm$^{-2}$, geometric)"); a.legend(frameon=False, loc="lower right", handlelength=1.2)
+    a.axvspan(-0.38, -0.36, color="#ececec", lw=0, zorder=0); a.set_xlim(-0.42, 0.02); a.set_xticks([-0.4, -0.2, 0]); a.set_xticklabels(["−0.4", "−0.2", "0"]); a.set_title(f"{v:g} mV s$^{{-1}}$", pad=2); a.set_xlabel("E (V vs Ag/AgCl)")
+    if k == 0: a.set_ylabel("j (mA cm$^{-2}$)"); a.legend(frameon=False, loc="lower right", handlelength=1.2, fontsize=5.5, labelspacing=0.2)
 a = fig.add_axes([4.75 / W, 0.36 / H, 1.5 / W, 1.3 / H])
 a.plot(T.index, T.ratio_ALONG_over_PPy, "o-", color=GCOL["ALONG"], ms=3, mec="white", mew=0.4)
 a.axhline(1, color="0.6", lw=0.5, ls=":"); a.set_xscale("log"); a.tick_params(top=False); a.set_xticks([0.5, 1, 10, 100]); a.set_xticklabels(["0.5", "1", "10", "100"]); a.minorticks_off()
-a.set_ylim(0, 5.5); a.set_xlabel("Scan rate (mV s$^{-1}$)"); a.set_ylabel("j$_{ALONG}$ / j$_{PPy}$")
+a.set_ylim(0, 5.5); [fig.text(x_ / W, 1.98 / H, l_, fontsize=8, fontweight="bold") for x_, l_ in ((0.05, "a"), (4.3, "b"))]; a.set_xlabel("Scan rate (mV s$^{-1}$)"); a.set_ylabel("j$_{ALONG}$ / j$_{PPy}$")
 t = a.secondary_xaxis("top", functions=(lambda v: np.sqrt(D * 0.4 / (np.maximum(v, 1e-6) / 1000)) * 1e4, lambda L: D * 0.4 / (np.maximum(L, 1e-6) / 1e4) ** 2 * 1000))
 t.set_xticks([800, 400, 200, 100, 60]); t.set_xticklabels(["800", "400", "200", "100", "60"]); t.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); t.set_xlabel("Diffusion length (µm)", labelpad=2); t.tick_params(direction="in")
-for e in ("png", "pdf", "svg"): fig.savefig(OUT / f"roughness_model_free.{e}", bbox_inches="tight")
+for e in ("png", "pdf", "svg"): fig.savefig(OUT / f"roughness_model_free_pub.{e}", bbox_inches="tight")

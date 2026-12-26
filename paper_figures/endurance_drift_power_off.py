@@ -8,7 +8,8 @@ import numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
 OUT = Path(__file__).resolve().parent; RES = OUT.parent / "11.03.26_BIG_DATA_MARATHON/results"
-COL = {3: "#5146b8", 4: "#ea6a5c", 5: "#17a398"}; L0 = {3: 3.0, 4: 3.8, 5: 3.2}
+COL = {3: "#2a6fbb", 4: "#2a6fbb", 5: "#2a6fbb"}; LS = {3: "-", 4: (0, (4, 1.6)), 5: (0, (1, 1.2))};   # all ALONG blue, runs by line style (2026-12-16)
+L0 = {3: 3.0, 4: 3.8, 5: 3.2}
 src = (OUT / "endurance_1000cycles.py").read_text(); exec(src[src.index("plt.rcParams.update"):src.index("M = {")])    # same style
 R = {}
 for n in COL:
@@ -38,15 +39,15 @@ T = pd.DataFrame(rows); T.round(4).to_csv(OUT / "endurance_drift_power_off_stats
 fig = plt.figure(figsize=(6.2, 1.95)); W, H = fig.get_size_inches(); ax = [fig.add_axes([x / W, .32 / H, w / W, 1.38 / H]) for x, w in ((.42, 2.3), (3.18, 1.15), (4.8, 1.3))]
 a = ax[0]
 for n, r in R.items():
-    a.plot(r["tp"], r["yp"], color=COL[n], lw=.9, label=f"ALONG {n}"); a.plot(r["to"], r["yo"], color=COL[n], lw=.9)
+    a.plot(r["tp"], r["yp"], color=COL[n], ls=LS[n], lw=.9); a.plot(r["to"], r["yo"], color=COL[n], ls=LS[n], lw=.9)
 a.set_xlim(-11.5, 9.2); a.set_xticks([-10, -5, 0, 5]); a.set_xlabel("Time from power off (h)"); a.set_ylabel("Baseline strain (%)"); a.set_ylim(-.6, 1.4)
 a = ax[1]
-for n, r in R.items(): a.plot(r["to"], r["yo"] - r["yp"][-1], color=COL[n], lw=.9)
+for n, r in R.items(): a.plot(r["to"], r["yo"] - r["yp"][-1], color=COL[n], ls=LS[n], lw=.9)
 a.set_xlim(0, 9); a.set_xticks([0, 3, 6, 9]); a.set_xlabel("Time from power off (h)"); a.set_ylabel("Strain since power off (%)"); a.set_ylim(-.03, .5)
 a = ax[2]
 for n, r in R.items():
     for t, y in ((r["tp"], r["yp"]), (r["to"][r["to"] >= 1 / 6], r["yo"][r["to"] >= 1 / 6])):
-        c, v = rate(t, y); a.plot(c, v, color=COL[n], lw=.8)
+        c, v = rate(t, y); a.plot(c, v, color=COL[n], ls=LS[n], lw=.8)
 a.axhline(0, color=".6", lw=.5); a.set_xlim(-11.5, 9.2); a.set_xticks([-10, -5, 0, 5]); a.set_ylim(-.28, .22); a.set_xlabel("Time from power off (h)"); a.set_ylabel("Drift rate (% h$^{-1}$)")
 for a in (ax[0], ax[2]): a.axvline(0, color="k", lw=.8, ls=(0, (3, 2)), zorder=5)
 ax[0].text(-.35, -.55, "power on", ha="right", va="bottom", fontsize=6); ax[0].text(.35, -.55, "power off", ha="left", va="bottom", fontsize=6)

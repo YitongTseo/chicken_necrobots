@@ -5,7 +5,8 @@ Pull to failure (after the cycles, or the single ramp of a piece that broke firs
 Sources: marathon results/instron/outliers_removed/cyclic_table.csv and all_before_after.csv.  Pieces: as the cleaned figures (PPy film 3 excluded from all Instron;
 PPy-tissue ALONG 3 after excluded as an outlier from the CYCLIC figures), EXCEPT: every pulled piece (incl. first-ramp breaks such as ALONG 3 after) is in the pull columns; decell ALONG 222548 IS included (marked GOOD by Yitong; it was left out of the cyclic figures as not settled);
 PPy-tissue AGAINST 2 is excluded everywhere (Yitong: the only AGAINST that survived the cycles, not trusted) -> no cyclic values for PPy-tissue AGAINST.
-One n column = all pieces tested (broke in brackets); decell AGAINST row back with pull values only (Yitong 2026-12-03).  Mean +- SD; n = 1 shown as the single value.
+One n column = all pieces tested (broke in brackets); decell AGAINST row back with pull values only (Yitong 2026-12-03).
+2026-12-16: PPy-tissue AGAINST before gains two unpaired 12.16 unactuated strips (1216a 0.25 mm, 1216b 0.14 mm; both broke on the first ramp) -> n 1 -> 3.  Mean +- SD; n = 1 shown as the single value.
 Run: /opt/miniconda3/bin/python paper_figures/cyclic_table.py   (renders cyclic_table.pdf, cropped)"""
 from pathlib import Path
 import subprocess, numpy as np, pandas as pd, pymupdf
@@ -62,6 +63,8 @@ tex = r"""\begin{table}[ht]
 IT = pd.read_csv(SRC.parent / "instron_table.csv"); DT = pd.read_csv(SRC.parent / "decell_table.csv"); SID = {"PPy film": "pure_ppy", "PPy ALONG": "along", "PPy AGAINST": "against"}
 def src(cat, row, piece):
     if piece.startswith("#0"): return "10.15.26_march_4_final_experiments/10.14.26_electropol_sample1_unactuated_mechanical (4 x 3.2 x 0.196 mm)"
+    if piece.startswith("1216"):                       # 12.16 unpaired unactuated AGAINST strips (added 2026-12-16)
+        r = IT[(IT["sample"] == "against_" + piece) & (IT.state == "unactuated")].iloc[0]; return f"instron_readings/{r.file} ({r.L0_mm:g} x {r.W_mm:g} x {r.T_mm:g} mm)"
     if cat.startswith("decell"):
         r = DT[(DT["sample"] == piece) | (DT["sample"] == "decell " + piece)].iloc[0]
     else:

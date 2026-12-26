@@ -40,14 +40,23 @@ def panel(a, q, legend=True):
     shade(a, D[(PIECES[0], q)]); ys = []
     for s in PIECES:
         d = D[(s, q)]; a.plot(d["t"], d["y"], color=COL, lw=0.8, zorder=2); ys.append(d["y"])
-        for f in d["fits"]: a.plot(f["t"], f["y"], color="k", ls=(0, (3, 1.6)), lw=0.7, zorder=3)
-    ys = np.concatenate(ys); pad = 0.08 * np.ptp(ys); a.set_ylim(ys.min() - pad, ys.max() + 4.5 * pad)          # clip the fits' steep sqrt(t) onset to the data range
+    ys = np.concatenate(ys); pad = 0.08 * np.ptp(ys); a.set_ylim(ys.min() - pad, ys.max() + 5.5 * pad)
+    for s in PIECES:                                                          # fits clipped to the data range so the steep onset stays out of the voltage headroom
+        for f in D[(s, q)]["fits"]: a.plot(f["t"], np.where((f["y"] > ys.max() + pad) | (f["y"] < ys.min() - pad), np.nan, f["y"]), color="k", ls=(0, (3, 1.6)), lw=0.7, zorder=3)          # clip the fits' steep sqrt(t) onset to the data range
     a.set(xlim=(0, T_END), ylabel=UN_(q))
-    if legend:
-        a.plot([], [], color=COL, lw=0.8, label="measured (ALONG 2, 3, 4)"); a.plot([], [], color="k", ls=(0, (3, 1.6)), lw=0.7, label="slab fit, each −1 V hold")
-        a.legend(frameon=False, loc="upper right", handlelength=2.2, borderaxespad=0.2)
-    taus = "   ".join(f"{s.replace('along_', 'ALONG ')}: " + ", ".join(f"{f['tau']:.0f}" for f in D[(s, q)]["fits"]) for s in PIECES)
-    a.text(0.005, 0.98, f"τ (s) — {taus}", transform=a.transAxes, fontsize=5.3, va="top", color="0.25")
+    a.set_yticks([v for v in a.get_yticks() if ys.min() - pad <= v <= ys.max() + pad])   # no strain/stress ticks in the voltage headroom
+    vtrace(a, D[(PIECES[0], q)], label=legend)                              # 2026-12-16: red applied potential in the headroom; legend / τ text removed
+def vtrace(a, d, label=False, hi=0.94, lo=0.84):
+    """programmed +1 / -1 V as a red step line (axes-fraction y) in the headroom; no closing vertical at the right edge"""
+    xs, ys = [], []
+    for e, sg in zip(d["edges"], d["sign"]):
+        if e >= T_END: break
+        lv = hi if sg > 0 else lo; xs += [e, min(e + HOLD, T_END)]; ys += [lv, lv]
+    a.plot(xs, ys, color="#c0392b", lw=0.8, zorder=4, transform=a.get_xaxis_transform(), solid_joinstyle="miter")
+    if label:
+        for e, sg in zip(d["edges"][:2], d["sign"][:2]):
+            a.text(e + 0.08 * HOLD, (hi - 0.015) if sg > 0 else (lo - 0.015), "+1 V" if sg > 0 else "−1 V", color="#c0392b", fontsize=5.5,
+                   ha="left", va="top", transform=a.get_xaxis_transform())
 UN_ = lambda q: UNIT[q].replace(" (", "\n(")
 
 def estrip(a):
@@ -56,16 +65,16 @@ def estrip(a):
 
 tag = f"{HOLD:g}s"
 # combined: E + strain + stress
-fig = plt.figure(figsize=(4.2, 3.3)); W, H = fig.get_size_inches(); ax_ = lambda y, h: fig.add_axes([0.55 / W, y / H, 3.5 / W, h / H])
-aE = ax_(2.88, 0.3); aS = ax_(1.66, 1.18); aF = ax_(0.42, 1.18)
-estrip(aE); panel(aS, "strain"); panel(aF, "stress", legend=False)
+fig = plt.figure(figsize=(4.2, 2.95)); W, H = fig.get_size_inches(); ax_ = lambda y, h: fig.add_axes([0.55 / W, y / H, 3.5 / W, h / H])
+aS = ax_(1.66, 1.18); aF = ax_(0.42, 1.18)                                    # E strip replaced by the red trace inside each panel
+panel(aS, "strain"); panel(aF, "stress", legend=False)
 plt.setp(aS.get_xticklabels(), visible=False); aF.set_xlabel("Time in block (s)")
 for e in ("png", "pdf", "svg"): fig.savefig(OUT / f"sw_diffusion_fits_along_block_{tag}.{e}", bbox_inches="tight")
 plt.close(fig)
 # each quantity on its own
 for q in ("strain", "stress"):
-    fig = plt.figure(figsize=(4.2, 1.9)); W, H = fig.get_size_inches(); ax_ = lambda y, h: fig.add_axes([0.55 / W, y / H, 3.5 / W, h / H])
-    aE = ax_(1.48, 0.3); a = ax_(0.42, 1.03); estrip(aE); panel(a, q); a.set_xlabel("Time in block (s)")
+    fig = plt.figure(figsize=(4.2, 1.6)); W, H = fig.get_size_inches(); ax_ = lambda y, h: fig.add_axes([0.55 / W, y / H, 3.5 / W, h / H])
+    a = ax_(0.42, 1.03); panel(a, q); a.set_xlabel("Time in block (s)")
     for e in ("png", "pdf", "svg"): fig.savefig(OUT / f"sw_diffusion_fits_along_block_{tag}_{q}.{e}", bbox_inches="tight")
     plt.close(fig)
 for (s, q), d in D.items(): print(s, q, [(round(f["tau"], 1), f["ok"]) for f in d["fits"]])

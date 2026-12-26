@@ -133,3 +133,27 @@ for k, (_, r) in enumerate(FIT.iterrows()):
     a.bar(k, r.RF, width=0.6, color=GCOL[r.piece], alpha=0.85); a.errorbar(k, r.RF, yerr=[[r.RF - r.RF_lo], [r.RF_hi - r.RF]], color="0.2", elinewidth=0.6, capsize=1.5, capthick=0.6)
 a.axhline(1, color="0.5", lw=0.5, ls=":"); a.set_xticks([0, 1]); a.set_xticklabels(["PPy", "ALONG"]); a.set_xlim(-0.6, 1.6); a.set_ylabel("Roughness factor\n(fit, 5–100 mV s$^{-1}$)", linespacing=1.1); a.tick_params(axis="x", top=False)
 for e in ("png", "pdf", "svg"): fig.savefig(OUT / f"roughness_ruhex.{e}")
+
+# ---- publication version (Yitong 2026-12-16): CVs PPy | ALONG (shared y, rate colour bar) | roughness factor bar; no in-plot text (caption carries
+#      the fit line, the inferred slowest rate and the profile bar); panel letters a-c
+fig = plt.figure(figsize=(5.2, 2.0)); W, H = fig.get_size_inches()
+ax = [fig.add_axes([(0.5 + 1.42 * k) / W, 0.36 / H, 1.3 / W, 1.42 / H]) for k in range(2)]
+for a, (name, P) in zip(ax, PIECES.items()):
+    for m, r in sorted(P["meas"].items(), key=lambda kv: -kv[1]):
+        b = block(m, r); a.plot(b["Ef"], b["if_"] * 1e3 / P["Ageo"], color=col(r), lw=0.6, zorder=2)
+        if r in SIM[name]: E_, s_ = SIM[name][r]; a.plot(E_, s_ * 1e3 / P["Ageo"], color="0.1", lw=0.45, dashes=(2.5, 1.5), zorder=3)
+    a.set_xlim(-0.42, 0.02); a.set_xticks([-0.4, -0.2, 0]); a.set_xticklabels(["−0.4", "−0.2", "0"]); a.set_xlabel("E (V vs Ag/AgCl)")
+    a.set_title({"PPy": "PPy film", "ALONG": "ALONG"}[name], pad=3, color=GCOL[name])
+ax[0].set_ylabel("j (mA cm$^{-2}$)"); yl = (min(a.get_ylim()[0] for a in ax), max(a.get_ylim()[1] for a in ax)); [a.set_ylim(*yl) for a in ax]
+plt.setp(ax[1].get_yticklabels(), visible=False)
+ca = fig.add_axes([3.27 / W, 0.5 / H, 0.05 / W, 1.15 / H])
+cb = fig.colorbar(plt.cm.ScalarMappable(cmap=matplotlib.colors.ListedColormap([col(r) for r in RATES])), cax=ca, ticks=(np.arange(len(RATES)) + 0.5) / len(RATES))
+cb.ax.set_yticklabels([f"{r:g}" + ("$^{\\dagger}$" if r in (0.1, 0.25) else "") for r in RATES], fontsize=5); cb.ax.set_title("mV s$^{-1}$", fontsize=5, pad=3, loc="left")
+cb.outline.set_linewidth(0.4); cb.ax.tick_params(size=0, pad=1.5)
+a = fig.add_axes([4.25 / W, 0.36 / H, 0.75 / W, 1.42 / H])
+for k, (_, r) in enumerate(FIT.iterrows()):
+    a.bar(k, r.RF, width=0.62, color=GCOL[r.piece]); a.errorbar(k, r.RF, yerr=[[r.RF - r.RF_lo], [r.RF_hi - r.RF]], color="0.15", elinewidth=0.6, capsize=1.8, capthick=0.6)
+a.axhline(1, color="0.5", lw=0.5, ls=":", zorder=0); a.set_xticks([0, 1]); a.set_xticklabels(["PPy", "ALONG"]); a.set_xlim(-0.6, 1.6); a.set_ylim(0, 6.6)
+a.set_ylabel("Roughness factor (A$_{ea}$ / A$_{geo}$)"); a.tick_params(axis="x", top=False, length=0)
+for x_, l_ in ((0.05, "a"), (4.0, "b")): fig.text(x_ / W, 1.93 / H, l_, fontsize=8, fontweight="bold")
+for e in ("png", "pdf", "svg"): fig.savefig(OUT / f"roughness_ruhex_pub.{e}", bbox_inches="tight")

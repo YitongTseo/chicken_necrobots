@@ -55,9 +55,15 @@ TESTS = {  # (sample, state): file stem, L0, W, T  (mm)
     # ---- round 4 (copied 2026-12-10), dimensions from the file names. No unactuated strip of either piece was pulled.
     ("pure_ppy_5", "actuated"): ("20211203_193958_actuated_PUREPPY_4.4mmwide_3mmlong_0.0485mmthick", 3.0, 4.4, 0.0485),
     ("against_4", "actuated"): ("20211204_211024_actuated_AGaINST_3.8mmwide_3mmlng_0.065mmthick", 3.0, 3.8, 0.065),          # single ramp, broke before any cycle; thickness = the piece's 0.065 mm
+    # ---- 12.16 (copied 2026-12-16 from USB LAST_INSTRON/): two unactuated AGAINST strips, dims from the file names. Source piece not in the
+    #      file names -> own labels (12.16a / 12.16b), unpaired. Both broke on the first loading ramp (no cycles).
+    ("against_1216a", "unactuated"): ("20211216_175320_AGAINST_UNACTUATED_4mmwide-3mmlong-0.25mmthick", 3.0, 4.0, 0.25),
+    ("against_1216b", "unactuated"): ("20211216_175826_AGAINST_unactuated_3.2mmwide_3mmlong_0.14mmthick", 3.0, 3.2, 0.14),
     # NOT registered (2026-12-10, pending Yitong): 20211204_210643_actuated_AGAINST_3.4mmwide_3mmlong_0.184mmthickness (2nd 12.04 AGAINST strip, 0.184 mm vs the piece's 0.065 mm);
     #   20211201_174824_unactuated_ALONG_2.5mmwide_3mmlong_notagreatsample (no thickness, "not a great sample", 6 cycles); 20211204_210103 / _210403 (unnamed, 3-4 cycles, ~0.05 mm extension).
 }
+for s_, t_ in (("against_1216a", "0.25 mm"), ("against_1216b", "0.14 mm")):      # unpaired 12.16 strips: labels for this script only (not lever samples)
+    SAMPLES.setdefault(s_, dict(label=f"AGAINST 12.16 unactuated strip ({t_})", short=f"AGAINST 12.16{s_[-1]}", base="against"))
 STATES = (("unactuated", "-", "o", ""), ("unactuated_b", ":", "^", ".."), ("actuated", "--", "s", "//"))
 PANELS = [s_ for s_ in ORDER + ORDER2 + ORDER4 if any(k[0] == s_ for k in TESTS) and s_ not in EXCLUDE_INSTRON]
 

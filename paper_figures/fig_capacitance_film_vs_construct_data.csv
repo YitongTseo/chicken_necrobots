@@ -1,0 +1,15 @@
+group,piece,n3,T_um,A_cm2,C_mF,C_per_A,C_per_V
+PPy,pure_ppy,False,21,0.2028,69.68,343.6,163.6
+PPy,pure_ppy_2,True,23.5,0.1344,45.32,337.2,143.5
+PPy,pure_ppy_3,False,57.5,0.2552,47.64,186.7,32.46
+PPy,pure_ppy_4,True,31,0.243,71.26,293.2,94.59
+PPy,pure_ppy_5,True,48.5,0.168,76.89,457.7,94.37
+PPy,pure_ppy_6,False,40,0.168,51.09,304.1,76.03
+ALONG,along,False,84.5,0.1176,124,1054,124.7
+ALONG,along_2,True,130,0.09975,75.53,757.2,58.24
+ALONG,along_3,True,97,0.084,131.3,1563,161.2
+ALONG,along_4,True,93.5,0.114,81.04,710.9,76.03
+AGAINST,against,False,110,0.152,103.5,681,61.91
+AGAINST,against_2,True,155,0.2329,66.54,285.7,18.43
+AGAINST,against_3,True,143,0.306,111.1,363.2,25.4
+AGAINST,against_4,True,65,0.1375,110.8,805.9,124

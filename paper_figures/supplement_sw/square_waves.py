@@ -166,6 +166,18 @@ def holds_shade(a, q, h):
     d0 = next(D[(s_, q, h)] for s_ in NAME if (s_, q, h) in D)
     for e, sg in zip(d0["edges"], d0["sign"]):
         if sg < 0: a.axvspan(e, e + h, color="#ececec", lw=0, zorder=0)
+def volt_trace(a, q, h, label=False, hi=0.84, lo=0.66, xmax=None):
+    """Applied potential (programmed +1 / -1 V) as a red step line in the axes headroom (y in axes fraction), behind any inset; no closing vertical."""
+    d0 = next(D[(s_, q, h)] for s_ in NAME if (s_, q, h) in D); xs, ys = [], []
+    for e, sg in zip(d0["edges"], d0["sign"]):
+        if xmax is not None and e >= xmax: break
+        lv = hi if sg > 0 else lo; xs += [e, min(e + h, xmax) if xmax is not None else e + h]; ys += [lv, lv]
+    a.plot(xs, ys, color="#c0392b", lw=0.7, zorder=1, transform=a.get_xaxis_transform(), solid_joinstyle="miter")
+    if label:
+        e0 = d0["edges"][0]; sg0 = d0["sign"][0]
+        for k, (e, sg) in enumerate(zip(d0["edges"][:2], d0["sign"][:2])):
+            a.text(e + 0.15 * h, (hi + 0.025) if sg > 0 else (lo - 0.025), "+1 V" if sg > 0 else "−1 V", color="#c0392b", fontsize=5, ha="left",
+                   va="bottom" if sg > 0 else "top", transform=a.get_xaxis_transform())
 TISSUE = ["ALONG", "AGAINST", "Decell"]
 for q in ("strain", "stress"):
     # split: two columns
@@ -187,6 +199,7 @@ for q in ("strain", "stress"):
         a = fig.add_axes([0.62 / W, (0.42 + 1.17 * (nR - 1 - r_)) / H, 2.45 / W, 0.95 / H]); holds_shade(a, q, h); draw_groups(a, TISSUE, q, h, grid)
         draw_groups(a, ["PPy"], q, h, grid[:1])                                        # legend entry only (PPy lives in the inset)
         lo, hi = a.get_ylim(); a.set_ylim(lo, lo + (hi - lo) / 0.50)           # tissue in the lower half, top right free for the inset
+        volt_trace(a, q, h, label=(r_ == 0), xmax=0.475 * tmax)   # stops at the inset's left edge                                    # red applied-potential line in the headroom, behind the inset (Yitong 2026-12-16)
         ins = a.inset_axes([0.485, 0.56, 0.495, 0.40]); holds_shade(ins, q, h); draw_groups(ins, ["PPy"] + TISSUE, q, h, grid, lw=0.6, label=False)
         ins.set_xlim(0, tmax); ins.set_xticks([0, tmax / 2, tmax]); ins.set_xticklabels(["0", f"{tmax / 2:g}", f"{tmax:g}"])
         ins.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(nbins=2)); ins.tick_params(labelsize=4.5, length=1.5, pad=1, top=False, right=False)

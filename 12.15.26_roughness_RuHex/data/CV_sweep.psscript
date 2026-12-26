@@ -1,0 +1,24 @@
+format_version=2.3
+OUTPUT=..\PSData\scriptoutput.txt
+OUTPUT_CHK=False
+COMMENTS=
+cmdMeasure False%poleroughness_CV_conditioning50mvpersec.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock
+cmdMeasure False%poleroughness_CV_100mvpersec.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock
+cmdMeasure False%poleroughness_CV_50mvpersec.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock
+cmdMeasure False%poleroughness_CV_10mvpersec.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock
+cmdMeasure False%poleroughness_CV_5mvpersec.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock
+cmdMeasure False%poleroughness_CV_2mvpersec.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock
+cmdMeasure False%poleroughness_CV_1mvpersec.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock
+cmdMeasure False%poleroughness_CV_0.05mvpersec.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock
+cmdMeasure False%poleroughness_CV_0.025mvpersec.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock
+cmdMeasure False%poleroughness_CV_10mvpersec.psmethod%poleFalse%poleFalse%pole%pole%poleFalse%poleFalse%pole%pole%poleFalse%pole1
+EndOfSubBlock

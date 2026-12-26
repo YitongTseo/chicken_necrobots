@@ -16,7 +16,8 @@ OUT = Path(__file__).resolve().parent; ROOT = OUT.parents[1] / "11.03.26_BIG_DAT
 sys.path.insert(0, str(ROOT / "code"))
 from samples import SAMPLES
 from marathon_pipeline import slab
-GROUPS = {"ALONG": ["along_2", "along_3", "along_4"], "AGAINST": ["against_2", "against_3"], "PPy": ["pure_ppy_2", "pure_ppy_4"]}
+sys.path.insert(0, str(OUT.parent)); import piece_set                     # n = 3 per group (2026-12-16): ALONG 2-4, AGAINST 2-4, PPy strain 2/4/5, stress 4/5/6
+GROUPS = {g: v for g, v in piece_set.GROUPS.items() if g != "Decell"}
 GCOL = {"ALONG": "#2a6fbb", "AGAINST": "#d9622b", "PPy": "#3b3b3b", "Decell": "#16a07a"}
 HOLDS = [5, 10, 20, 50, 100, 200, 1500]; TAU_HOLDS = [50, 100, 200]
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"], "font.size": 7, "axes.labelsize": 7, "axes.titlesize": 7,
@@ -30,7 +31,7 @@ for g, ss in GROUPS.items():
     for s in ss:
         for mode, q in (("LENGTH", "strain"), ("FORCE", "stress")):
             p = SRC / s / f"{mode}_res.pkl"
-            if not p.exists(): continue
+            if not p.exists() or not piece_set.uses(s, mode): continue
             r = pickle.load(open(p, "rb"))
             if not len(r["steps"]): continue                                     # PPy 2 FORCE: aborted run
             for (k, n), f in r["fits"].items():
@@ -54,8 +55,6 @@ def collapse(a, q, legend=True, xlabel=True):
             m = w.x <= 4; a.plot(w.x[m], w.y[m], color=GCOL[g], lw=0.4, alpha=0.35, zorder=2)
     sg = np.sign(np.median([w.y[-1] for w in c.itertuples()]))                # -1 for strain (contracts at -1 V), +1 for stress
     xx = np.linspace(0, 4, 300); a.plot(xx, sg * slab(xx, 1 / np.pi ** 2), color="k", lw=1.0, ls="--", zorder=3, label="Slab model")
-    a.plot(xx, sg * (1 - np.exp(-xx)), color="0.55", lw=0.8, ls=":", zorder=3, label="Single exponential")
-    for g in GROUPS: a.plot([], [], color=GCOL[g], lw=1, label=f"{g} (n = {(c.group == g).sum()})")
     a.set(xlim=(0, 4), ylim=(-0.25, 1.35) if sg > 0 else (-1.35, 0.25))
     if xlabel: a.set_xlabel("t / τ")
     if legend: a.legend(frameon=False, loc="lower right" if sg > 0 else "upper right", handlelength=1.6, labelspacing=0.15, borderaxespad=0.2)
@@ -75,7 +74,7 @@ for q in ("strain", "stress", "combined"):
         sg = collapse(ax[0], q); ax[0].set_ylabel(f"Normalised {q} change\n(y − d0 − s·t) / |A|")
     # b: tau vs hold
     a = ax[1]; ph = per_hold[per_hold.quantity == q]; hx = np.array([20, 1500])
-    a.plot(hx, hx, color="0.7", lw=0.6, ls="--"); a.text(24, 40, "τ = hold", fontsize=5.5, color="0.5", rotation=33)
+    a.plot(hx, hx, color="0.7", lw=0.6, ls="--"); pass   # τ = hold line kept, unlabelled (caption)
     for j, g in enumerate(GROUPS):
         pv = ph[ph.group == g].pivot(index="hold_s", columns="piece", values="tau_s"); pv = pv[pv.index >= 20]
         if pv.empty: continue
@@ -83,18 +82,18 @@ for q in ("strain", "stress", "combined"):
         a.errorbar(xs, mu, yerr=sd.fillna(0), color=GCOL[g], marker="o", ms=2.6, lw=0.8, capsize=1.2, elinewidth=0.6, label=g)
     a.set(xscale="log", yscale="log", xlim=(14, 2200), ylim=(3, 1200), xlabel="Hold time (s)", ylabel="Fitted τ (s)")
     a.xaxis.set_major_formatter(mt.FuncFormatter(lambda v, _: f"{v:g}")); a.yaxis.set_major_formatter(mt.FuncFormatter(lambda v, _: f"{v:g}"))
-    a.legend(frameon=False, loc="upper left", handlelength=1.4, labelspacing=0.15, borderaxespad=0.2)
-    if q == "combined": a.text(0.97, 0.04, "strain + stress pooled", transform=a.transAxes, ha="right", fontsize=5.5, color="0.35")
+
     # c: tau vs thickness
     a = ax[2]; pp = per_piece[per_piece.quantity == q]; th = np.array([0.015, 0.3])
-    a.set(xscale="log", yscale="log", xlim=(0.015, 0.3), ylim=(1, 2000))
-    for D, xl in ((1e-8, 0.05), (1e-7, 0.12), (1e-6, 0.27)):
+    a.set(xscale="log", yscale="log", xlim=(0.015, 0.3), ylim=(8, 100))      # zoomed (Yitong 2026-12-16; was 1-2000)
+    for D, xl in ((1e-8, 0.025), (1e-7, 0.078), (1e-6, 0.245)):
         a.plot(th, (th / 10) ** 2 / (np.pi ** 2 * D), color="0.78", lw=0.6, zorder=0)
         y0 = (xl / 10) ** 2 / (np.pi ** 2 * D); p0, p1 = a.transData.transform([(xl, y0), (xl * 1.5, y0 * 2.25)]); ang = np.degrees(np.arctan2(p1[1] - p0[1], p1[0] - p0[0]))
         a.text(xl, y0 * 1.35, f"D = 10$^{{{int(np.log10(D))}}}$ cm²/s", fontsize=5, color="0.5", rotation=ang, rotation_mode="anchor", ha="right", va="bottom")
     for g in GROUPS:
         w = pp[pp.group == g]; a.plot(w.T_mm, w.tau_s, "o", color=GCOL[g], ms=3.4, mec="white", mew=0.3, label=g)
     a.xaxis.set_major_locator(mt.FixedLocator([0.02, 0.05, 0.1, 0.2])); a.xaxis.set_minor_locator(mt.LogLocator(subs=np.arange(2, 10)))
+    a.yaxis.set_major_locator(mt.FixedLocator([10, 20, 50, 100])); a.yaxis.set_minor_locator(mt.LogLocator(subs=np.arange(2, 10)))
     a.set(xlabel="Piece thickness (mm)", ylabel="τ, 50–200 s holds (s)")
     a.xaxis.set_major_formatter(mt.FuncFormatter(lambda v, _: f"{v:g}")); a.yaxis.set_major_formatter(mt.FuncFormatter(lambda v, _: f"{v:g}"))
     for e in ("png", "pdf", "svg"): fig.savefig(OUT / f"sw_diffusion_fits_{q}.{e}", bbox_inches="tight")

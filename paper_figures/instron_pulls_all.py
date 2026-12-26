@@ -2,7 +2,7 @@
 unactuated raw decell ALONG / AGAINST (no actuated AGAINST decell was tested; every actuated decell is ALONG and is not drawn here).
 Group colours as in every paper figure (ALONG #2a6fbb, AGAINST #d9622b, Decell #16a07a); every piece in its group colour, NO per-piece labels or legends
 (rule from Yitong).  Solid = completed the 20 cycles to 300 mN first; dashed = broke before (drawn as 0.5 % strain-bin means).
-Pieces (2026-12-10): the mechanics piece set (mechanics_pieces.csv): ALONG before #0 (10.14) #1 #4, after #1 #2 #4; AGAINST before #1, after #1 #3 #4 (all first-ramp breaks, AGAINST 4 = 12.04);
+Pieces (2026-12-10): the mechanics piece set (mechanics_pieces.csv): ALONG before #0 (10.14) #1 #4, after #1 #2 #4; AGAINST before #1 + 12.16a/b (unpaired, 2026-12-16), after #1 #3 #4 (all first-ramp breaks, AGAINST 4 = 12.04);
 decell ALONG = the three strips marked GOOD; decell AGAINST = 195103, 195944 (first ramp), 200323 (broke on its 4th load: final ramp drawn).
 Reduction (marathon code/instron_analysis.py, instron_decell.py): stress = load / (W T), load zeroed at the pull start; strain = crosshead extension / taut length,
 counted from 2 % of the maximum stress; each curve ends once the stress stays below 20 % of its maximum.
@@ -26,6 +26,8 @@ def tissue(base, n, st):
     for i in range(1, n + 1):
         s = base if i == 1 else f"{base}_{i}"
         if (s, st) in C and s not in DROP: out.append((C[(s, st)]["pull"], int(T.loc[(s, st)].n_cycles)))
+    if (base, st) == ("against", "unactuated"):          # 2026-12-16: two unpaired 12.16 unactuated AGAINST strips (first-ramp breaks)
+        out += [(C[(s, st)]["pull"], int(T.loc[(s, st)].n_cycles)) for s in ("against_1216a", "against_1216b") if (s, st) in C]
     return out
 dec = lambda st: [(DC[(s, st_)], int(DT.loc[(s, st_)].n_cycles)) for (s, st_) in DT.index if st_ == st]
 PANELS = [("Decell", "ALONG", "Decell ALONG", dec("unactuated ALONG")), ("ALONG", "ALONG", "ALONG, before actuation", tissue("along", 4, "unactuated")), ("ALONG", "ALONG", "ALONG, after actuation", tissue("along", 4, "actuated")),

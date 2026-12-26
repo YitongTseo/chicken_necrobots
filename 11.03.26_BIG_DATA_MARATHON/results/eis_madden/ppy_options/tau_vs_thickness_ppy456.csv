@@ -1,0 +1,11 @@
+piece,T_um,tau_lo_s,tau_hi_s
+pure_ppy_4,31,7.18,9.87
+pure_ppy_5,48.5,7.18,13.6
+pure_ppy_6,40,7.18,9.87
+along_2,130,5.23,13.6
+along_3,97,91.2,inf
+along_4,93.5,172,inf
+against_2,155,13.6,13.6
+against_3,143,18.6,48.3
+against_3,143,125,inf
+against_4,65,91.2,inf

@@ -271,3 +271,103 @@ These are THE strips for the mechanical (Instron) analysis. Machine-readable lis
 ## j vs sqrt(v) (roughness_sqrt_v.py, 2026-12-10)
 - |j| at -0.37 V vs sqrt(v), PPy and ALONG separately, straight-line fits (all 8 measured rates). Slopes: PPy 0.030-0.031, ALONG 0.232-0.242 mA cm-2 per sqrt(mV/s); flat-electrode Randles-Sevcik 0.123.
 - NOT linear: ALONG bends over at fast rates (iR throttling), both have large intercepts (background), PPy slope is 1/4 of a flat electrode (impossible for a real area -> current not diffusion-limited). Slope-based RF (0.24 / 1.9-2.0, ratio ~8) is therefore not trustworthy; the fitted model (roughness_ruhex.py) exists because of this.
+
+## EIS diffusion element (2026-12-16) — eis_diffusion_wire.py
+Z_d = R_D coth(√(jωτ))/√(jωτ) is a finite transmission line: R_D = total ionic resistance through the film, C_D = τ/R_D = total chemical capacitance.
+Panels: σ_W = R_D/√τ (box; tight for every piece, ~40–65 Ω s^-1/2, film ≈ tissue), R_D and C_D (dot = best fit, bar = τ within 5 % of best rms, arrow = open-ended).
+ALONG 3/4 and AGAINST 3/4 never reach the capacitive plateau above 10 mHz, so their R_D and C_D are lower bounds only; only σ_W is comparable across all.
+PPy film C_D (48–68 mF) matches CV 5 mV/s capacitance (~65 mF) and does NOT scale with film volume (159→59 F/cm³ for 21→48.5 µm) — capacitance isn't bulk-limited. Decell omitted (Z_d unresolved, bounds hit). PPy set = 1/4/5 as in tau_vs_thickness.
+
+## All EIS parameters incl. decell + area normalisation (2026-12-16) — eis_all_params.py
+eis_all_params.*: top row raw (Rs with bare-Pt band, Rct, model-free C at 10 mHz, C_D, R_D, τ_D, σ_W); bottom row per wetted area A = L0 × W (one face; L0 IS the wetted length, Yitong 2026-12-16).
+PPy 1/4/5, ALONG 2-4, AGAINST 2-4, decell 2-4. Decell diffusion element = n.r. (fit bounds).
+Raw spectra of film and PPy-on-tissue agree within ~2x at all frequencies (|Z| 140-580 Ω); decell is 20-30x higher → the fits match because the spectra match.
+Rs of PPy pieces ≈ bare-Pt cell (151-181 Ω) → Rs is the cell. Per area: Rct·A film 15-19 ≈ ALONG 12-26, AGAINST 16-43 Ω cm²; C10/A film 290-460, ALONG 710-1560, AGAINST 290-810 mF/cm².
+eis_film_capacitance_scaling.*: all 6 films. C10 flat (45-77 mF) over 21-58 µm; C/A ≈ const (median ~320 mF/cm²); C/V ∝ 1/T (164 → 33 F/cm³). Dashed = constant-areal-C model.
+eis_capacitance_scaling_all.*: same three panels for every construct with a before spectrum (PPy 1-6, ALONG 1-4, AGAINST 1-4, decell 1-4); tissue T = whole tissue thickness.
+Group medians C/A: PPy 321, ALONG 906, AGAINST 522, decell 71 mF/cm²; C/V: PPy 95, ALONG 100, AGAINST 44, decell 13 F/cm³.
+
+## Composite: film vs construct capacitance (2026-12-16) — fig_capacitance_film_vs_construct.py
+a C(f) = -1/(2πf Z'') group median + range (n=3: PPy 2/4/5, ALONG 2-4, AGAINST 2-4, decell 2-4); b C at 10 mHz box (same n=3);
+c C/area, d C/volume vs thickness (all 18 pieces with a before spectrum), dashed = films' constant areal C. No fitted diffusion parameters (lower bounds left out on purpose).
+C(10 mHz)/C(0.1 Hz) median: PPy 1.7, ALONG 2.5, AGAINST 2.0, decell 8 (decell's is a different, non-PPy process).
+Caution for the text: the data say the FILM is surface/areal-limited; ALONG is NOT (C/V ≈ thin film over ~100 µm). EIS cannot show PPy penetration depth in the tissue.
+Revised same day: decell dropped from all panels; a = grouped boxes of C at 1 Hz / 0.1 Hz / 10 mHz (3-point median, kills the ALONG 2 0.1 Hz spike); b = C(10 mHz)/C(0.1 Hz)
+(PPy 1.64-1.85, ALONG 1.81-3.33, AGAINST 1.69-2.32; overlapping at n=3 — a tendency, not a clean separation). Groups identical at 1 and 0.1 Hz; they part only at 10 mHz.
+Revised again: a = 10 frequencies, 10 Hz → 10 mHz (3 per decade); c, d now only the n = 3 actuation pieces (PPy 2/4/5, ALONG 2-4, AGAINST 2-4); dashed = median C/A of those 3 films (~337 mF/cm²).
+Revised again: a = dots per piece at 10 frequencies + group-mean line (no boxes); ratio panel removed; old c/d are now b/c.
+CAUTION (2026-12-16): for the constructs C(10 mHz) does not scale with wetted area (r = -0.09, A 0.08-0.31 cm², C 65-131 mF), so C/A and C/V mostly track 1/A.
+The two AGAINST points on the film line (against_2, against_3) are the two largest pieces (0.23, 0.31 cm²); ALONG are the three smallest (0.08-0.11 cm²). against_2 L disagrees 45 % between measurements.
+
+## Capacitance vs frequency, raw vs per area (2026-12-16) — fig_capacitance_freq_area.py
+Means at 10 mHz: raw PPy 63 / ALONG 92 / AGAINST 91 mF; per area PPy 353 / ALONG 964 / AGAINST 457 mF/cm². Per area, AGAINST 2/3 sit on the film, AGAINST 4 with ALONG;
+ALONG's lead = smallest pieces (0.08-0.11 cm²) + ALONG 3. Groups overlap at ≥1 Hz either way.
+
+## EIS parameter summary (2026-12-16) — eis_params_summary.py
+a Rs before, b Rs after (both Z' at 50 kHz, model-free, dashed = mean of the two Pt controls 172 / 165 Ω), c Rct (fit, before), d σ_W = R_D/√τ_D (fit, before).
+Main axes linear, PPy/ALONG/AGAINST only; top-right log inset adds decell (a-c). decell Z_d unresolved. PPy 1/4/5 in all panels (switched 2026-12-16). No decell labels in insets; d has a green text inset "No resolved Warburg element for decell".
+
+## EIS summary panel e + pooled per-area capacitance (2026-12-16)
+eis_params_summary e = C at 10 mHz (model-free), all four types on one linear axis (PPy 71, ALONG 78, AGAINST 104, decell 6 mF medians). σ_W title shortened (= R_D/√τ_D in caption).
+fig_capacitance_area_pooled.py: C/A vs frequency, all 6 films vs ALONG 1-4 + AGAINST 1-4 pooled (n = 8); construct mean line striped blue/orange.
+Mann-Whitney film vs construct per frequency, uncorrected: p > 0.1 down to 0.1 Hz; 0.046 Hz p = 0.008, 0.022 Hz 0.059, 0.01 Hz 0.029. Ratio construct/film 1.1 at ≥1 Hz → 2.3 at 10 mHz.
+Areas pending Yitong's re-measurement.
+Revised (2026-12-16): pooled figure now n = 6 vs n = 6 (PPy 1-6 vs ALONG 2-4 + AGAINST 2-4), every measured frequency 10 Hz → 10 mHz with 5-point running median,
+mean line + ±1 SD band (film grey fill, constructs blue/orange cross-hatch). No significance marks (Yitong); Mann-Whitney p per frequency in _stats.csv only.
+eis_params_summary: capacitance panel e removed again (Yitong 2026-12-16) → back to a-d; σ_W title restored to "σ_W = R_D/√τ_D".
+
+## Capacitance vs frequency, groups separate, raw + per area (2026-12-16) — fig_capacitance_freq_groups.py
+PPy 1-6 vs ALONG 2-4 vs AGAINST 2-4 (sets fixed in advance; declined to pick the "most similar" pieces from these curves — outcome-based selection). Mean ± 1 SD.
+10 mHz raw: film 57 ± 15, ALONG 89 ± 25, AGAINST 88 ± 23 mF (ALONG vs film p = 0.024; AGAINST 0.17). Per area: film 303 ± 85, ALONG 934 ± 406, AGAINST 444 ± 255 mF/cm²
+(ALONG p = 0.024 from 0.1 Hz down; AGAINST p ≥ 0.55). Raw: ALONG ≈ AGAINST; per area they separate only because the AGAINST pieces are 2-3x larger.
+CHOSEN (2026-12-16): fig_capacitance_freq_raw.* = raw panel only, no legend text, top-left log-log inset adding decell 2-4 (mean ± SD; 5.8 ± 2.8 mF at 10 mHz, still rising ~1 decade per decade).
+
+## Endurance (1000-cycle) recolour (2026-12-16) — endurance_1000cycles.py, endurance_drift_power_off.py
+All three runs in ALONG blue #2a6fbb (Yitong asked for "orange since they are all ALONG"; ALONG is blue in the palette, flagged). Runs by line style:
+ALONG 3 solid, ALONG 4 dashed, ALONG 5 dotted; box-plot dots by marker (3 ●, 4 ■, 5 ▲). Caption must give the key (no legends).
+Whole-run panel: y fixed to −2…+2 % with dotted 0 line; traces shown as 1-min medians (was raw lw 0.25) so dash patterns read. Backups of the old scripts in the session scratchpad only.
+Waveform figure: red applied-potential trace drawn INSIDE each panel in the headroom (y 0.089/0.103, ylim to 0.115, no closing vertical at the right edge; superseded the strip above) (programmed +0.7 V first 20 s / −0.7 V last 20 s of each 40 s cycle, same timing as the white/grey shading), "+0.7 V / −0.7 V" ticks on the first panel only; titles moved above the strip. Colour ALONG confirmed blue by Yitong.
+Square-wave supplement (supplement_sw/square_waves.py → sw_block_mean_{strain,stress}_inset_ppy): red applied-potential trace (programmed ±1 V, from each block's own edges/signs)
+in the headroom of every row (axes-fraction y 0.84 / 0.66), stopped at the inset's left edge (0.475 × block length); "+1 V / −1 V" red labels on the 5 s row only. Backup of the old script in the session scratchpad.
+eis_params_summary b (Rs after): y axis tightened to 0–2800 Ω (was ~0–5300 to clear the inset); the PPy whisker (2551) sits left of the inset, so nothing overlaps (2026-12-16).
+
+## SI: R_D and C_D separately (2026-12-16) — eis_rd_cd_si.py
+Two log panels, PPy 1/4/5, ALONG 2-4, AGAINST 2-4; dot = best fit, bar = τ within 5 % of best rms, arrow = open-ended (lower bound). Decell text box.
+Relation for the caption: σ_W = R_D/√τ_D = √(R_D/C_D); Z_d → σ_W/√(jω) for ωτ ≫ 1 (45° line: only σ_W seen), Z_d → R_D/3 + 1/(jωC_D) for ωτ ≪ 1 (plateau needed to split R_D and C_D).
+Resolved (closed bars): all 3 films, ALONG 2, AGAINST 2; open: ALONG 3/4, AGAINST 3/4.
+fig_capacitance_freq_raw_wide / _wide_short (2026-12-16): stretched trials of the chosen raw C(f) panel, 5.6 in wide axes (1.6 / 1.2 in tall), inset same physical size top left. Original 2.6 in version unchanged.
+
+## Slab-diffusion SI figures refresh (2026-12-16)
+sw_diffusion_fits.py now takes piece_set.GROUPS (n = 3: ALONG 2-4, AGAINST 2-4 incl. the 12.04 piece, PPy strain 2/4/5, stress 4/5/6); in-plot text removed
+(group legends, "τ = hold" label, single-exponential line) - only the "Slab model" call-out stays; the τ = hold diagonal is kept unlabelled (caption: fits above it are
+rejected, a τ that tracked it would be window-limited). sw_diffusion_fits_along_block.py: E strip, legend and τ text removed; red programmed ±1 V trace in the headroom,
+"+1 V / −1 V" on the strain panel only, fit onsets clipped to the data range, y ticks limited to the data range. Backups of both old scripts in the session scratchpad.
+sw_diffusion_fits panel c zoomed to τ 8-100 s (2026-12-16), D labels moved to the empty top band. Tissue only (n = 6): strain τ falls with thickness, Spearman -0.94 p = 0.005, log-log slope -0.44; stress -0.60 p = 0.21; pooled -0.77 p = 0.07. Opposite sign to Fickian τ ∝ L² (+2).
+
+## Roughness publication versions (2026-12-16)
+roughness_ruhex_pub (appended to roughness_ruhex.py): a CVs PPy | ALONG + rate colour bar (dashed = joint fit 5-100 mV/s; † = rate inferred: PPy 0.25, ALONG 0.1), b RF bar (bar = A range within 10 % of best cost).
+roughness_sqrt_v_pub / roughness_model_free_pub: same scripts, slope/R² text removed, "ALONG tissue" -> "ALONG", "geometric" dropped from y labels (caption), panel letters. Originals' outputs unchanged; old scripts in the session scratchpad.
+
+## New RuHex roughness CVs 12.15/12.16 (quick look, roughness_ruhex/new_runs_1215/quicklook.py)
+Data copied from the USB to 12.15.26_roughness_RuHex/data/ (incl. cyclic_roughness_goodppy_badtissue.pssession = methods). Session order: ALONG #1 ("bad tissue") 15:20-17:00 12.15,
+then PPy film ("good") 18:10-19:50 12.15; ALONG #2 12.16 11:37-13:17. Rates 100/50/10/5/2/1/0.5/0.25 mV/s (+10 repeat) from methods AND stamp gaps (120 s + n x 0.9 V / v);
+CV_sweep.psscript names 0.05/0.025 but timing says 0.5/0.25. Window 0 -> -0.45 V.
+PPy film 12.15 shows a real Ru(NH3)6 wave (Epc ~ -0.20..-0.23, dEp 78 mV at 1-2 mV/s -> 174 mV at 100). Rough Randles-Sevcik (baseline unreliable at fast rates) A ~ 0.23-0.39 cm2 -> ~flat film if A_geo ~ 0.27.
+ALONG #1/#2: no peaks, iR-smeared like 12.05. Raw |i| at -0.37 V, 100 mV/s: ALONG #1 0.19, 12.05 ALONG 0.60, ALONG #2 1.29 mA (areas of the new pieces not given yet).
+2026-12-16 areas (Yitong): ALONG #1 (12.15) dropped as outlier. New PPy film 89.5 mm2 one side -> 1.79 cm2 both faces. ALONG #2 = 36.8 or 69 mm2 one side (unsure).
+  Absolute j vs 12.05 ALONG: 36.8 closer (x0.64 vs x0.34). ALONG/same-day-film ratio vs 12.05 ratio: 69 closer (mean |ln| 0.24 vs 0.48). Criteria disagree -> not decidable from data (and circular).
+  New film at 1.79 cm2: RS area 0.23-0.39 cm2 -> RF ~0.13-0.22 (< 1!) and j well below the 12.05 film -> check wetted area of the new film before using it as the flat reference.
+
+## Four-piece roughness (roughness_four.py, 2026-12-16)
+PPy 12.05 + PPy #2 (12.15), ALONG 12.05 + ALONG #2 (12.16); ALONG #1 dropped (outlier). Areas set by Yitong as placeholders: PPy 0.27, ALONG 0.22 cm² (two-sided) for both pairs.
+Solid = 12.05 pair, dashed = new pair. ALONG/PPy ratio: 0.5-10 mV/s the pairs agree (1.5/1.1 -> 3.7/3.7); 50-100 mV/s new pair falls (2.7, 2.2 vs 4.5, 4.7)
+because the new film shows a real RuHex peak whose tail sits at -0.37 V, while the tissue is still iR-smeared. Absolute j of the new pair ~2x the old (area placeholders).
+
+## Model fit on the new pair (roughness_ruhex_new.py, 2026-12-16)
+Same model as roughness_ruhex.py on PPy #2 (12.15) + ALONG #2 (12.16), fit 5/10/50/100 mV/s. Fitted electroactive area: PPy 2.07 cm2 (Ru 39 ohm), ALONG 21.9 cm2 (Ru 197 ohm, C 39 mF).
+With Yitong's placeholder areas (0.27 / 0.22) RF = 7.6 / 99 - not meaningful. With the MEASURED film area 1.79 cm2 the film RF = 1.15, matching the 12.05 film (1.13) -> evidence the 89.5 mm2 measurement is right.
+ALONG #2 21.9 cm2 (RF 16-30 for either candidate area) is implausible vs 12.05 ALONG (1.06 cm2): planar semi-infinite diffusion model probably not valid for this piece (PPy background / thin-layer charge).
+2026-12-16 refit (roughness_ruhex_new.py): REAL areas PPy #2 1.79, ALONG #2 0.736 cm2 (two-sided). Bug fixed: 5 mV/s block of new runs sampled at 0.08 mV, old code assumed
+1 mV -> dt 13x wrong. Butler-Volmer kinetics added (alpha 0.5; k0 -> inf reproduces the reversible sim to 5e-6). PPy: rms 1.3 % of loop (was 12 %), RF 0.84 (profile
+very sharp: 0.74 -> 3.3x cost, 0.95 -> 3.1x; D uncertainty dominates: D 5.5e-6 -> RF 1.04), Ru 37 ohm, k0 0.012 cm/s. ALONG: rms 4 %, RF 8.9 (6.9-13.0 within 10 %),
+Ru 145 ohm, C 30 mF, k0 -> ~0 (model uses kinetics to flatten a wave it cannot describe) -> shape systematically off; treat ALONG RF as indicative only.
